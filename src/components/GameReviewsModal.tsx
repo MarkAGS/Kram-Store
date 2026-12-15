@@ -117,7 +117,7 @@ export function GameReviewsModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4">
       <div
         className="fixed inset-0 bg-black/80 backdrop-blur-sm"
         onClick={onClose}
@@ -128,8 +128,13 @@ export function GameReviewsModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="game-reviews-title"
-        className="relative z-10 max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/10 bg-[#13181F] p-5 shadow-2xl sm:p-6"
+        className="animate-sheet-up relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl rounded-b-none border border-white/10 bg-[#13181F] p-4 pb-6 shadow-2xl sm:animate-none sm:rounded-2xl sm:p-6"
       >
+        <div
+          className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-white/20 sm:hidden"
+          aria-hidden="true"
+        />
+
         <button
           type="button"
           onClick={onClose}
@@ -139,8 +144,8 @@ export function GameReviewsModal({
           <X className="h-5 w-5" />
         </button>
 
-        <div className="grid gap-5 sm:grid-cols-[180px_1fr]">
-          <div className="relative aspect-[3/4] w-40 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0E11] sm:w-full">
+        <div className="grid grid-cols-[100px_1fr] gap-3.5 sm:grid-cols-[180px_1fr] sm:gap-5">
+          <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0E11]">
             <img
               src={game.coverUrl}
               alt={game.name}
@@ -336,6 +341,7 @@ export function GameReviewsModal({
               </label>
               <input
                 id="review-author"
+                name="author"
                 type="text"
                 required
                 minLength={2}
@@ -356,6 +362,7 @@ export function GameReviewsModal({
               </label>
               <textarea
                 id="review-comment"
+                name="comment"
                 required
                 minLength={5}
                 maxLength={500}

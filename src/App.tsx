@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Gamepad2, SearchX } from 'lucide-react';
+import { Gamepad2, SearchX, ShoppingCart } from 'lucide-react';
 import { CartDrawer } from './components/CartDrawer';
 import { GameCard } from './components/GameCard';
 import { GameReviewsModal } from './components/GameReviewsModal';
@@ -28,6 +28,7 @@ import {
   StoreSettings,
 } from './types/catalog';
 import { resolveCatalogGames } from './utils/pricingEngine';
+import { formatUsd } from './utils/formatters';
 
 const OFFICIAL_META_MAP = xboxGameMetaJson as Record<string, GameOfficialMeta>;
 const CART_STORAGE_KEY = 'catalogo_cart_v1';
@@ -248,6 +249,11 @@ export function App() {
     [cartItems]
   );
 
+  const totalCartUsd = useMemo(
+    () => cartItems.reduce((sum, item) => sum + item.game.priceUsd * item.quantity, 0),
+    [cartItems]
+  );
+
   const handleAddToCart = (game: Game) => {
     setCartEntries((prev) => {
       const existing = prev.find((e) => e.gameId === game.id);
@@ -359,6 +365,7 @@ export function App() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         cartCount={totalCartCount}
+        totalGames={resolvedEntries.length}
         onOpenCart={() => setCartOpen(true)}
         onResetHome={handleResetHome}
       />
@@ -373,17 +380,18 @@ export function App() {
           totalGames={resolvedEntries.length}
         />
 
-        <section className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+        <section className="mx-auto max-w-7xl space-y-4 px-3 py-4 sm:space-y-6 sm:px-6 sm:py-8">
           <PlatformFilterBar
             selectedPlatform={selectedPlatform}
             onSelectPlatform={setSelectedPlatform}
             countsByPlatform={countsByPlatform}
             sortBy={sortBy}
             onSortChange={setSortBy}
+            visibleCount={visibleEntries.length}
           />
 
           {loadingGames ? (
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5">
               {Array.from({ length: 10 }).map((_, idx) => (
                 <div
                   key={idx}
@@ -417,7 +425,7 @@ export function App() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5">
                 {visibleEntries.slice(0, visibleCount).map(({ resolvedGame, pricing }) => {
                   const xid = resolvedGame.xboxProductId?.trim().toUpperCase() ?? '';
                   const officialMeta = xid ? OFFICIAL_META_MAP[xid] : undefined;
@@ -473,7 +481,11 @@ export function App() {
         </section>
       </main>
 
-      <footer className="border-t border-white/10 bg-[#0B0E11] py-6">
+      <footer
+        className={`border-t border-white/10 bg-[#0B0E11] py-6 ${
+          totalCartCount > 0 ? 'pb-24 md:pb-6' : ''
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6">
           <div className="flex items-center gap-2">
             <Gamepad2 className="h-4 w-4 text-emerald-500" />
@@ -485,6 +497,33 @@ export function App() {
           <span>Entrega digital rápida por WhatsApp</span>
         </div>
       </footer>
+
+      {totalCartCount > 0 && !cartOpen && !activeModalGame && (
+        <div className="fixed inset-x-3 bottom-3 z-30 md:hidden">
+          <button
+            type="button"
+            onClick={() => setCartOpen(true)}
+            className="flex w-full items-center justify-between rounded-2xl border border-emerald-400/40 bg-[#107C10]/95 px-4 py-3 text-white shadow-2xl shadow-black/70 backdrop-blur-md transition active:scale-[0.99]"
+          >
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-black/25">
+                <ShoppingCart className="h-4 w-4 text-emerald-200" />
+              </div>
+              <div className="text-left">
+                <div className="text-xs font-bold text-white">
+                  {totalCartCount} {totalCartCount === 1 ? 'juego' : 'juegos'}
+                </div>
+                <div className="text-[11px] font-medium text-emerald-100">
+                  Total {formatUsd(totalCartUsd)} USD
+                </div>
+              </div>
+            </div>
+            <span className="rounded-xl bg-black/30 px-3 py-1.5 text-xs font-bold text-white">
+              Ver pedido →
+            </span>
+          </button>
+        </div>
+      )}
 
       <CartDrawer
         isOpen={cartOpen}

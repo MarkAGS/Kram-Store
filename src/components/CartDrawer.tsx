@@ -197,6 +197,7 @@ export function CartDrawer({
                 </label>
                 <textarea
                   id="cart-note"
+                  name="customerNote"
                   rows={2}
                   value={customerNote}
                   onChange={(e) => setCustomerNote(e.target.value)}
@@ -206,7 +207,7 @@ export function CartDrawer({
               </div>
             </div>
 
-            <div className="space-y-3 border-t border-white/10 bg-[#13181F] p-5">
+            <div className="space-y-3 border-t border-white/10 bg-[#13181F] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
               <div className="space-y-1.5 rounded-xl border border-white/5 bg-[#0B0E11] p-3.5">
                 {settings.showRateBadge && (
                   <div className="flex items-center justify-between text-xs text-slate-400">

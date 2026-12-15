@@ -42,7 +42,7 @@ export function HeroBanner({
   const binanceUpdatedLabel = formatBcvUpdatedTime(binanceState.updatedAt);
 
   return (
-    <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#0F1B14] via-[#0B0E11] to-[#0E1624]">
+    <section className="relative hidden overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#0F1B14] via-[#0B0E11] to-[#0E1624] md:block">
       <div className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-[#107C10]/20 blur-3xl" />
       <div className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-emerald-500/15 blur-3xl" />
 

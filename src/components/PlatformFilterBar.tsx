@@ -9,6 +9,7 @@ interface PlatformFilterBarProps {
   countsByPlatform: Record<PlatformFilter, number>;
   sortBy: SortOption;
   onSortChange: (sort: SortOption) => void;
+  visibleCount?: number;
 }
 
 export function PlatformFilterBar({
@@ -17,14 +18,15 @@ export function PlatformFilterBar({
   countsByPlatform,
   sortBy,
   onSortChange,
+  visibleCount,
 }: PlatformFilterBarProps) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 md:flex-wrap md:overflow-visible md:pb-0">
         <button
           type="button"
           onClick={() => onSelectPlatform('all')}
-          className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-2xl border px-3 py-1.5 text-xs font-semibold transition md:gap-2 md:rounded-xl md:px-3.5 md:py-2 md:text-sm ${
             selectedPlatform === 'all'
               ? 'border-emerald-400/50 bg-[#107C10] text-white shadow-lg shadow-emerald-950/50'
               : 'border-white/10 bg-[#13181F] text-slate-300 hover:border-white/20 hover:bg-[#181F29] hover:text-white'
@@ -45,7 +47,7 @@ export function PlatformFilterBar({
         <button
           type="button"
           onClick={() => onSelectPlatform('deals')}
-          className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-2xl border px-3 py-1.5 text-xs font-semibold transition md:rounded-xl md:px-3.5 md:py-2 md:text-sm ${
             selectedPlatform === 'deals'
               ? 'border-emerald-400/60 bg-gradient-to-r from-[#107C10] to-emerald-600 text-white shadow-lg shadow-emerald-950/60'
               : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
@@ -67,7 +69,7 @@ export function PlatformFilterBar({
         <button
           type="button"
           onClick={() => onSelectPlatform('featured')}
-          className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-2xl border px-3 py-1.5 text-xs font-semibold transition md:rounded-xl md:px-3.5 md:py-2 md:text-sm ${
             selectedPlatform === 'featured'
               ? 'border-white/25 bg-white text-slate-950 shadow-lg'
               : 'border-white/10 bg-[#13181F] text-slate-300 hover:border-white/20 hover:bg-[#181F29] hover:text-white'
@@ -90,9 +92,9 @@ export function PlatformFilterBar({
           <button
             type="button"
             onClick={() => onSelectPlatform('gift')}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-2xl border px-3 py-1.5 text-xs font-semibold transition md:rounded-xl md:px-3.5 md:py-2 md:text-sm ${
               selectedPlatform === 'gift'
-                ? 'border-amber-300/60 bg-amber-500 text-slate-950 font-bold shadow-lg shadow-amber-950/40'
+                ? 'border-amber-300/60 bg-amber-500 font-bold text-slate-950 shadow-lg shadow-amber-950/40'
                 : 'border-amber-400/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
             }`}
           >
@@ -111,19 +113,26 @@ export function PlatformFilterBar({
         )}
       </div>
 
-      <div className="flex items-center gap-2 self-start sm:self-auto">
-        <ArrowUpDown className="h-4 w-4 text-slate-400" />
-        <select
-          value={sortBy}
-          onChange={(e) => onSortChange(e.target.value as SortOption)}
-          aria-label="Ordenar juegos"
-          className="rounded-xl border border-white/10 bg-[#13181F] px-3 py-2 text-xs font-medium text-slate-200 focus:border-emerald-500/60 focus:outline-none sm:text-sm"
-        >
-          <option value="newest">Más recientes</option>
-          <option value="price-asc">Menor precio</option>
-          <option value="price-desc">Mayor precio</option>
-          <option value="name-asc">Nombre A-Z</option>
-        </select>
+      <div className="flex items-center justify-between gap-2 md:justify-end">
+        <span className="text-xs font-medium text-slate-400 md:hidden">
+          {typeof visibleCount === 'number' ? `${visibleCount} juegos` : ''}
+        </span>
+        <div className="flex items-center gap-2">
+          <ArrowUpDown className="h-4 w-4 text-slate-400" />
+          <select
+            id="catalog-sort"
+            name="sort"
+            value={sortBy}
+            onChange={(e) => onSortChange(e.target.value as SortOption)}
+            aria-label="Ordenar juegos"
+            className="rounded-xl border border-white/10 bg-[#13181F] px-3 py-1.5 text-xs font-medium text-slate-200 focus:border-emerald-500/60 focus:outline-none sm:py-2 sm:text-sm"
+          >
+            <option value="newest">Más recientes</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+            <option value="name-asc">Nombre A-Z</option>
+          </select>
+        </div>
       </div>
     </div>
   );

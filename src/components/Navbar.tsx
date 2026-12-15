@@ -29,6 +29,7 @@ interface NavbarProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
   cartCount: number;
+  totalGames?: number;
   onOpenCart: () => void;
   onResetHome: () => void;
 }
@@ -42,6 +43,7 @@ export function Navbar({
   searchQuery,
   onSearchChange,
   cartCount,
+  totalGames,
   onOpenCart,
   onResetHome,
 }: NavbarProps) {
@@ -76,23 +78,28 @@ export function Navbar({
   }${binanceUpdatedLabel ? ` (${binanceUpdatedLabel})` : ''}`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0B0E11]/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-30 rounded-b-2xl border-b border-white/10 bg-gradient-to-br from-[#0F2416]/95 via-[#0D1419]/95 to-[#0B0E11]/95 shadow-lg shadow-black/40 backdrop-blur-xl md:rounded-none md:bg-[#0B0E11]/90 md:bg-none md:shadow-none">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-6 md:gap-3 md:py-3">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onResetHome}
-            className="group flex items-center gap-3 text-left focus:outline-none"
+            className="group flex items-center gap-2.5 text-left focus:outline-none md:gap-3"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#107C10] to-emerald-500 text-white shadow-lg shadow-emerald-950/60 transition-transform group-hover:scale-105">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#107C10] to-emerald-500 text-white shadow-lg shadow-emerald-950/60 transition-transform group-hover:scale-105 md:h-10 md:w-10">
               <Gamepad2 className="h-5 w-5" />
             </div>
             <div>
-              <div className="font-display text-lg font-bold tracking-tight text-white">
+              <div className="font-display text-base font-bold tracking-tight text-white md:text-lg">
                 {settings.storeName}
               </div>
+              <div className="text-[11px] font-medium text-emerald-300/90 md:hidden">
+                {typeof totalGames === 'number' && totalGames > 0
+                  ? `Catálogo Xbox · ${totalGames} juegos`
+                  : 'Giftcards y Recargas'}
+              </div>
               {showBadge && isManual && (
-                <div className="text-[11px] font-medium text-emerald-400/90">
+                <div className="hidden text-[11px] font-medium text-emerald-400/90 md:block">
                   {formatExchangeRate(settings)}
                 </div>
               )}
@@ -156,16 +163,18 @@ export function Navbar({
           )}
         </div>
 
-        <div className="order-3 w-full md:order-2 md:max-w-md md:flex-1">
+        <div className="order-3 w-full space-y-2 md:order-2 md:max-w-md md:flex-1 md:space-y-0">
           <div className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
+              id="catalog-search"
+              name="search"
               type="search"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Buscar entre los juegos de Xbox..."
               aria-label="Buscar juego en el catálogo"
-              className="w-full rounded-xl border border-white/10 bg-[#13181F] py-2.5 pr-9 pl-10 text-sm text-slate-100 placeholder-slate-400 transition focus:border-emerald-500/60 focus:bg-[#181F29] focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-[#13181F] py-2 pr-9 pl-10 text-sm text-slate-100 placeholder-slate-400 transition focus:border-emerald-500/60 focus:bg-[#181F29] focus:outline-none md:py-2.5"
             />
             {searchQuery && (
               <button
@@ -177,6 +186,58 @@ export function Navbar({
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
+          </div>
+
+          <div className="flex items-center justify-between gap-2 px-0.5 text-[11px] font-semibold text-slate-300 md:hidden">
+            {showBadge && isBcvAuto ? (
+              <div className="inline-flex items-center gap-1.5 text-sky-300">
+                <span>
+                  Tasa BCV:{' '}
+                  {bcvState.loading && bcvState.rate <= 0
+                    ? 'Consultando...'
+                    : formatBs(settings.exchangeRate)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void onRefreshBcv()}
+                  disabled={bcvState.loading}
+                  aria-label="Actualizar tasa BCV"
+                  className="rounded-md p-0.5 text-sky-300 hover:bg-sky-500/20 disabled:opacity-50"
+                >
+                  <RefreshCw className={`h-3 w-3 ${bcvState.loading ? 'animate-spin' : ''}`} />
+                </button>
+              </div>
+            ) : showBadge && isBinanceP2p ? (
+              <div className="inline-flex items-center gap-1.5 text-amber-300">
+                <span>
+                  Binance P2P:{' '}
+                  {binanceState.loading && binanceState.ask <= 0
+                    ? 'Consultando...'
+                    : formatBs(settings.exchangeRate)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void onRefreshBinance()}
+                  disabled={binanceState.loading}
+                  aria-label="Actualizar tasa Binance P2P"
+                  className="rounded-md p-0.5 text-amber-300 hover:bg-amber-500/20 disabled:opacity-50"
+                >
+                  <RefreshCw className={`h-3 w-3 ${binanceState.loading ? 'animate-spin' : ''}`} />
+                </button>
+              </div>
+            ) : showBadge && isManual ? (
+              <span className="text-emerald-300">{formatExchangeRate(settings)}</span>
+            ) : (
+              <span className="text-emerald-300">
+                {settings.defaultDeliveryMethod || 'Giftcard / Recarga'}
+              </span>
+            )}
+
+            <span className="text-slate-400">
+              {typeof totalGames === 'number' && totalGames > 0
+                ? `${totalGames} juegos · WhatsApp`
+                : 'Entrega por WhatsApp'}
+            </span>
           </div>
         </div>
 
