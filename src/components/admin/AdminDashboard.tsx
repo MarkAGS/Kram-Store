@@ -9,6 +9,7 @@ import {
   LogOut,
   MessageSquare,
   Plus,
+  Receipt,
   RefreshCw,
   Search,
   Settings,
@@ -35,6 +36,7 @@ import {
   GameInput,
   GameReview,
   PLATFORM_META,
+  StoreOrder,
   StoreSettings,
 } from '../../types/catalog';
 import { formatLocalPrice, formatUsd } from '../../utils/formatters';
@@ -56,6 +58,9 @@ const SettingsForm = lazy(() =>
 const TurkeyPricingForm = lazy(() =>
   import('./TurkeyPricingForm').then((m) => ({ default: m.TurkeyPricingForm }))
 );
+const OrdersTab = lazy(() =>
+  import('./OrdersTab').then((m) => ({ default: m.OrdersTab }))
+);
 const XboxDealsInbox = lazy(() =>
   import('./XboxDealsInbox').then((m) => ({ default: m.XboxDealsInbox }))
 );
@@ -66,6 +71,8 @@ const XboxGiftDatabaseTab = lazy(() =>
 interface AdminDashboardProps {
   authState: AuthState;
   resolvedEntries: ResolvedGameEntry[];
+  rawGames: Game[];
+  orders: StoreOrder[];
   existingXboxIds: Set<string>;
   deals: XboxDealItem[];
   dealsState: XboxDealsState;
@@ -85,6 +92,8 @@ interface AdminDashboardProps {
 export function AdminDashboard({
   authState,
   resolvedEntries,
+  rawGames,
+  orders,
   existingXboxIds,
   deals,
   dealsState,
@@ -101,8 +110,12 @@ export function AdminDashboard({
   isFirebaseConfigured = false,
 }: AdminDashboardProps) {
   const [activeTab, setActiveTab] = useState<
-    'games' | 'giftdb' | 'deals' | 'reviews' | 'turkey' | 'settings' | 'security'
+    'games' | 'orders' | 'giftdb' | 'deals' | 'reviews' | 'turkey' | 'settings' | 'security'
   >('games');
+  const pendingOrdersCount = useMemo(
+    () => orders.filter((o) => o.status === 'pendiente').length,
+    [orders]
+  );
   const [deletingReviewId, setDeletingReviewId] = useState<string | null>(null);
   const [reservePool, setReservePool] = useState<GiftGameCandidate[]>([]);
 
@@ -378,6 +391,24 @@ export function AdminDashboard({
 
         <button
           type="button"
+          onClick={() => setActiveTab('orders')}
+          className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
+            activeTab === 'orders'
+              ? 'border-emerald-500/50 bg-[#107C10] text-white shadow-lg shadow-emerald-950/50'
+              : 'border-white/10 bg-[#13181F] text-slate-300 hover:bg-[#181F29] hover:text-white'
+          }`}
+        >
+          <Receipt className="h-4 w-4" />
+          <span>Órdenes ({orders.length})</span>
+          {pendingOrdersCount > 0 && (
+            <span className="rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-extrabold text-slate-950">
+              {pendingOrdersCount}
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
           onClick={() => setActiveTab('giftdb')}
           className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
             activeTab === 'giftdb'
@@ -455,7 +486,16 @@ export function AdminDashboard({
         </button>
       </div>
 
-      {activeTab === 'settings' ? (
+      {activeTab === 'orders' ? (
+        <Suspense fallback={<div className="py-12 text-center text-xs text-slate-400">Cargando órdenes y estadísticas...</div>}>
+          <OrdersTab
+            orders={orders}
+            games={rawGames}
+            settings={settings}
+            reservePool={reservePool}
+          />
+        </Suspense>
+      ) : activeTab === 'settings' ? (
         <Suspense fallback={<div className="py-12 text-center text-xs text-slate-400">Cargando configuración...</div>}>
           <SettingsForm
             settings={rawSettings}

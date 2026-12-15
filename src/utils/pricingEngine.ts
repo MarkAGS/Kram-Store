@@ -66,6 +66,7 @@ export interface ResolvedGameEntry {
 export const DEFAULT_TURKEY_PRICING: TurkeyPricingConfig = {
   enabled: true,
   costMode: 'giftcard-pack',
+  smallCardsEnabled: true,
   card50Usd: 1.04,
   card100Usd: 2.09,
   card300Usd: 5.79,
@@ -81,6 +82,9 @@ export const DEFAULT_TURKEY_PRICING: TurkeyPricingConfig = {
   rounding: 'dot99',
   showDiscountBadge: true,
   showGiftGameBadge: true,
+  minOrderEnabled: false,
+  minOrderUsd: 10,
+  minOrderDiscountPct: 10,
   autoPublishDeals: false,
   dealsMinDiscount: 30,
   dealsMaxCount: 25,
@@ -138,7 +142,11 @@ function computeOptimalGiftcardsUncached(
     { tryAmount: 3000, units: 60, unitUsd: config.card3000Usd, provider: 'Turgame', unitLabel: 'TL' },
     { tryAmount: 5000, units: 100, unitUsd: config.card5000Usd, provider: 'Turgame', unitLabel: 'TL' },
   ];
-  const allDenoms = candidateDenoms.filter((d) => Number.isFinite(d.unitUsd) && d.unitUsd > 0);
+  const allDenoms = candidateDenoms.filter((d) => {
+    if (!Number.isFinite(d.unitUsd) || d.unitUsd <= 0) return false;
+    if (config.smallCardsEnabled === false && d.tryAmount < 300) return false;
+    return true;
+  });
 
   if (allDenoms.length === 0) {
     return {
@@ -293,7 +301,7 @@ export function computeOptimalGiftcards(
     return computeOptimalGiftcardsUncached(priceTry, config);
   }
 
-  const key = `${priceTry}|${config.card50Usd}|${config.card100Usd}|${config.card300Usd}|${config.card500Usd}|${config.card1000Usd}|${config.card1500Usd}|${config.card3000Usd}|${config.card5000Usd}`;
+  const key = `${priceTry}|${config.smallCardsEnabled === false ? 0 : 1}|${config.card50Usd}|${config.card100Usd}|${config.card300Usd}|${config.card500Usd}|${config.card1000Usd}|${config.card1500Usd}|${config.card3000Usd}|${config.card5000Usd}`;
   const cached = OPTIMAL_GIFTCARDS_CACHE.get(key);
   if (cached) {
     return cached;
@@ -418,12 +426,22 @@ export function calculateGamePricing(
     };
   }
 
+  const useComboShared300 =
+    config.smallCardsEnabled === false &&
+    config.minOrderEnabled &&
+    config.minOrderUsd > 0 &&
+    game.priceTry > 0 &&
+    game.priceTry < 300;
+  const comboLiraRateUsd =
+    config.card300Usd > 0 ? config.card300Usd / 300 : config.card1000Usd / 1000;
   const proportionalCostUsd = Number(
-    (game.priceTry * (config.card1000Usd / 1000)).toFixed(2)
+    (game.priceTry * (useComboShared300 ? comboLiraRateUsd : config.card1000Usd / 1000)).toFixed(2)
   );
   const giftcardPack = computeOptimalGiftcards(game.priceTry, config);
   const baseCostUsd =
-    config.costMode === 'giftcard-pack' ? giftcardPack.totalUsdCost : proportionalCostUsd;
+    useComboShared300 || config.costMode !== 'giftcard-pack'
+      ? proportionalCostUsd
+      : giftcardPack.totalUsdCost;
 
   const minMargin = Math.max(0, config.minMarginUsd);
   const maxMargin = Math.max(minMargin, config.maxMarginUsd);

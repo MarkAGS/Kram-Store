@@ -13,6 +13,7 @@ export type PriceRounding = 'none' | 'dot99' | 'whole';
 export interface TurkeyPricingConfig {
   enabled: boolean;
   costMode: TurkeyCostMode;
+  smallCardsEnabled: boolean;
   card50Usd: number;
   card100Usd: number;
   card300Usd: number;
@@ -28,6 +29,9 @@ export interface TurkeyPricingConfig {
   rounding: PriceRounding;
   showDiscountBadge: boolean;
   showGiftGameBadge: boolean;
+  minOrderEnabled: boolean;
+  minOrderUsd: number;
+  minOrderDiscountPct: number;
   autoPublishDeals: boolean;
   dealsMinDiscount: number;
   dealsMaxCount: number;
@@ -90,6 +94,38 @@ export interface GameOfficialMeta {
   summary: string;
   publisher: string;
   releaseYear: number;
+}
+
+export type OrderStatus = 'pendiente' | 'confirmada' | 'completada' | 'cancelada';
+
+export interface OrderItem {
+  gameId: string;
+  name: string;
+  coverUrl: string;
+  platform: Platform;
+  quantity: number;
+  unitPriceUsd: number;
+  subtotalUsd: number;
+  includesGiftGame?: boolean;
+}
+
+export interface StoreOrder {
+  orderCode: string;
+  status: OrderStatus;
+  customerName: string;
+  customerNote: string;
+  items: OrderItem[];
+  subtotalUsd: number;
+  discountPct: number;
+  discountUsd: number;
+  totalUsd: number;
+  totalLocal: number;
+  localCurrencyCode: string;
+  exchangeRate: number;
+  rateMode: RateMode;
+  deliveryMethod: string;
+  createdAt: number;
+  updatedAt: number;
 }
 
 export interface PlatformMeta {

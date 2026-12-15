@@ -164,14 +164,29 @@ export function TurkeyPricingForm({
             </span>
           </div>
 
-          <div className="space-y-2 rounded-xl border border-amber-400/20 bg-[#0B0E11]/70 p-3.5">
-            <div className="flex items-center justify-between text-[11px] font-bold tracking-wide text-amber-300 uppercase">
+          <div className="space-y-3 rounded-xl border border-amber-400/20 bg-[#0B0E11]/70 p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold tracking-wide text-amber-300 uppercase">
               <span>Coinsbee — Montos pequeños (50 / 100 TRY)</span>
-              <span className="font-normal normal-case text-slate-400">
-                Ej: 31–50 ₺ → 50 TRY · 51–100 ₺ → 100 TRY
-              </span>
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold normal-case text-amber-200">
+                <input
+                  type="checkbox"
+                  checked={config.smallCardsEnabled}
+                  onChange={(e) =>
+                    setConfig((prev) => ({
+                      ...prev,
+                      smallCardsEnabled: e.target.checked,
+                    }))
+                  }
+                  className="h-3.5 w-3.5 rounded accent-amber-500"
+                />
+                <span>
+                  {config.smallCardsEnabled
+                    ? 'Habilitadas (50 / 100 TRY)'
+                    : 'Desactivadas (solo ≥ 300 TL)'}
+                </span>
+              </label>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className={`grid gap-3 sm:grid-cols-2 ${!config.smallCardsEnabled ? 'opacity-50' : ''}`}>
               {COINSBEE_FIELDS.map((field) => (
                 <div key={field.key}>
                   <label htmlFor={field.id} className="mb-1 block text-xs font-semibold text-slate-300">
@@ -195,6 +210,11 @@ export function TurkeyPricingForm({
                 </div>
               ))}
             </div>
+            {!config.smallCardsEnabled && (
+              <p className="text-[11px] text-amber-200/90">
+                Sin tarjetas de 50/100 TRY, el motor calcula con base mínima de 300 TL (o proporcional para combo si activas consumo mínimo abajo).
+              </p>
+            )}
           </div>
 
           <div className="space-y-2 rounded-xl border border-emerald-500/20 bg-[#0B0E11]/70 p-3.5">
@@ -405,6 +425,86 @@ export function TurkeyPricingForm({
             </label>
           </div>
 
+          <div className="space-y-3 rounded-xl border border-amber-400/25 bg-[#0B0E11] p-3.5">
+            <label className="flex cursor-pointer items-start gap-3">
+              <input
+                type="checkbox"
+                checked={config.minOrderEnabled}
+                onChange={(e) =>
+                  setConfig((prev) => ({ ...prev, minOrderEnabled: e.target.checked }))
+                }
+                className="mt-0.5 h-4 w-4 rounded accent-amber-500"
+              />
+              <div className="flex-1">
+                <div className="text-xs font-semibold text-amber-200">
+                  Consumo mínimo en carrito para juegos económicos
+                </div>
+                <p className="mt-0.5 text-[11px] text-slate-400">
+                  Ideal cuando no tienes tarjetas menores a 300 TL: mantiene precios atractivos y exige al cliente alcanzar un consumo mínimo (ej. $10 USD) combinando juegos, sin mostrar detalles internos de recarga.
+                </p>
+              </div>
+            </label>
+
+            {config.minOrderEnabled && (
+              <div className="space-y-3 pl-7">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="min-order-usd" className="mb-1 block text-xs font-semibold text-slate-300">
+                      Consumo mínimo del pedido (USD)
+                    </label>
+                    <input
+                      id="min-order-usd"
+                      name="minOrderUsd"
+                      type="number"
+                      step="0.5"
+                      min="1"
+                      max="500"
+                      value={config.minOrderUsd}
+                      onChange={(e) =>
+                        setConfig((prev) => ({
+                          ...prev,
+                          minOrderUsd: Math.min(500, Math.max(0, Number.parseFloat(e.target.value) || 0)),
+                        }))
+                      }
+                      className="w-full rounded-lg border border-amber-400/30 bg-[#13181F] px-3 py-1.5 text-xs font-bold text-amber-300 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="min-order-discount-pct" className="mb-1 block text-xs font-semibold text-slate-300">
+                      Descuento al cumplir consumo mínimo (%)
+                    </label>
+                    <input
+                      id="min-order-discount-pct"
+                      name="minOrderDiscountPct"
+                      type="number"
+                      step="1"
+                      min="0"
+                      max="50"
+                      value={config.minOrderDiscountPct}
+                      onChange={(e) =>
+                        setConfig((prev) => ({
+                          ...prev,
+                          minOrderDiscountPct: Math.min(
+                            50,
+                            Math.max(0, Number.parseFloat(e.target.value) || 0)
+                          ),
+                        }))
+                      }
+                      className="w-full rounded-lg border border-emerald-500/30 bg-[#13181F] px-3 py-1.5 text-xs font-bold text-emerald-300 focus:outline-none"
+                    />
+                  </div>
+                </div>
+                <p className="text-[11px] text-slate-400">
+                  Visible al cliente como &quot;Disponible bajo consumo mín. de ${config.minOrderUsd} USD&quot;
+                  {config.minOrderDiscountPct > 0
+                    ? ` — Al completar ${formatUsd(config.minOrderUsd)}, se descuenta ${config.minOrderDiscountPct}% automático en el carrito.`
+                    : '.'}
+                </p>
+              </div>
+            )}
+          </div>
+
           <div className="space-y-3 rounded-xl border border-white/10 bg-[#0B0E11] p-3.5">
             <label className="flex cursor-pointer items-start gap-3">
               <input
@@ -590,13 +690,22 @@ export function TurkeyPricingForm({
                     </span>
                   </div>
                 )}
-                <div className="flex items-baseline justify-between border-t border-white/5 pt-1.5">
+                <div className="flex items-baseline justify-between gap-2 border-t border-white/5 pt-1.5">
                   <span className="font-display text-sm font-bold text-white">
                     Venta: {formatUsd(breakdown.finalPriceUsd)} USD
                   </span>
-                  <span className="text-[11px] font-semibold text-emerald-300">
-                    {formatLocalPrice(breakdown.finalPriceUsd, effectiveSettings)}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {config.minOrderEnabled &&
+                      config.minOrderUsd > 0 &&
+                      breakdown.finalPriceUsd < config.minOrderUsd && (
+                        <span className="rounded border border-amber-400/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                          Consumo mín. {formatUsd(config.minOrderUsd)}
+                        </span>
+                      )}
+                    <span className="text-[11px] font-semibold text-emerald-300">
+                      {formatLocalPrice(breakdown.finalPriceUsd, effectiveSettings)}
+                    </span>
+                  </div>
                 </div>
               </div>
             );

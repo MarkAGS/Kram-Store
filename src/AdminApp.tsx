@@ -14,8 +14,9 @@ import {
   subscribeGames,
   subscribeSettings,
 } from './services/catalogService';
+import { subscribeOrders } from './services/orderService';
 import { subscribeReviews } from './services/reviewService';
-import { Game, GameReview, StoreSettings } from './types/catalog';
+import { Game, GameReview, StoreOrder, StoreSettings } from './types/catalog';
 import { GiftGameCandidate, resolveCatalogGames } from './utils/pricingEngine';
 
 const AdminDashboard = lazy(() =>
@@ -25,6 +26,7 @@ const AdminDashboard = lazy(() =>
 export function AdminApp() {
   const [games, setGames] = useState<Game[]>([]);
   const [reviews, setReviews] = useState<GameReview[]>([]);
+  const [orders, setOrders] = useState<StoreOrder[]>([]);
   const [giftReservePool, setGiftReservePool] = useState<GiftGameCandidate[]>([]);
   const [settings, setSettings] = useState<StoreSettings>(() => getInitialSettings());
   const { bcvState, refreshBcv } = useBcvRate(true);
@@ -139,6 +141,16 @@ export function AdminApp() {
   }, []);
 
   useEffect(() => {
+    if (!authState.isAdmin) {
+      setOrders([]);
+      return;
+    }
+    return subscribeOrders((nextOrders) => {
+      setOrders(nextOrders);
+    });
+  }, [authState.isAdmin]);
+
+  useEffect(() => {
     document.title = `${effectiveSettings.storeName} — Panel Privado`;
   }, [effectiveSettings.storeName]);
 
@@ -236,6 +248,8 @@ export function AdminApp() {
             <AdminDashboard
               authState={authState}
               resolvedEntries={adminResolvedEntries}
+              rawGames={gamesWithLivePrices}
+              orders={orders}
               existingXboxIds={existingXboxIds}
               deals={deals}
               dealsState={dealsState}

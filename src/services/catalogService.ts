@@ -134,6 +134,31 @@ export function normalizeTurkeyPricing(
       typeof raw?.showGiftGameBadge === 'boolean'
         ? raw.showGiftGameBadge
         : DEFAULT_TURKEY_PRICING.showGiftGameBadge,
+    smallCardsEnabled:
+      typeof raw?.smallCardsEnabled === 'boolean'
+        ? raw.smallCardsEnabled
+        : DEFAULT_TURKEY_PRICING.smallCardsEnabled,
+    minOrderEnabled:
+      typeof raw?.minOrderEnabled === 'boolean'
+        ? raw.minOrderEnabled
+        : DEFAULT_TURKEY_PRICING.minOrderEnabled,
+    minOrderUsd: Math.min(
+      500,
+      Math.max(
+        0,
+        normalizeNonNegativeNumber(raw?.minOrderUsd, DEFAULT_TURKEY_PRICING.minOrderUsd)
+      )
+    ),
+    minOrderDiscountPct: Math.min(
+      50,
+      Math.max(
+        0,
+        normalizeNonNegativeNumber(
+          raw?.minOrderDiscountPct,
+          DEFAULT_TURKEY_PRICING.minOrderDiscountPct
+        )
+      )
+    ),
     autoPublishDeals:
       typeof raw?.autoPublishDeals === 'boolean'
         ? raw.autoPublishDeals

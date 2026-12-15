@@ -19,6 +19,7 @@ import {
   subscribeGames,
   subscribeSettings,
 } from './services/catalogService';
+import { readCustomerRecentOrders } from './services/orderService';
 import { subscribeReviews } from './services/reviewService';
 import { dealToGame } from './services/xboxDealsService';
 import {
@@ -29,13 +30,16 @@ import {
   StoreSettings,
 } from './types/catalog';
 import { GiftGameCandidate, resolveCatalogGames } from './utils/pricingEngine';
-import { formatUsd } from './utils/formatters';
+import { calculateCartSummary, formatUsd } from './utils/formatters';
 
 const CartDrawer = lazy(() =>
   import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }))
 );
 const GameReviewsModal = lazy(() =>
   import('./components/GameReviewsModal').then((m) => ({ default: m.GameReviewsModal }))
+);
+const MyOrdersModal = lazy(() =>
+  import('./components/MyOrdersModal').then((m) => ({ default: m.MyOrdersModal }))
 );
 
 const CART_STORAGE_KEY = 'catalogo_cart_v1';
@@ -188,6 +192,10 @@ export function App() {
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [sortBy, setSortBy] = useState<SortOption>('newest');
   const [cartOpen, setCartOpen] = useState(false);
+  const [ordersModalOpen, setOrdersModalOpen] = useState(false);
+  const [recentOrdersCount, setRecentOrdersCount] = useState(
+    () => readCustomerRecentOrders().length
+  );
   const [cartEntries, setCartEntries] = useState<StoredCartEntry[]>(() => readStoredCart());
   const [visibleCount, setVisibleCount] = useState(60);
   const [selectedReviewGame, setSelectedReviewGame] = useState<Game | null>(null);
@@ -281,10 +289,21 @@ export function App() {
     [cartItems]
   );
 
-  const totalCartUsd = useMemo(
-    () => cartItems.reduce((sum, item) => sum + item.game.priceUsd * item.quantity, 0),
-    [cartItems]
+  const cartSummary = useMemo(
+    () => calculateCartSummary(cartItems, effectiveSettings),
+    [cartItems, effectiveSettings]
   );
+
+  const activeMinOrderUsd =
+    effectiveSettings.turkeyPricing.minOrderEnabled &&
+    effectiveSettings.turkeyPricing.minOrderUsd > 0
+      ? effectiveSettings.turkeyPricing.minOrderUsd
+      : 0;
+
+  const activeMinOrderDiscountPct =
+    activeMinOrderUsd > 0 && effectiveSettings.turkeyPricing.minOrderDiscountPct > 0
+      ? effectiveSettings.turkeyPricing.minOrderDiscountPct
+      : 0;
 
   const handleAddToCart = useCallback((game: Game) => {
     setCartEntries((prev) => {
@@ -397,8 +416,10 @@ export function App() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         cartCount={totalCartCount}
+        ordersCount={recentOrdersCount}
         totalGames={resolvedEntries.length}
         onOpenCart={() => setCartOpen(true)}
+        onOpenOrders={() => setOrdersModalOpen(true)}
         onResetHome={handleResetHome}
       />
 
@@ -479,6 +500,8 @@ export function App() {
                           : 0
                       }
                       hasGiftGame={giftGameIds.has(resolvedGame.id)}
+                      minOrderUsd={activeMinOrderUsd}
+                      minOrderDiscountPct={activeMinOrderDiscountPct}
                       officialMeta={officialMeta}
                       customerReviewCount={gameReviews.length}
                       customerAvgRating={customerAvg}
@@ -531,7 +554,7 @@ export function App() {
         </div>
       </footer>
 
-      {totalCartCount > 0 && !cartOpen && !activeModalGame && (
+      {totalCartCount > 0 && !cartOpen && !activeModalGame && !ordersModalOpen && (
         <div className="fixed inset-x-3 bottom-3 z-30 md:hidden">
           <button
             type="button"
@@ -545,9 +568,19 @@ export function App() {
               <div className="text-left">
                 <div className="text-xs font-bold text-white">
                   {totalCartCount} {totalCartCount === 1 ? 'juego' : 'juegos'}
+                  {cartSummary.discountUsd > 0 && (
+                    <span className="ml-1.5 rounded bg-black/25 px-1.5 py-0.5 text-[10px] text-emerald-200">
+                      -{cartSummary.discountPct}%
+                    </span>
+                  )}
                 </div>
                 <div className="text-[11px] font-medium text-emerald-100">
-                  Total {formatUsd(totalCartUsd)} USD
+                  Total {formatUsd(cartSummary.totalUsd)} USD
+                  {cartSummary.remainingForMinUsd > 0 && (
+                    <span className="ml-1.5 font-bold text-amber-300">
+                      · Faltan {formatUsd(cartSummary.remainingForMinUsd)} mín.
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -568,6 +601,8 @@ export function App() {
             onUpdateQuantity={handleUpdateCartQty}
             onRemoveItem={handleRemoveCartItem}
             onClearCart={handleClearCart}
+            onOrderCreated={() => setRecentOrdersCount(readCustomerRecentOrders().length)}
+            onOpenMyOrders={() => setOrdersModalOpen(true)}
           />
         </Suspense>
       )}
@@ -585,10 +620,22 @@ export function App() {
                 : 0
             }
             hasGiftGame={giftGameIds.has(activeModalGame.id)}
+            minOrderUsd={activeMinOrderUsd}
+            minOrderDiscountPct={activeMinOrderDiscountPct}
             cartQuantity={cartQuantityMap.get(activeModalGame.id) ?? 0}
             onAdd={handleAddToCart}
             onUpdateQuantity={handleUpdateCartQty}
             onClose={() => setSelectedReviewGame(null)}
+          />
+        </Suspense>
+      )}
+
+      {ordersModalOpen && (
+        <Suspense fallback={null}>
+          <MyOrdersModal
+            settings={effectiveSettings}
+            games={gamesWithLivePrices}
+            onClose={() => setOrdersModalOpen(false)}
           />
         </Suspense>
       )}

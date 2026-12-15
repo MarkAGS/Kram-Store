@@ -44,7 +44,8 @@ service cloud.firestore {
     //       card50Usd, card100Usd, card300Usd, card500Usd, card1000Usd, card1500Usd,
     //       card3000Usd, card5000Usd, minMarginUsd, maxMarginUsd, competitiveCapEnabled,
     //       competitiveUndercutPct, rounding, showDiscountBadge, showGiftGameBadge,
-    //       autoPublishDeals, dealsMinDiscount, dealsMaxCount)
+    //       autoPublishDeals, dealsMinDiscount, dealsMaxCount, smallCardsEnabled,
+    //       minOrderEnabled, minOrderUsd, minOrderDiscountPct)
     //   - updatedAt: number (int/float, required)
     //
     // Collection: admins
@@ -65,6 +66,29 @@ service cloud.firestore {
     //   - rating: int (required, 1..5)
     //   - comment: string (required, 5..500 chars)
     //   - createdAt: number (int/float, required)
+    //
+    // Collection: orders
+    // Document ID: {orderCode}
+    // Public `get` by exact orderCode and public `create` (customer checkout);
+    // admin-only `list`, `update` (status & updatedAt only), and `delete`.
+    // Fields:
+    //   - orderCode: string (required, must equal {orderCode}, 6..32 chars, immutable)
+    //   - status: string (required, 'pendiente' on create; enum on update:
+    //       'pendiente', 'confirmada', 'completada', 'cancelada')
+    //   - customerName: string (required, 0..60 chars, immutable)
+    //   - customerNote: string (required, 0..300 chars, immutable)
+    //   - items: list (required, 1..30 order item maps, immutable)
+    //   - subtotalUsd: number (required, 0..100000, immutable)
+    //   - discountPct: number (required, 0..50, immutable)
+    //   - discountUsd: number (required, 0..subtotalUsd+0.01, immutable)
+    //   - totalUsd: number (required, 0..100000, immutable)
+    //   - totalLocal: number (required, 0..10000000000, immutable)
+    //   - localCurrencyCode: string (required, 1..10 chars, immutable)
+    //   - exchangeRate: number (required, > 0 and <= 100000000, immutable)
+    //   - rateMode: string (required, enum: 'bcv-auto', 'binance-p2p', 'manual', immutable)
+    //   - deliveryMethod: string (required, 0..80 chars, immutable)
+    //   - createdAt: number (int/float, required, immutable)
+    //   - updatedAt: number (int/float, required)
     //
     // ===============================================================
 
@@ -163,7 +187,7 @@ service cloud.firestore {
     }
 
     function isValidTurkeyPricing(tp) {
-      let allowedKeys = [
+      let requiredKeys = [
         'enabled',
         'costMode',
         'card50Usd',
@@ -185,10 +209,36 @@ service cloud.firestore {
         'dealsMinDiscount',
         'dealsMaxCount'
       ];
+      let allowedKeys = [
+        'enabled',
+        'costMode',
+        'card50Usd',
+        'card100Usd',
+        'card300Usd',
+        'card500Usd',
+        'card1000Usd',
+        'card1500Usd',
+        'card3000Usd',
+        'card5000Usd',
+        'minMarginUsd',
+        'maxMarginUsd',
+        'competitiveCapEnabled',
+        'competitiveUndercutPct',
+        'rounding',
+        'showDiscountBadge',
+        'showGiftGameBadge',
+        'autoPublishDeals',
+        'dealsMinDiscount',
+        'dealsMaxCount',
+        'smallCardsEnabled',
+        'minOrderEnabled',
+        'minOrderUsd',
+        'minOrderDiscountPct'
+      ];
 
       return tp is map &&
         tp.keys().hasOnly(allowedKeys) &&
-        tp.keys().hasAll(allowedKeys) &&
+        tp.keys().hasAll(requiredKeys) &&
         tp.enabled is bool &&
         tp.costMode is string &&
         tp.costMode in ['per-lira', 'giftcard-pack'] &&
@@ -236,7 +286,11 @@ service cloud.firestore {
         tp.dealsMinDiscount <= 95 &&
         tp.dealsMaxCount is int &&
         tp.dealsMaxCount >= 1 &&
-        tp.dealsMaxCount <= 60;
+        tp.dealsMaxCount <= 60 &&
+        (!('smallCardsEnabled' in tp) || tp.smallCardsEnabled is bool) &&
+        (!('minOrderEnabled' in tp) || tp.minOrderEnabled is bool) &&
+        (!('minOrderUsd' in tp) || (isValidNumber(tp.minOrderUsd) && tp.minOrderUsd >= 0 && tp.minOrderUsd <= 500)) &&
+        (!('minOrderDiscountPct' in tp) || (isValidNumber(tp.minOrderDiscountPct) && tp.minOrderDiscountPct >= 0 && tp.minOrderDiscountPct <= 50));
     }
 
     function isValidStoreSettings(data) {
@@ -291,6 +345,62 @@ service cloud.firestore {
         isValidNumber(data.createdAt);
     }
 
+    function isValidNewOrder(data, orderCode) {
+      let allowedFields = [
+        'orderCode',
+        'status',
+        'customerName',
+        'customerNote',
+        'items',
+        'subtotalUsd',
+        'discountPct',
+        'discountUsd',
+        'totalUsd',
+        'totalLocal',
+        'localCurrencyCode',
+        'exchangeRate',
+        'rateMode',
+        'deliveryMethod',
+        'createdAt',
+        'updatedAt'
+      ];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(allowedFields) &&
+        data.orderCode == orderCode &&
+        validStringLength(data.orderCode, 6, 32) &&
+        data.status == 'pendiente' &&
+        validStringLength(data.customerName, 0, 60) &&
+        validStringLength(data.customerNote, 0, 300) &&
+        data.items is list &&
+        data.items.size() >= 1 &&
+        data.items.size() <= 30 &&
+        isValidNumber(data.subtotalUsd) &&
+        data.subtotalUsd >= 0 &&
+        data.subtotalUsd <= 100000 &&
+        isValidNumber(data.discountPct) &&
+        data.discountPct >= 0 &&
+        data.discountPct <= 50 &&
+        isValidNumber(data.discountUsd) &&
+        data.discountUsd >= 0 &&
+        data.discountUsd <= data.subtotalUsd + 0.01 &&
+        isValidNumber(data.totalUsd) &&
+        data.totalUsd >= 0 &&
+        data.totalUsd <= 100000 &&
+        isValidNumber(data.totalLocal) &&
+        data.totalLocal >= 0 &&
+        data.totalLocal <= 10000000000 &&
+        validStringLength(data.localCurrencyCode, 1, 10) &&
+        isValidNumber(data.exchangeRate) &&
+        data.exchangeRate > 0 &&
+        data.exchangeRate <= 100000000 &&
+        data.rateMode is string &&
+        data.rateMode in ['bcv-auto', 'binance-p2p', 'manual'] &&
+        validStringLength(data.deliveryMethod, 0, 80) &&
+        isValidNumber(data.createdAt) &&
+        isValidNumber(data.updatedAt);
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -331,6 +441,20 @@ service cloud.firestore {
       allow read: if true;
       allow create: if isValidReview(request.resource.data);
       allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // Customer orders: exact-code lookup (`get`) and public checkout (`create`);
+    // admin-only listing, status updates, and deletion
+    match /orders/{orderCode} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if isValidNewOrder(request.resource.data, orderCode);
+      allow update: if isAdmin() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        request.resource.data.status is string &&
+        request.resource.data.status in ['pendiente', 'confirmada', 'completada', 'cancelada'] &&
+        isValidNumber(request.resource.data.updatedAt);
       allow delete: if isAdmin();
     }
 

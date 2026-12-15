@@ -9,6 +9,8 @@ interface GameCardProps {
   priority?: boolean;
   discountPercent?: number;
   hasGiftGame?: boolean;
+  minOrderUsd?: number;
+  minOrderDiscountPct?: number;
   officialMeta?: GameOfficialMeta;
   customerReviewCount?: number;
   customerAvgRating?: number;
@@ -30,6 +32,8 @@ export const GameCard = memo(function GameCard({
   priority = false,
   discountPercent = 0,
   hasGiftGame = false,
+  minOrderUsd = 0,
+  minOrderDiscountPct = 0,
   officialMeta,
   customerReviewCount = 0,
   customerAvgRating = 0,
@@ -162,6 +166,19 @@ export const GameCard = memo(function GameCard({
         </div>
 
         <div className="space-y-2 sm:space-y-3">
+          {game.available && minOrderUsd > 0 && game.priceUsd < minOrderUsd && (
+            <div className="rounded-lg border border-amber-400/30 bg-amber-500/10 px-2 py-1 text-[10px] font-semibold text-amber-300 sm:text-[11px]">
+              <span className="sm:hidden">
+                Consumo mín. {formatUsd(minOrderUsd)}
+                {minOrderDiscountPct > 0 ? ` (-${minOrderDiscountPct}%)` : ''}
+              </span>
+              <span className="hidden sm:inline">
+                Disponible bajo consumo mín. de {formatUsd(minOrderUsd)} USD
+                {minOrderDiscountPct > 0 ? ` · -${minOrderDiscountPct}%` : ''}
+              </span>
+            </div>
+          )}
+
           <div className="rounded-xl border border-white/5 bg-[#0B0E11]/80 px-2.5 py-1.5 sm:px-3 sm:py-2">
             <div className="flex items-baseline justify-between gap-1.5">
               <span className="font-display text-base font-bold text-white sm:text-xl">

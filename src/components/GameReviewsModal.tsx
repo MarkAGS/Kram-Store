@@ -27,6 +27,8 @@ interface GameReviewsModalProps {
   reviews: GameReview[];
   discountPercent?: number;
   hasGiftGame?: boolean;
+  minOrderUsd?: number;
+  minOrderDiscountPct?: number;
   cartQuantity: number;
   onAdd: (game: Game) => void;
   onUpdateQuantity: (gameId: string, delta: number) => void;
@@ -70,6 +72,8 @@ export function GameReviewsModal({
   reviews,
   discountPercent = 0,
   hasGiftGame = false,
+  minOrderUsd = 0,
+  minOrderDiscountPct = 0,
   cartQuantity,
   onAdd,
   onUpdateQuantity,
@@ -208,6 +212,16 @@ export function GameReviewsModal({
                 </p>
               )}
             </div>
+
+            {game.available && minOrderUsd > 0 && game.priceUsd < minOrderUsd && (
+              <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-200">
+                Juego disponible bajo consumo mínimo de{' '}
+                <span className="font-bold text-amber-300">{formatUsd(minOrderUsd)} USD</span>.
+                {minOrderDiscountPct > 0
+                  ? ` Al completarlo con otros títulos obtienes ${minOrderDiscountPct}% de descuento automático.`
+                  : ' Puedes combinarlo con otros títulos del catálogo para completar tu pedido.'}
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0B0E11] p-3.5">
               <div>

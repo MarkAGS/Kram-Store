@@ -1,5 +1,6 @@
 import {
   Gamepad2,
+  Receipt,
   RefreshCw,
   Search,
   ShoppingCart,
@@ -29,8 +30,10 @@ interface NavbarProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
   cartCount: number;
+  ordersCount?: number;
   totalGames?: number;
   onOpenCart: () => void;
+  onOpenOrders?: () => void;
   onResetHome: () => void;
 }
 
@@ -43,8 +46,10 @@ export function Navbar({
   searchQuery,
   onSearchChange,
   cartCount,
+  ordersCount = 0,
   totalGames,
   onOpenCart,
+  onOpenOrders,
   onResetHome,
 }: NavbarProps) {
   const showBadge = settings.showRateBadge;
@@ -241,7 +246,24 @@ export function Navbar({
           </div>
         </div>
 
-        <div className="order-2 flex items-center gap-2.5 md:order-3">
+        <div className="order-2 flex items-center gap-2 md:order-3">
+          {onOpenOrders && (
+            <button
+              type="button"
+              onClick={onOpenOrders}
+              aria-label="Mis pedidos"
+              className="relative inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#13181F] px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-emerald-500/40 hover:bg-[#181F29] hover:text-white sm:text-sm"
+            >
+              <Receipt className="h-4 w-4 text-emerald-400" />
+              <span className="hidden sm:inline">Pedidos</span>
+              {ordersCount > 0 && (
+                <span className="inline-flex min-w-4 items-center justify-center rounded-full bg-emerald-500/20 px-1 text-[10px] font-bold text-emerald-300">
+                  {ordersCount}
+                </span>
+              )}
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onOpenCart}
