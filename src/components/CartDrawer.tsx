@@ -112,11 +112,20 @@ export function CartDrawer({
       setCreatedOrder({ order, whatsappUrl, message });
       onOrderCreated?.(order);
       onClearCart();
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      try {
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      } catch {
+        // If browser blocks async popup on mobile, the confirmation screen exposes a direct <a> CTA.
+      }
     } catch (err) {
-      setOrderError(
-        err instanceof Error ? err.message : 'No se pudo generar tu orden. Intenta de nuevo.'
-      );
+      const msg = err instanceof Error ? err.message : '';
+      if (/IndexedDb|unavailable|network|offline/i.test(msg)) {
+        setOrderError(
+          'Hubo un problema temporal de conexión al registrar tu orden. Recarga la página e intenta de nuevo.'
+        );
+      } else {
+        setOrderError(msg || 'No se pudo generar tu orden. Intenta de nuevo.');
+      }
     } finally {
       setSubmittingOrder(false);
     }
