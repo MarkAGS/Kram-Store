@@ -19,7 +19,6 @@ import {
   subscribeGames,
   subscribeSettings,
 } from './services/catalogService';
-import { readCustomerRecentOrders } from './services/orderService';
 import { subscribeReviews } from './services/reviewService';
 import { dealToGame } from './services/xboxDealsService';
 import {
@@ -37,9 +36,6 @@ const CartDrawer = lazy(() =>
 );
 const GameReviewsModal = lazy(() =>
   import('./components/GameReviewsModal').then((m) => ({ default: m.GameReviewsModal }))
-);
-const MyOrdersModal = lazy(() =>
-  import('./components/MyOrdersModal').then((m) => ({ default: m.MyOrdersModal }))
 );
 
 const CART_STORAGE_KEY = 'catalogo_cart_v1';
@@ -192,10 +188,6 @@ export function App() {
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [sortBy, setSortBy] = useState<SortOption>('newest');
   const [cartOpen, setCartOpen] = useState(false);
-  const [ordersModalOpen, setOrdersModalOpen] = useState(false);
-  const [recentOrdersCount, setRecentOrdersCount] = useState(
-    () => readCustomerRecentOrders().length
-  );
   const [cartEntries, setCartEntries] = useState<StoredCartEntry[]>(() => readStoredCart());
   const [visibleCount, setVisibleCount] = useState(60);
   const [selectedReviewGame, setSelectedReviewGame] = useState<Game | null>(null);
@@ -425,10 +417,8 @@ export function App() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         cartCount={totalCartCount}
-        ordersCount={recentOrdersCount}
         totalGames={resolvedEntries.length}
         onOpenCart={() => setCartOpen(true)}
-        onOpenOrders={() => setOrdersModalOpen(true)}
         onResetHome={handleResetHome}
       />
 
@@ -563,7 +553,7 @@ export function App() {
         </div>
       </footer>
 
-      {!cartOpen && !activeModalGame && !ordersModalOpen && (
+      {!cartOpen && !activeModalGame && (
         <a
           href={directWhatsappUrl}
           target="_blank"
@@ -579,7 +569,7 @@ export function App() {
         </a>
       )}
 
-      {totalCartCount > 0 && !cartOpen && !activeModalGame && !ordersModalOpen && (
+      {totalCartCount > 0 && !cartOpen && !activeModalGame && (
         <div className="fixed inset-x-3 bottom-3 z-30 md:hidden">
           <button
             type="button"
@@ -626,8 +616,6 @@ export function App() {
             onUpdateQuantity={handleUpdateCartQty}
             onRemoveItem={handleRemoveCartItem}
             onClearCart={handleClearCart}
-            onOrderCreated={() => setRecentOrdersCount(readCustomerRecentOrders().length)}
-            onOpenMyOrders={() => setOrdersModalOpen(true)}
           />
         </Suspense>
       )}
@@ -651,16 +639,6 @@ export function App() {
             onAdd={handleAddToCart}
             onUpdateQuantity={handleUpdateCartQty}
             onClose={() => setSelectedReviewGame(null)}
-          />
-        </Suspense>
-      )}
-
-      {ordersModalOpen && (
-        <Suspense fallback={null}>
-          <MyOrdersModal
-            settings={effectiveSettings}
-            games={gamesWithLivePrices}
-            onClose={() => setOrdersModalOpen(false)}
           />
         </Suspense>
       )}
