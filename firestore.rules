@@ -49,8 +49,12 @@ service cloud.firestore {
     //
     // Collection: admins
     // Document ID: {uid}
-    // Managed solely via Firebase Console or Admin SDK.
-    // Clients can only check (`get`) their own admin document; list and write denied.
+    // Users can only read (`get`) their own admin document.
+    // Bootstrap owner can self-register (`create`) once; list, update, delete denied.
+    // Fields:
+    //   - role: string (required, must equal 'owner')
+    //   - email: string (required, 0..150 chars)
+    //   - createdAt: number (int/float, required)
     //
     // Collection: reviews
     // Document ID: {reviewId}
@@ -73,10 +77,16 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Check if the authenticated user has a corresponding admin record
-    function isAdmin() {
+    // Check if the request comes from the designated bootstrap owner UID
+    function isBootstrapOwner() {
       return isAuthenticated() &&
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+        request.auth.uid == 'fpxwV364pLMU7tsHbbGZkHMIEEf2';
+    }
+
+    // Check if the authenticated user is the bootstrap owner or has an admin record
+    function isAdmin() {
+      return isBootstrapOwner() ||
+        (isAuthenticated() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
     }
 
     // Validate that the document contains only the allowed fields
@@ -303,10 +313,17 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Admin registry: users can only read their own record; managed via Console/Admin SDK
+    // Admin registry: users can only read their own record; bootstrap owner can self-register once
     match /admins/{uid} {
       allow get: if isAuthenticated() && request.auth.uid == uid;
-      allow list, write: if false;
+      allow create: if isBootstrapOwner() &&
+        request.auth.uid == uid &&
+        hasOnlyAllowedFields(['role', 'email', 'createdAt']) &&
+        hasRequiredFields(['role', 'email', 'createdAt']) &&
+        request.resource.data.role == 'owner' &&
+        validStringLength(request.resource.data.email, 0, 150) &&
+        isValidNumber(request.resource.data.createdAt);
+      allow list, update, delete: if false;
     }
 
     // Customer game reviews: public read & create with strict validation; no update; admin-only delete

@@ -8,7 +8,7 @@ import {
   updatePassword,
   verifyBeforeUpdateEmail,
 } from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db, isFirebaseConfigured } from '../lib/firebase';
 
 export interface AuthState {
@@ -26,6 +26,9 @@ export const DEMO_ADMIN_PASS = 'admin123';
 // Demo login only runs in local development when Firebase env vars are not configured.
 // Production builds never expose or accept demo credentials.
 export const isDemoLoginAllowed = !isFirebaseConfigured && import.meta.env.DEV;
+
+const BOOTSTRAP_OWNER_UID =
+  import.meta.env.VITE_FIREBASE_OWNER_UID?.trim() || 'fpxwV364pLMU7tsHbbGZkHMIEEf2';
 
 function mapFirebaseAuthError(err: unknown): string {
   const code =
@@ -83,19 +86,37 @@ export function subscribeAuth(onChange: (state: AuthState) => void): () => void 
         return;
       }
 
+      const isBootstrapOwner = user.uid === BOOTSTRAP_OWNER_UID;
+      const adminRef = doc(firestoreDb, 'admins', user.uid);
+
       try {
-        const adminSnap = await getDoc(doc(firestoreDb, 'admins', user.uid));
+        const adminSnap = await getDoc(adminRef);
+        let isAdmin = isBootstrapOwner || adminSnap.exists();
+
+        if (isBootstrapOwner && !adminSnap.exists()) {
+          try {
+            await setDoc(adminRef, {
+              role: 'owner',
+              email: user.email ?? '',
+              createdAt: Date.now(),
+            });
+            isAdmin = true;
+          } catch {
+            // Transient write failure does not block the bootstrap owner session.
+          }
+        }
+
         onChange({
           uid: user.uid,
           email: user.email,
-          isAdmin: adminSnap.exists(),
+          isAdmin,
           loading: false,
         });
       } catch {
         onChange({
           uid: user.uid,
           email: user.email,
-          isAdmin: false,
+          isAdmin: isBootstrapOwner,
           loading: false,
         });
       }
