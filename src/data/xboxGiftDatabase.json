@@ -1,0 +1,3376 @@
+{
+  "generatedAt": "2026-12-15T03:23:20.946Z",
+  "count": 337,
+  "items": [
+    {
+      "xboxProductId": "9NF5DRRZP6SV",
+      "name": "Sky Roll!",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.54250.13605829829103597.613277f2-fbb7-45a4-bad4-75362a952426.cba0516c-5677-48eb-8b8d-e9de72f395e7",
+      "priceTry": 2.75,
+      "msrpTry": 2.75,
+      "refPriceUsd": 0.99,
+      "ratingCount": 180,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PDDT56XFZ0K",
+      "name": "ZooKeeper",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.41778.14155784253560762.bfabdb95-4916-4eba-aa9a-7274f45c37f8.c3b03512-ba26-42f0-a27a-c6c68f6bbbdf",
+      "priceTry": 3.12,
+      "msrpTry": 31.25,
+      "refPriceUsd": 1.09,
+      "ratingCount": 12,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N6D5ZWTBLHH",
+      "name": "Bloomyth",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.42486.14020607237849566.07f63300-c9cf-4b7c-98ed-ca26943614ce.a8db8bfc-fb4b-489f-8f18-10f02d54b09f",
+      "priceTry": 4.62,
+      "msrpTry": 14,
+      "refPriceUsd": 1.64,
+      "ratingCount": 16,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9MZ68NKXF91D",
+      "name": "Escape 2088",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.40399.13876324286353633.2b9f50b8-cda6-4ef9-84bd-071e316dabd4.d2a92833-3a0e-4436-8925-4fd9bc859c8f",
+      "priceTry": 5.1,
+      "msrpTry": 8.5,
+      "refPriceUsd": 1.79,
+      "ratingCount": 48,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N0ZL12829P4",
+      "name": "NO THING",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.61680.13911716453681385.af8f5b49-b84b-4d9b-8434-1d5e3f2c8984.a06bc3c1-874e-4ff1-b86a-773cb3cc8181",
+      "priceTry": 5.75,
+      "msrpTry": 5.75,
+      "refPriceUsd": 1.99,
+      "ratingCount": 224,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PFF3FZ1DV3B",
+      "name": "Timberman VS",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.26466.14202062361939451.8ce349cf-3576-4fc5-9c91-f2f4fa7e2cf3.82967595-a595-4a79-be11-8bdd84a391a1",
+      "priceTry": 5.75,
+      "msrpTry": 5.75,
+      "refPriceUsd": 1.99,
+      "ratingCount": 193,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N0K7XFLF36Q",
+      "name": "Narcissus",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.4128.13923966560284937.0278a9a0-f0ed-4ea5-93bb-13016be24ba4.5acb2596-a89c-4e23-97bc-675e33c90d9d",
+      "priceTry": 5.75,
+      "msrpTry": 5.75,
+      "refPriceUsd": 1.99,
+      "ratingCount": 70,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9MWZ6225P313",
+      "name": "MIDNIGHT Remastered",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.60834.13834412847689586.0d456e49-81b8-4fea-af92-79d422cf4432.ae18751a-4162-4b27-84c2-d529f1d6722c",
+      "priceTry": 5.75,
+      "msrpTry": 5.75,
+      "refPriceUsd": 1.99,
+      "ratingCount": 32,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NLJ3VVW9JGK",
+      "name": "The Experiment: Escape Room",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.44076.13711395399861242.8d76aa14-c17b-443d-a1a2-3c890aa7e61d.40ed04e2-1eb7-4903-b2c0-f19026fea370",
+      "priceTry": 6.75,
+      "msrpTry": 11.25,
+      "refPriceUsd": 2.39,
+      "ratingCount": 89,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9MZLLZZ2VL88",
+      "name": "Cherry Tower",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.60397.13868329779063383.6a70cd11-61db-491c-b262-00103b533d02.84e524cc-6660-41f5-8956-b4a79c52b2ac",
+      "priceTry": 7.5,
+      "msrpTry": 7.5,
+      "refPriceUsd": 2.69,
+      "ratingCount": 17,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P6D0918RT3W",
+      "name": "Escape First",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.27451.14626510577280934.93f83007-71dc-45e2-ab01-5d92850fe5f6.a80674ee-bffd-4018-845c-e4caeb7bac02",
+      "priceTry": 8.4,
+      "msrpTry": 14,
+      "refPriceUsd": 2.99,
+      "ratingCount": 118,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NRG099DCJ65",
+      "name": "Curious Cases",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.27259.14388427255728230.068fe9c7-6c89-4b04-8657-602c0f17861d.3b84faff-2077-4a8e-a206-f4c27cbde7f6",
+      "priceTry": 8.4,
+      "msrpTry": 14,
+      "refPriceUsd": 2.99,
+      "ratingCount": 57,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PFHX9TM2MW0",
+      "name": "Escape First 2",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.50748.14204330830190417.8f1d8332-b71c-4bb2-b9e8-0c8f0a704902.63cf2ec4-01f9-45c1-8b10-b5c4ff2c42e5",
+      "priceTry": 8.4,
+      "msrpTry": 14,
+      "refPriceUsd": 2.99,
+      "ratingCount": 35,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N3TH9QFR0W8",
+      "name": "Jurassic Pinball",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.20626.13996121793871277.c1620ad6-5c07-4842-b034-84c7991b0c91.3a4f20b4-8fa5-4265-b4bb-c5ed62e8b308",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 90,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N7B00Z4MWGQ",
+      "name": "15in1 Solitaire",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.61335.14072495223992905.aecb594a-27e1-44a1-9f9e-71dcccf07908.ccc095ce-9d68-42da-af5b-ae627430947b",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 58,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9MWVDZDT9NTN",
+      "name": "Touchdown Pinball",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.59845.13831899588425405.96d5bb63-1eb4-4ffb-9b86-c289a7d40a7f.7a97c000-5759-4db5-854a-78817e5da84a",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 57,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PBTH183Z1SK",
+      "name": "Dragon Pinball",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.58570.14116371917275274.35ba7e4a-35be-4f10-9786-be5d2a0aed75.8c97b800-65b4-4094-a5de-1f15a1e5ae61",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 50,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PFZ3QGKCKZ4",
+      "name": "Shark Pinball",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.35299.14196060882578625.72e495dd-2eea-4386-9437-55321baed735.3ea182d9-6309-41f2-836f-47179e67189f",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 40,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NZFHL354C12",
+      "name": "Halloween Pinball",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.44306.14481860208104443.bd03dae0-23ba-4321-affe-14d41734b87c.9636ffe4-5e37-4abe-9d01-5fd4df2cbb6a",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 40,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NX284JVG8N7",
+      "name": "Mummy Pinball",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.23483.14438452378934472.fff81a11-59e5-449d-bc55-ecbfd84e5742.fd4b340c-da53-423a-bb84-a8a841352fd4",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 32,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P3CFT9QZNX5",
+      "name": "Titans Pinball",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.55739.14540543461489234.7d138939-dc95-4bcc-af26-8058a639957e.86fcd876-d7a2-489c-8266-f780947b6a8d",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 31,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P8K95CWTHX8",
+      "name": "World Soccer Pinball",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.8681.14090849221813683.16231075-46ad-4570-ad28-154a642f603a.524f4f15-b259-4cd7-b45b-7c1bacee8db7",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 31,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PHL6XLQC875",
+      "name": "Pirates Pinball",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.9998.14229778272436568.86534928-c585-45a1-9e9c-1016244087c0.adfea6f1-8523-49f6-be6f-858bc6d857b3",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 28,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P0ZD22M5K6H",
+      "name": "Kittens and Yarn",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.831.14522022404840744.afd75448-a179-43b4-beda-ca716e2cc98b.c3cdfbf7-5678-4295-b428-8017f47c1e84",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 28,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NVJGRV0X1ZD",
+      "name": "Safari Pinball",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.6553.14397843132239601.e5638ad3-2d89-4186-95ad-fe2c2db91610.e4560ba7-cae5-4c88-bf70-4c4465afce27",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 27,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9MV2TRX701DG",
+      "name": "Werewolf Pinball",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.37424.13796886059199565.5e9d5fb5-9687-42c7-8e22-1f51db842e88.fcc4a260-b2d9-4f6d-8c2c-4fb56d7a08b7",
+      "priceTry": 8.5,
+      "msrpTry": 8.5,
+      "refPriceUsd": 2.99,
+      "ratingCount": 24,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9MZKHLD9RFF6",
+      "name": "Gunma's Ambition -You and me are Gunma- Reiwa 2nd national census edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.42074.13868716330776959.30f8fcec-62ff-428c-af7c-520d1cdc3dd6.72f00b3b-f8e1-4ebb-ae4a-500d7305dcd7",
+      "priceTry": 11.25,
+      "msrpTry": 11.25,
+      "refPriceUsd": 3.99,
+      "ratingCount": 67,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9MSQC8PZPZG5",
+      "name": "Colorful Boi",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.25034.13823517157297986.ac7b3abe-434e-4d55-b5a3-f26b3fcb02f9.654bddb6-ba28-442a-b9b1-4a6a6f67c594",
+      "priceTry": 11.25,
+      "msrpTry": 11.25,
+      "refPriceUsd": 3.99,
+      "ratingCount": 51,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N73W1728BG8",
+      "name": "Control:Override",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.32674.14006369925896435.27be6cad-5ee7-4480-b1fa-845c660fa1aa.17a1578c-4223-418a-8dd1-b3be98da2aa3",
+      "priceTry": 11.25,
+      "msrpTry": 11.25,
+      "refPriceUsd": 3.99,
+      "ratingCount": 38,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9MX8TQ5VQ67S",
+      "name": "Hole Theory",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.40741.13894048423621429.05194bbd-1e09-47c8-9a9b-e0eadde81715.022bd28c-e220-4f50-84fe-180962fd7980",
+      "priceTry": 11.25,
+      "msrpTry": 11.25,
+      "refPriceUsd": 3.99,
+      "ratingCount": 19,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NLVXZ5KMWX0",
+      "name": "Escape First 3 Multiplayer",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.19797.13704080773887659.400e23d7-ee03-4c4d-9f40-5466859bcfda.349f5b10-4152-41f7-897c-798e6567745b",
+      "priceTry": 11.85,
+      "msrpTry": 19.75,
+      "refPriceUsd": 4.19,
+      "ratingCount": 37,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P7MSBMJJD5M",
+      "name": "XEL",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.33433.14104696140309278.bdb6ee37-e9fd-4b62-8b10-061ca136c9e4.59d2b0fd-6661-4276-a165-3441fcf071c9",
+      "priceTry": 12.22,
+      "msrpTry": 122.25,
+      "refPriceUsd": 1.89,
+      "ratingCount": 49,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NF01RQTH4QH",
+      "name": "Back to Belt",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.56114.13604644656868780.dea0ec19-c5a3-44c1-a8d7-80237e48cf33.7efd3f32-3933-4dba-ba42-ec1f4609ea50",
+      "priceTry": 12.75,
+      "msrpTry": 12.75,
+      "refPriceUsd": 1.99,
+      "ratingCount": 41,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NRSCXJVLKHH",
+      "name": "Zombies ruined my day",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.45927.14381337835810370.b6ad01bd-9e8f-40b6-bd07-c32a92a09f6a.c22cff72-a65a-45bd-b4ef-356c85e3e394",
+      "priceTry": 13.28,
+      "msrpTry": 13.28,
+      "refPriceUsd": 3.99,
+      "ratingCount": 90,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N5JR0GNLPCT",
+      "name": "Zombie Hill Racing",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.65467.14037018727648960.75cc35cd-33af-4694-a681-40ef5f03daf8.79c00e7d-4ac5-43da-9d03-00cb0f8fd71f",
+      "priceTry": 13.28,
+      "msrpTry": 13.28,
+      "refPriceUsd": 3.99,
+      "ratingCount": 80,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NXD01ZL7VBR",
+      "name": "Solitaire TriPeaks Flowers",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.19945.14427670161788884.7bae8cd9-f0aa-4890-bc2a-da72eb3e425c.01e5a292-9204-44fb-89c9-87ec6520c959",
+      "priceTry": 13.28,
+      "msrpTry": 13.28,
+      "refPriceUsd": 3.99,
+      "ratingCount": 55,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PKPCQGQ2RZ9",
+      "name": "Escape First Alchemist",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.30838.14258741107754172.90f988fc-06e9-4e1c-80e3-e8d217356bed.5e7a2656-7948-4a7c-9d66-379f5eff2287",
+      "priceTry": 13.5,
+      "msrpTry": 22.5,
+      "refPriceUsd": 4.79,
+      "ratingCount": 46,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N46B8WQR3P0",
+      "name": "StickType",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.13056.13993481515382957.d67b6ea3-53d8-4a85-84e1-cf8a43ae9224.b09703ce-f4e9-4972-a663-b776d18dc73f",
+      "priceTry": 14,
+      "msrpTry": 14,
+      "refPriceUsd": 4.99,
+      "ratingCount": 175,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N59FDKW8RTQ",
+      "name": "ShapeNeon Chaos",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.65322.13971761802677719.168bda28-8897-4d69-b201-c92425af7a47.bec64718-bb86-442e-8961-a434bf85c84e",
+      "priceTry": 14,
+      "msrpTry": 14,
+      "refPriceUsd": 4.99,
+      "ratingCount": 59,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NZ9TFKFLX9H",
+      "name": "Zumba - Treasure of the Marble Sea",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.29323.14479597309314314.be2343b4-d3aa-436b-80fb-f49098c25628.34a41568-6e93-45f6-8e18-4bcdc208d5cd",
+      "priceTry": 14,
+      "msrpTry": 14,
+      "refPriceUsd": 4.99,
+      "ratingCount": 58,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NFM82JG1DS8",
+      "name": "CROSSBOW: Bloodnight",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.36841.13591972299079559.7ad5fa56-280f-4273-a296-b96fae99aa8b.ffe8277c-453d-41e7-a31a-fc1a6b2a8186",
+      "priceTry": 14,
+      "msrpTry": 14,
+      "refPriceUsd": 4.99,
+      "ratingCount": 47,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P8RXNL2PXZT",
+      "name": "PuzzlePet - Feed Your Cat",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.25753.14086416076035520.691b8db8-c40f-44fb-ad39-f5e51a54d62c.3fe0b39d-e8da-4666-b7a0-a90b4826aa5c",
+      "priceTry": 14,
+      "msrpTry": 14,
+      "refPriceUsd": 4.99,
+      "ratingCount": 47,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PC575GPLN9J",
+      "name": "1 Square",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.16217.14176055470483273.190124e1-2c33-4f6a-be81-3f55cc0c6fa1.8f3bf9e1-6cbf-4320-b2f3-61ed26f97639",
+      "priceTry": 14,
+      "msrpTry": 14,
+      "refPriceUsd": 4.99,
+      "ratingCount": 23,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P28L4SKTGHF",
+      "name": "90'' Soccer",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.28000.14562032533992616.adaa49cb-5938-4113-8fb6-cd4bb54880a9.bcad5000-c59a-4f9b-a8a2-d7058a36712b",
+      "priceTry": 14,
+      "msrpTry": 14,
+      "refPriceUsd": 4.99,
+      "ratingCount": 18,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9MSW00FSWNGT",
+      "name": "(Dis)Assemble",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.37052.13820517433126386.b94d0ef6-d4fc-4fa0-b843-09dfd9cfac77.da1fb1d6-85c0-425d-833a-6d5065e7ba48",
+      "priceTry": 14,
+      "msrpTry": 14,
+      "refPriceUsd": 4.99,
+      "ratingCount": 8,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9N9STPNDBBPD",
+      "name": "Zumba - Marble Zombie Invasion",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.52738.13531041273271357.a732f369-3023-4742-a97b-c3602d6718e4.6fafab04-6986-44a4-8a78-bbee05cc5053",
+      "priceTry": 14,
+      "msrpTry": 14,
+      "refPriceUsd": 4.99,
+      "ratingCount": 8,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9P4NPX597M8S",
+      "name": "(Dis)Assemble (Xbox One)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.37052.14585148206183915.eab4bdeb-648c-41f7-bf48-2a7c79a351e0.893e386d-fb94-409a-8f10-4444382cdb25",
+      "priceTry": 14,
+      "msrpTry": 14,
+      "refPriceUsd": 4.99,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PFJZBFJ5SF0",
+      "name": "(Dis)Assemble (Windows)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.37052.14204029178442233.5ee532bc-f47d-4349-8cc1-482496f92dd6.7485d857-4af9-43fd-ae0c-18c21f2f7ebf",
+      "priceTry": 14,
+      "msrpTry": 14,
+      "refPriceUsd": 4.99,
+      "ratingCount": 2,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N171CGFVT1L",
+      "name": "Vambrace: Cold Soul",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.39189.13906830603383283.4b2c9d55-9b0d-4981-8666-c78aa9f2fa80.ada82054-fe85-4495-b988-de08691a64c2",
+      "priceTry": 14.25,
+      "msrpTry": 71.25,
+      "refPriceUsd": 4.99,
+      "ratingCount": 608,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P6G5C4H4CQD",
+      "name": "Sudoku Classic X",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.21174.14620620612103355.c31c8390-49f1-4e8e-ba12-e5d01049468f.a3e7b9b1-1bd4-4fb4-a0bf-dd58d106a40e",
+      "priceTry": 14.5,
+      "msrpTry": 14.5,
+      "refPriceUsd": 5.09,
+      "ratingCount": 59,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PH13JG7PZN2",
+      "name": "The Coma 2: Vicious Sisters",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.38138.14245095085605425.c44f9abc-6e43-4a94-b79d-3781b6c2dc59.5f9ffca2-e4cc-4837-a519-692d03e2e851",
+      "priceTry": 16.12,
+      "msrpTry": 53.75,
+      "refPriceUsd": 5.69,
+      "ratingCount": 122,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NXMDCKXDWBP",
+      "name": "Nexoria: Dungeon Rogue Heroes",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.31514.14493005111367242.b72277b9-4f58-4277-ac72-c122eb09084d.7e9feb3b-1e04-4cce-96cc-3e418ee1b2b9",
+      "priceTry": 16.51,
+      "msrpTry": 16.51,
+      "refPriceUsd": 4.99,
+      "ratingCount": 224,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P6MVCG6NT8F",
+      "name": "SiNKR",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.31243.14616675646827718.507df8cd-e6a9-4026-9a97-c6078d897628.ad48c67a-fa48-445f-aa00-7a52c6e2d94d",
+      "priceTry": 16.51,
+      "msrpTry": 16.51,
+      "refPriceUsd": 4.99,
+      "ratingCount": 69,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PJ9F5MGT8V4",
+      "name": "SiNKR 2",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.19320.14215794956866895.bd2545df-667b-41b2-9e56-5de22c29e70c.af995934-2199-48d2-8882-a110e3aed8dc",
+      "priceTry": 16.51,
+      "msrpTry": 16.51,
+      "refPriceUsd": 4.99,
+      "ratingCount": 31,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PLS345JFDPC",
+      "name": "Green Soldiers Heroes: Extreme Bikers",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.2224.14307543651931342.fed909a0-5d6f-4402-8e86-4b1baa3c3d21.f7dfffab-0ce5-42c6-b5e1-3bfa17e40059",
+      "priceTry": 16.75,
+      "msrpTry": 16.75,
+      "refPriceUsd": 5.99,
+      "ratingCount": 75,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9MZD6S33M97J",
+      "name": "8-Ball Pocket",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.50764.13872531912981081.6fc46326-deb4-48c2-b08e-3f53f66abe87.53a868fd-0293-45c9-a033-d554fee97cab",
+      "priceTry": 17,
+      "msrpTry": 17,
+      "refPriceUsd": 5.99,
+      "ratingCount": 96,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NL7RHXWWDPV",
+      "name": "Zumania",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.20832.13716939475815615.f30b2c28-b1e5-45b9-baa5-768bedfae8e6.923d8bc7-8981-4712-a9d4-6557708e0a68",
+      "priceTry": 17,
+      "msrpTry": 17,
+      "refPriceUsd": 5.99,
+      "ratingCount": 36,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NCKCM45D6V9",
+      "name": "9Ball Pocket",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.4003.13566602091997882.6c77c1c8-9705-4282-a6c1-f0a42060b82a.e8f3d88c-787c-4145-a8f5-b52cb8c056c3",
+      "priceTry": 17,
+      "msrpTry": 17,
+      "refPriceUsd": 5.99,
+      "ratingCount": 29,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NJ4HGH5CPG0",
+      "name": "Island Farmer",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.64509.13683649718108535.cc1f36a5-e1e3-4ef8-a714-abb22667ac83.af41e444-f140-4059-ac0b-411acba8937c",
+      "priceTry": 19.25,
+      "msrpTry": 19.25,
+      "refPriceUsd": 2.99,
+      "ratingCount": 147,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PGRH574M0Z7",
+      "name": "Ping Pong Up",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.37663.14245999939094546.d186311b-8f66-4196-a0b9-95fd877c0a26.5b43a27a-9aaf-45a6-a3d5-cc652041933b",
+      "priceTry": 19.75,
+      "msrpTry": 19.75,
+      "refPriceUsd": 6.99,
+      "ratingCount": 8,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9MVJZZ62QJ80",
+      "name": "1 Square (Bundle)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.16217.13862102376423623.881b7663-1714-402e-b0e1-346ec59965d3.456a7fed-9ee6-44b0-bccf-b3743ecace49",
+      "priceTry": 22.25,
+      "msrpTry": 22.25,
+      "refPriceUsd": 7.89,
+      "ratingCount": 2,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P3W2D5RVB75",
+      "name": "WildTrax Racing",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.39980.14534866789889688.5b511948-412f-4ebf-b537-66cf226b4abb.0f7b83fd-607c-452b-a397-6472ba150b0c",
+      "priceTry": 22.5,
+      "msrpTry": 22.5,
+      "refPriceUsd": 7.99,
+      "ratingCount": 72,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N345MHDC8K6",
+      "name": "Farm Builder",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.49209.13944209631663627.bcbea54a-011c-4d2d-b12c-7c9e1c2bb0cb.1f29552d-b6cf-4f1b-9047-78b1ac7b0f67",
+      "priceTry": 22.5,
+      "msrpTry": 22.5,
+      "refPriceUsd": 7.99,
+      "ratingCount": 22,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NL85B07P6J9",
+      "name": "Tri6: Infinite",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.11489.13716647013057326.c2f7adc5-a388-425b-8dad-cb905de56f9c.1bf3ebc0-bb13-4641-a45d-84df6957d3e3",
+      "priceTry": 22.5,
+      "msrpTry": 22.5,
+      "refPriceUsd": 7.99,
+      "ratingCount": 21,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PP3301FVG9H",
+      "name": "JellyCar Worlds",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.54993.14336870763438034.f48c5711-0ffd-4da8-81a5-3d5c2d680a3d.90afd40b-8f9b-4f25-95b3-c5469eeb6cdd",
+      "priceTry": 22.5,
+      "msrpTry": 22.5,
+      "refPriceUsd": 7.99,
+      "ratingCount": 17,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PD8TB6PTN2D",
+      "name": "My Horse Stories",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.15634.14154281795305607.c4a681ab-f9c0-4f57-aa24-9f86ff628e23.315ced45-53f5-4736-aad9-677fb11aa60a",
+      "priceTry": 22.5,
+      "msrpTry": 22.5,
+      "refPriceUsd": 7.99,
+      "ratingCount": 12,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NWFMGV0W6NX",
+      "name": "(Dis)Assemble Xbox Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.24602.14450428718079379.ff70474c-e6bf-4a4b-9802-fb3d88e99db2.243e2a64-623c-48a6-96bf-14ab7319f72a",
+      "priceTry": 22.5,
+      "msrpTry": 22.5,
+      "refPriceUsd": 7.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "BVK0VM761V51",
+      "name": "10 Second Ninja X",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.36803.70944383114460624.227b88cb-caa7-4d96-9699-8329632b51c9.cd8fb0c4-4222-4abc-9960-d468a430d8d6",
+      "priceTry": 25,
+      "msrpTry": 25,
+      "refPriceUsd": 9.99,
+      "ratingCount": 366,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NSFS4FD6HF9",
+      "name": "Golfing in Aether",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.27590.14364549541261148.0482202b-8b78-4430-96b2-572e8f628658.4ffb5035-1c9e-4fa3-bc59-72d66259da08",
+      "priceTry": 25,
+      "msrpTry": 25,
+      "refPriceUsd": 9.99,
+      "ratingCount": 68,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NFVPRCP0PNC",
+      "name": "The Strange Story Of Brian Fisher: Chapter 1",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.25923.13587353900076032.c425fae9-02f5-41b5-8d5a-ef711f9eb0e3.a328a470-160b-4266-8e61-acc4f9844dcf",
+      "priceTry": 25.75,
+      "msrpTry": 25.75,
+      "refPriceUsd": 3.99,
+      "ratingCount": 33,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P14J9831SBP",
+      "name": "PictoQuest",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.49879.14514252324906990.bcd5abeb-8422-4c2d-91b5-846b603f6804.9c11dcc6-22e0-42f8-94cb-5e564c3fab63",
+      "priceTry": 26.54,
+      "msrpTry": 26.54,
+      "refPriceUsd": 7.99,
+      "ratingCount": 83,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N6781PMXC02",
+      "name": "Turbo Golf Racing",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.51431.14023533452078841.712f8f21-7efa-4130-9c82-a55506b403bb.354e80ef-dc7f-4f52-9316-7268c0dabea9",
+      "priceTry": 28.75,
+      "msrpTry": 28.75,
+      "refPriceUsd": 9.99,
+      "ratingCount": 1951,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NBLGGH68LSX",
+      "name": "Riptide GP: Renegade",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.56000.13510798886672787.b8bf7685-c260-447e-9378-4c9208d949b6.48d2508e-8ba7-4a09-b803-8d04301359fa",
+      "priceTry": 28.75,
+      "msrpTry": 28.75,
+      "refPriceUsd": 9.99,
+      "ratingCount": 814,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P37Z9WHKN7L",
+      "name": "Rally Rock 'N Racing",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.52859.14547192823319835.0b038442-d48a-4cf8-abc8-42fbd620d54a.377a98f6-d448-49e7-841f-7258cc309782",
+      "priceTry": 28.75,
+      "msrpTry": 28.75,
+      "refPriceUsd": 9.99,
+      "ratingCount": 114,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NS6HRJ20RPC",
+      "name": "Speed Truck Racing",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.47512.14368982607327450.09704492-f133-4056-8d2a-3228b67972bb.30c7a616-0cd7-4750-9112-209413762a19",
+      "priceTry": 28.75,
+      "msrpTry": 28.75,
+      "refPriceUsd": 9.99,
+      "ratingCount": 93,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P0RZ0WCLMFM",
+      "name": "Total Arcade Racing",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.62389.14525588192841666.cefddc2d-e0e8-425e-83fa-317506aeea91.0a0e4e70-24ad-4667-857e-a448de5dc23a",
+      "priceTry": 28.75,
+      "msrpTry": 28.75,
+      "refPriceUsd": 9.99,
+      "ratingCount": 37,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N3LM1RCCFSQ",
+      "name": "LOUD: My Road to Fame",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.61833.14000392297651765.5feb81b3-5a15-4175-9d5f-8cfb33bf4736.4db080d8-1252-48b3-b4d2-1cea4623aa41",
+      "priceTry": 28.75,
+      "msrpTry": 28.75,
+      "refPriceUsd": 9.99,
+      "ratingCount": 14,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NZNH75CMXZX",
+      "name": "(Dis)Assemble Xbox + Windows Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.25171.14477241096497485.a3c946b0-e792-427b-b522-2ea8807d1600.b93551c5-1475-406a-bb1b-cf7d1a13914b",
+      "priceTry": 30,
+      "msrpTry": 30,
+      "refPriceUsd": 10.49,
+      "ratingCount": 1,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "BS8M9DCFB5BJ",
+      "name": "#KILLALLZOMBIES",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.17967.70179563818213655.5309dd14-c038-495b-ae62-27d5c869d81a.9c048a8d-b98e-4a1c-ac4f-b40741e52ac1",
+      "priceTry": 30.6,
+      "msrpTry": 30.6,
+      "refPriceUsd": 11.99,
+      "ratingCount": 184,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "C20209H1D7LZ",
+      "name": "Mortal Kombat XL",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.43582.65690499810545026.aa1d3860-b757-4828-bb9e-87e0858403fe.6662f982-8e5b-4f1d-b400-61208379de70",
+      "priceTry": 31.87,
+      "msrpTry": 212.5,
+      "refPriceUsd": 4.99,
+      "ratingCount": 8184,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N0ZM8PZXZX0",
+      "name": "Granja de Peepaw",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.34114.13911757595271275.03d0935f-c0f7-4c69-9b33-ff4f9a2797f8.7f4067ff-e082-4fd9-823e-d076d4fc9fd3",
+      "priceTry": 32.5,
+      "msrpTry": 32.5,
+      "refPriceUsd": 4.99,
+      "ratingCount": 165,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NRMQNR8H423",
+      "name": "La Tierra Media™: Sombras de Guerra™ - Edición Definitiva",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.28986.14384486375154576.2ff7ccd6-8b47-450d-8119-ac2626d2be3b.2b944781-e4ee-4bfa-8d28-3178fc93e842",
+      "priceTry": 32.81,
+      "msrpTry": 218.75,
+      "refPriceUsd": 5.99,
+      "ratingCount": 860,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N4TDTC6K4QG",
+      "name": "The Knight Witch",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.37552.13980581771776653.729a5d50-a1bc-4a97-9457-e42f0ff82206.5533395c-7f8e-4e69-b25a-f3e0ed97ce34",
+      "priceTry": 37.25,
+      "msrpTry": 149,
+      "refPriceUsd": 4.99,
+      "ratingCount": 338,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "BV6WLXGS887C",
+      "name": "Midnight Club: Los Angeles Complete",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.22832.71350298517625882.d6b6dacc-0dd6-4551-a6d3-56e32bc8d96f.6a15fb8c-6942-4490-9fad-3badb460cc97",
+      "priceTry": 39,
+      "msrpTry": 39,
+      "refPriceUsd": 14.99,
+      "ratingCount": 2635,
+      "consoleLabel": "Xbox 360"
+    },
+    {
+      "xboxProductId": "C3QLXK59G1N3",
+      "name": "'n Verlore Verstand",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.15756.66766931800655352.8f860e4d-abf9-43a8-ae48-80e06ccdf9b8.b627b6b8-3302-4858-bd20-7acf326650f1",
+      "priceTry": 42.5,
+      "msrpTry": 42.5,
+      "refPriceUsd": 14.99,
+      "ratingCount": 153,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PBW0RSPJ1KN",
+      "name": "#Funtime",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.13326.14115714919374145.d597be72-3f3c-4b01-8313-2ead353497c5.0d32ec4d-8d0b-4187-b8c7-324cbcce7e3a",
+      "priceTry": 42.5,
+      "msrpTry": 42.5,
+      "refPriceUsd": 14.99,
+      "ratingCount": 43,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P5JZ9KRVHWC",
+      "name": "Kill The Brickman",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.43236.14568167730648150.f1e82914-b3aa-4be9-87b3-0f9987bddf17.f17f02ff-9458-486c-b38a-bc97ab0c6a45",
+      "priceTry": 45,
+      "msrpTry": 45,
+      "refPriceUsd": 4.99,
+      "ratingCount": 66,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NWXCQHHLK6J",
+      "name": "Crazy Athletics - Summer Sports and Games",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.62473.14436325171860335.3836c5fe-c0e8-42f1-9422-87e098254988.be363798-e10c-4679-9dac-c9d81ca91f7f",
+      "priceTry": 45,
+      "msrpTry": 45,
+      "refPriceUsd": 15.99,
+      "ratingCount": 45,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9MXZSG43RCRZ",
+      "name": "Chopper Strike 2",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.63965.13880332461816340.6b4b831d-8605-43c4-837f-7cf016278bbf.08a4548c-262e-4352-a867-6ed4a7535e42",
+      "priceTry": 46,
+      "msrpTry": 46,
+      "refPriceUsd": 0.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PN148L6VSJD",
+      "name": "Hoop Shoot",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.474.14287435824332539.ebf1baf5-54fa-45bc-ae3c-d6d8118ce861.75fb8411-c8f8-4c90-be08-f937b2b9b8fb",
+      "priceTry": 46,
+      "msrpTry": 46,
+      "refPriceUsd": 0.99,
+      "ratingCount": 9,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PFFBT24PBM0",
+      "name": "Mad Streets",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.33258.14201660839599389.a29a939b-9db1-48e8-b2b4-0075c6f39349.0fb66d59-027e-4b54-8476-ac5c7982c988",
+      "priceTry": 50.14,
+      "msrpTry": 50.14,
+      "refPriceUsd": 14.99,
+      "ratingCount": 1868,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NQPP066JT6W",
+      "name": "Slimeboo",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.17851.13769471315052340.10000a29-bc68-4090-ab09-343d4098b8d2.fda0d192-4bbc-4813-ae91-840f216f3137",
+      "priceTry": 55,
+      "msrpTry": 55,
+      "refPriceUsd": 2.99,
+      "ratingCount": 14,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NPNNTCTP0W5",
+      "name": "Portal Balls",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.43398.13785416816541456.baf88e61-27c5-4654-a743-834e05fd3592.03a28d9a-6d33-435d-abd7-3fb5200259d6",
+      "priceTry": 55,
+      "msrpTry": 55,
+      "refPriceUsd": 2.99,
+      "ratingCount": 9,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PFVWXH73F97",
+      "name": "Box Align X",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.58234.14192825952117798.b47296f7-e917-432a-9294-c2735bf7913e.f35057eb-1a76-4d11-95e9-f3daef4557c8",
+      "priceTry": 56.25,
+      "msrpTry": 56.25,
+      "refPriceUsd": 1.99,
+      "ratingCount": 24,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NNJB2H814SB",
+      "name": "El Paquete de Películas Interactivas",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.28956.13742092027858917.55e04101-ef95-464b-82fc-e834a96c6c3d.9f989407-9f4e-45c0-b81d-bc9b57e5c847",
+      "priceTry": 62.5,
+      "msrpTry": 62.5,
+      "refPriceUsd": 21.99,
+      "ratingCount": 2,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P1KPD71FK1S",
+      "name": "Speedway Racing",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.9376.14505438658573989.fc2216ce-21df-4104-afe8-cfa28433808f.f26978ba-906e-450d-b673-444c4ea911a3",
+      "priceTry": 65,
+      "msrpTry": 65,
+      "refPriceUsd": 9.99,
+      "ratingCount": 176,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PCJCC2QJPC2",
+      "name": "The Answer Is 42",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.13195.14173077086271079.55edae79-a686-472f-b90b-9496993990c4.640d4b94-0492-4e70-9769-9eda43eecf6e",
+      "priceTry": 80,
+      "msrpTry": 100,
+      "refPriceUsd": 2.39,
+      "ratingCount": 25,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NCLP2VN9ZC4",
+      "name": "Pathfinders: Memories",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.4194.13565841282893085.6b8938fc-72b6-4aa2-b2cc-8203200dc2b2.7d68fa0b-e24c-4105-8190-506b113b01d4",
+      "priceTry": 80,
+      "msrpTry": 100,
+      "refPriceUsd": 2.39,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P87CGF1TCCX",
+      "name": "Kraken Academy!!",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.9683.14093132429705053.80d7d0ce-fb78-4b3f-85e0-84bfb558041a.31c03f8e-2e05-4c7b-a96d-9b3c4d6b7a79",
+      "priceTry": 81.8,
+      "msrpTry": 409,
+      "refPriceUsd": 1.99,
+      "ratingCount": 494,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NK801TW3GH5",
+      "name": "Spot Challenge Vol. 3",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.64818.13661645359155024.154a67dd-111a-4a34-9dac-a7357bd184bb.e9dc50b5-4200-4dd3-87e7-5692dd2f4bf6",
+      "priceTry": 82.5,
+      "msrpTry": 165,
+      "refPriceUsd": 1.99,
+      "ratingCount": 34,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P8NTH2Z6VKW",
+      "name": "Spot Challenge Vol. 4",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.56165.14084399561554502.637f2482-7b19-4984-b4d1-2f47c256a7ab.e10f8dbc-24fa-4be5-8c0c-adfeb11d2adf",
+      "priceTry": 82.5,
+      "msrpTry": 165,
+      "refPriceUsd": 1.99,
+      "ratingCount": 33,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PPMZF83Z3DB",
+      "name": "Chopper Strike!",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.28818.14321671891508961.bd1b23da-7c88-48b5-973a-98b7936a6fbf.e3e6ce5d-9875-499d-a00d-87ac94857a1a",
+      "priceTry": 85,
+      "msrpTry": 85,
+      "refPriceUsd": 1.99,
+      "ratingCount": 70,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "BTB6374NZGV3",
+      "name": "[PROTOTYPE®]",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.56057.70824803481096376.e3531486-cdc5-426a-b69a-2721624d69c9.f7e24e39-c443-4fa0-bc54-26a62c69f802",
+      "priceTry": 90,
+      "msrpTry": 90,
+      "refPriceUsd": 29.99,
+      "ratingCount": 2721,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PB5P9ZPQ45H",
+      "name": "Paper Bad",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.1778.14129355136772626.9eb1fc83-5190-4014-8981-315d279d31f1.03fae7a7-e596-43af-bbea-73d1f01b8505",
+      "priceTry": 100,
+      "msrpTry": 100,
+      "refPriceUsd": 2.99,
+      "ratingCount": 86,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NQB51FW4FB8",
+      "name": "Island Cities - Jigsaw Puzzle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.50273.13777416484174847.6b973f17-106a-4d31-90e0-81ae17626207.728650f4-a683-4610-ab8a-fea47555cf4d",
+      "priceTry": 100,
+      "msrpTry": 100,
+      "refPriceUsd": 2.99,
+      "ratingCount": 57,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P87R45C0X03",
+      "name": "Gang Blast",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.61011.14092980713159780.0282c34b-1518-4a0d-b7ff-4d3a1f2ecf20.684a8ac5-7f11-473e-9ea9-06f21e1e09f5",
+      "priceTry": 100,
+      "msrpTry": 100,
+      "refPriceUsd": 2.99,
+      "ratingCount": 24,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N5QD58MR5Z9",
+      "name": "Theme Park Jam",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.56745.14033594181410652.5a0ef1f6-28d9-4ac6-aa3c-8e4a922f0a36.f1e4712e-01ee-44f4-bf25-379757f0a3a7",
+      "priceTry": 100,
+      "msrpTry": 100,
+      "refPriceUsd": 2.99,
+      "ratingCount": 19,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P2V0TL9TGD7",
+      "name": "Sand Legends",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.14757.14550909413795976.c60f11a2-9666-4ddb-bc72-9ec51c2ee521.22904fbe-cd3f-4306-a923-3043bb6c2759",
+      "priceTry": 100,
+      "msrpTry": 100,
+      "refPriceUsd": 2.99,
+      "ratingCount": 18,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PFNGF1654MW",
+      "name": "Double Dangerous",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.63995.14196990492367194.1c11a002-f510-46e8-bc5e-0069e01cd83a.def1d771-1081-4a15-95a7-70587f55e88d",
+      "priceTry": 100,
+      "msrpTry": 100,
+      "refPriceUsd": 2.99,
+      "ratingCount": 12,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NT2TPB5KWDG",
+      "name": "Pocket Rockets",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.28870.14422110074983501.4f2efa57-f241-4b2f-aef6-2926d2174a86.65229cd9-acbe-4773-bc51-240d3e024f78",
+      "priceTry": 100,
+      "msrpTry": 100,
+      "refPriceUsd": 2.99,
+      "ratingCount": 7,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NTNQZZ9DFLP",
+      "name": "Bio Block",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.22964.14415031426322386.5a3074ef-c4e4-4588-a080-2d09e58d3b71.8edf9618-90ea-4f39-af90-6feb39de612d",
+      "priceTry": 100,
+      "msrpTry": 100,
+      "refPriceUsd": 2.99,
+      "ratingCount": 6,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P4DRHVMW4JW",
+      "name": "Cats and Seek : Tokyo",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.47842.14590259086063748.0e3e262b-115f-4b0e-9b88-79df075c3f84.00a7214d-cd3f-443a-a1de-a6ba969b2977",
+      "priceTry": 104,
+      "msrpTry": 130,
+      "refPriceUsd": 2.39,
+      "ratingCount": 55,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NPMSB4LLRC6",
+      "name": "Skyline Bowling",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.41897.13790463492989403.39d9af63-a82a-45a1-abac-da70801a0869.3ecad623-b5cb-4548-bcc4-08b99c18baa6",
+      "priceTry": 120,
+      "msrpTry": 120,
+      "refPriceUsd": 4.99,
+      "ratingCount": 32,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NVM06XR8VJV",
+      "name": "Mini Words",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.27040.14391796344426229.7dc3fddc-aa63-4ff3-b145-81cf4a87e15c.8337b7ca-6d7c-464e-b2ca-050d845b8a88",
+      "priceTry": 120,
+      "msrpTry": 120,
+      "refPriceUsd": 2.99,
+      "ratingCount": 28,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PJ0VV05H8NM",
+      "name": "Pocket Mini Golf 2",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.46435.14225592637172484.cfd0c089-4458-4621-8b17-36f280ac3a10.6e4ad29d-55e9-44aa-89e6-87903123db7d",
+      "priceTry": 120,
+      "msrpTry": 120,
+      "refPriceUsd": 4.99,
+      "ratingCount": 8,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NHGTMQK2PJK",
+      "name": "Spot Challenge 3D",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.56140.13626214922534946.53c872d1-b828-454f-9ed3-df3d64d9a5f1.f369143d-5746-4e3b-99c4-051a12f2f5d3",
+      "priceTry": 123,
+      "msrpTry": 205,
+      "refPriceUsd": 2.99,
+      "ratingCount": 32,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NNL4HC45BL6",
+      "name": "Brew & Dash",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.26596.13736709741471781.8a5120ce-ba1c-4872-8f5f-5d8e024fb116.a8c642d5-00db-40f5-a609-f3bce176c9d8",
+      "priceTry": 125,
+      "msrpTry": 125,
+      "refPriceUsd": 2.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PKDRFTHFWMV",
+      "name": "SteamWorld Heist II",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.24400.14264080486686863.0c4c25d5-8deb-439d-bc62-b426317e5769.df68c710-bbb8-43c2-b1ba-8eaf5b296506",
+      "priceTry": 125,
+      "msrpTry": 625,
+      "refPriceUsd": 5.99,
+      "ratingCount": 155,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P1K2M7CCWF5",
+      "name": "BROK: Natal Tail, Una Nueva Navidad Special",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.39710.14506125066902600.e2a10ddb-667a-4ecc-96dd-492946265f82.40011764-894d-4974-acea-183059e7cd62",
+      "priceTry": 125,
+      "msrpTry": 125,
+      "refPriceUsd": 2.99,
+      "ratingCount": 14,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PNCL9PKF1ZS",
+      "name": "Dolmenjord - Viking Islands",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.34783.14346537596279725.7897822a-ded2-4b7e-9136-61bad581923b.d5fcb974-f0ff-49f5-967c-b596e1a38ce6",
+      "priceTry": 130,
+      "msrpTry": 130,
+      "refPriceUsd": 3.99,
+      "ratingCount": 23,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9MZM0XSZ1BX4",
+      "name": "Zumba - Marble Candy Rush",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.9314.13868068205779931.b3e554f0-799e-40b8-9312-9caffd08d06b.11e8ad98-3108-4dda-87eb-abdcdd1192e8",
+      "priceTry": 133.25,
+      "msrpTry": 205,
+      "refPriceUsd": 3.24,
+      "ratingCount": 10,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PGCHHN36XM8",
+      "name": "X-Force Genesis 2",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.61324.14187552312564501.c1e50c98-dbb4-483a-bfa6-1e5c6bb965cd.eb78d341-994c-479a-9e42-3bc331dca774",
+      "priceTry": 140,
+      "msrpTry": 175,
+      "refPriceUsd": 5.67,
+      "ratingCount": 12,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NMCJ2NHCDL5",
+      "name": "Meow Moments: Celebrating Renewal & Romance",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.47215.13694521198174478.d4cfebbc-389a-4166-83a9-f8700ace3b02.5bd53b42-5343-4d92-95df-4a2f92e90144",
+      "priceTry": 140,
+      "msrpTry": 140,
+      "refPriceUsd": 2.99,
+      "ratingCount": 82,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PLC3QS4XD4C",
+      "name": "Meow Moments: Celebrating Geeks & Athletes",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.7777.14316059348465012.5fe7755e-735b-40b4-ad68-1879cc8d0961.d297fceb-f5fe-4f1d-9d1e-0f2d7e38fe3a",
+      "priceTry": 140,
+      "msrpTry": 140,
+      "refPriceUsd": 2.99,
+      "ratingCount": 60,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NF78DJLR0WX",
+      "name": "Meow Moments: Celebrating Beats & Books",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.6387.13599905968151881.cd806102-f495-47b7-985b-ca151ec6db7d.7c81550e-ece2-4270-b807-91471bb73dc1",
+      "priceTry": 140,
+      "msrpTry": 140,
+      "refPriceUsd": 2.99,
+      "ratingCount": 50,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NG7Q8PH32JP",
+      "name": "Zombo Buster Rising",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.63313.13584284388353746.f9ce8cb5-c1ad-44ec-a4a9-503e8b478efb.0ad3451f-0881-4e43-9bad-5faa66c58b58",
+      "priceTry": 143.75,
+      "msrpTry": 143.75,
+      "refPriceUsd": 4.99,
+      "ratingCount": 58,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NSQ47R2TJ0W",
+      "name": "Zombo Buster Advance",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.33436.14363408975156084.a0ca87c6-2f84-4f3c-9dc0-c77593bf2a74.c83b620f-41cd-403a-a95b-546d4059c440",
+      "priceTry": 143.75,
+      "msrpTry": 143.75,
+      "refPriceUsd": 4.99,
+      "ratingCount": 41,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N841ZC3QJ16",
+      "name": "Dogurai",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.47114.14052549800384803.b950dc27-da89-49e4-ab87-e862ec9126ab.d804f840-cb50-4e3d-966d-a18e1f1b139d",
+      "priceTry": 143.75,
+      "msrpTry": 143.75,
+      "refPriceUsd": 4.99,
+      "ratingCount": 10,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PJ522DSQR71",
+      "name": "Saga of the Moon Priestess",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.24319.14222818743140120.b02b552d-fe96-4699-b044-62ae9b5ead74.9f209c2e-476b-439c-acf5-87041bdb75e4",
+      "priceTry": 152.5,
+      "msrpTry": 152.5,
+      "refPriceUsd": 5.99,
+      "ratingCount": 57,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NM8WP0PL2QQ",
+      "name": "#SinucaAttack",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.44541.13692145683916373.47d0f467-1b18-4b30-b68b-53c7d9194722.c286d462-799f-46ee-bd7a-8119947e4bf6",
+      "priceTry": 153.75,
+      "msrpTry": 153.75,
+      "refPriceUsd": 4.99,
+      "ratingCount": 100,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PBGZ5PCZD5B",
+      "name": "0 Degrees",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.49742.14118914842357599.a407b5ae-28f4-44dd-b1c0-c178df0704a7.7e6e6a46-2218-402b-95e0-b2dc3bcf761d",
+      "priceTry": 153.75,
+      "msrpTry": 153.75,
+      "refPriceUsd": 4.99,
+      "ratingCount": 45,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NLFHJFS1FR9",
+      "name": "10 Seconds to Win!",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.13448.13712834976277536.9e1aa8f2-c702-4a86-a15d-f51c0f7110b3.92fc54e8-5196-4720-ab89-3ed2475fd59f",
+      "priceTry": 153.75,
+      "msrpTry": 153.75,
+      "refPriceUsd": 4.99,
+      "ratingCount": 38,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PMXG923CQLR",
+      "name": "Zoo Clues (Xbox One)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.331.14284993193951620.4ea1800b-1b42-4000-95e8-c901d64b9391.8fa19f9e-1504-45e3-9745-174e3b93bdb4",
+      "priceTry": 160,
+      "msrpTry": 160,
+      "refPriceUsd": 3.89,
+      "ratingCount": 10,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P153BG8QMNQ",
+      "name": "[REDACTED]",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.44183.14513673392733485.c5dca3a4-4228-45b9-afc2-f27838b658b6.8097de63-6dc8-4428-8494-cec49ba7a6eb",
+      "priceTry": 160.63,
+      "msrpTry": 160.63,
+      "refPriceUsd": 9.99,
+      "ratingCount": 230,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9N2VMGH7RGTC",
+      "name": "Space Cabinet",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.63323.13949156823376878.c4bc18d0-fb20-46ba-991b-88d0e5b4e03c.c947a801-3de0-4f42-a3b7-45c91fe978a9",
+      "priceTry": 164,
+      "msrpTry": 205,
+      "refPriceUsd": 3.99,
+      "ratingCount": 3,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9N4LVTK72SR8",
+      "name": "Space Cabinet (Windows)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.63323.13985211751279869.22acf8bf-ba0f-40b8-9f7d-c130b72ed82b.d8542dc1-ef71-4bc6-a7d7-632f4d9a63e9",
+      "priceTry": 164,
+      "msrpTry": 205,
+      "refPriceUsd": 3.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PHHZTX48T11",
+      "name": "Speed dates - Winter edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.43236.14235608105068580.705231f2-23a4-4662-ad9c-276aad0578f0.e28fd729-9480-4ef9-baee-8e4b125d7d7f",
+      "priceTry": 164.15,
+      "msrpTry": 245,
+      "refPriceUsd": 4.01,
+      "ratingCount": 99,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N12WV8K3BBQ",
+      "name": "Spot Challenge Vol. 1",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.52246.13914033912279173.a4b12867-4d71-428d-b80f-dc7cbcddd01f.b7a769d0-2436-4881-96cc-12c3c851c3e7",
+      "priceTry": 165,
+      "msrpTry": 165,
+      "refPriceUsd": 3.99,
+      "ratingCount": 83,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PC8B4D05XXP",
+      "name": "Spot Challenge Vol. 2",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.13723.14178661897601218.c6f857f4-e7e4-46d5-a021-5be71c4ae9c7.038b3e7c-ec3c-4513-9708-e1d3ccd0cad1",
+      "priceTry": 165,
+      "msrpTry": 165,
+      "refPriceUsd": 3.99,
+      "ratingCount": 48,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P52KDTC0N6Z",
+      "name": "SokoNature",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.14426.14581942396238934.dc313a8a-79fa-4b5b-939c-b65120df8f3c.2ed8b9e3-aa7a-4d81-b1e7-058629064a81",
+      "priceTry": 165,
+      "msrpTry": 165,
+      "refPriceUsd": 3.99,
+      "ratingCount": 37,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NCJ46KCJQRF",
+      "name": "Railway Islands 2",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.10693.13567453884309696.705f3ab4-a736-4215-ba9c-00b434497953.944bdb3d-06a0-4cdf-a7d9-5e800ff51e71",
+      "priceTry": 165,
+      "msrpTry": 165,
+      "refPriceUsd": 4.99,
+      "ratingCount": 18,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9MTHHSXNXG2M",
+      "name": "Ninja Nightfall",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.35212.13812449481593472.d602925d-cea5-478d-93d9-3f30a19dfaec.4b308fad-0782-48ee-be36-c7072a4a0daa",
+      "priceTry": 165,
+      "msrpTry": 165,
+      "refPriceUsd": 3.99,
+      "ratingCount": 17,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NTP548W683Z",
+      "name": "Super Engine GT Turbo SPEC",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.40041.14414767057784560.e59a4928-2d55-47db-8800-d079e39ffacd.ef3521b0-0200-471b-93ac-44ca0121a415",
+      "priceTry": 168.75,
+      "msrpTry": 168.75,
+      "refPriceUsd": 4.99,
+      "ratingCount": 79,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N00B1762FN5",
+      "name": "The Legend of Cyber Cowboy",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.51213.13865016186511014.f4e46dd5-a78b-49ea-94a5-038386aef6b3.440f9649-11b7-4cc1-8bf8-0df89e0d866a",
+      "priceTry": 170,
+      "msrpTry": 170,
+      "refPriceUsd": 4.99,
+      "ratingCount": 68,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N70L4ZM79M8",
+      "name": "Zumba World - The Marble Monster Adventure",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.3410.14004098881981657.702bc7e0-2cd9-4cea-83fc-2ce4c33e6066.bb5a77ad-2172-4928-b7c7-6194d2122ea8",
+      "priceTry": 171.5,
+      "msrpTry": 245,
+      "refPriceUsd": 4.19,
+      "ratingCount": 2,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9P0WC158XS26",
+      "name": "Johnny Trigger",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.21537.14519027934163973.aae16450-5c44-43cd-af10-1e883ef385b0.424ee666-541a-4433-9ad8-5da4c893726e",
+      "priceTry": 176.25,
+      "msrpTry": 176.25,
+      "refPriceUsd": 4.99,
+      "ratingCount": 89,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PM1ZDRZT7J8",
+      "name": "Overpowered 1 - Mars Infestation",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.36149.14306809695534795.649114aa-78b1-4965-8059-cee9a6f8993b.dea55c29-79be-497d-a058-391183ddaed6",
+      "priceTry": 178.75,
+      "msrpTry": 178.75,
+      "refPriceUsd": 4.99,
+      "ratingCount": 7,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NWGTSFVJ3C4",
+      "name": "Light-It Up",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.56708.14449979102903229.8d593d47-02a3-454b-8d39-60b550989db3.ab41c30d-3f3a-4e0c-a0c0-d8524714b3e2",
+      "priceTry": 180,
+      "msrpTry": 180,
+      "refPriceUsd": 4.99,
+      "ratingCount": 19,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N1QMDQ0B6D3",
+      "name": "1-Bit Dungeon (Xbox One)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.50271.14164561567930659.ec2c89ce-ebe2-4a83-9c87-d1920d7fc6e1.ca32a62a-f999-4a57-b4d1-261e485a036c",
+      "priceTry": 181.25,
+      "msrpTry": 181.25,
+      "refPriceUsd": 4.99,
+      "ratingCount": 32,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P1M9DR3XQ97",
+      "name": "Amazing Maze",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.21218.14508683470583610.6f0c6a3f-95bc-4d15-857d-28ef2e2cf2b2.beb242cf-d74b-4f36-9821-9015a6587578",
+      "priceTry": 185,
+      "msrpTry": 185,
+      "refPriceUsd": 4.49,
+      "ratingCount": 63,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NB4PV4L0B7D",
+      "name": "Shy Cats Hidden Tracks - Vol. 1",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.25991.13519925936174529.aadb70f4-46c7-498c-9997-8c4505e1f0a9.def53516-9eb3-46df-8be1-98876c53ffb1",
+      "priceTry": 185,
+      "msrpTry": 185,
+      "refPriceUsd": 4.49,
+      "ratingCount": 47,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NVHCZX7JJ76",
+      "name": "Shy Cats Hidden Tracks - Vol. 2",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.59158.14398903965477679.96ebd89f-5bb7-4328-b089-b71627b5768b.0acb787a-423c-42c1-908a-73fc130d51b4",
+      "priceTry": 185,
+      "msrpTry": 185,
+      "refPriceUsd": 4.49,
+      "ratingCount": 46,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PD3JBHP0G7J",
+      "name": "Tiny Pixels Vol. 2 - Stormy Knights",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.49702.14157382158352493.ca689eec-a3d7-4e65-b323-0c64a3753828.1990ea49-31f4-420f-aa63-6161cbd90d70",
+      "priceTry": 185,
+      "msrpTry": 185,
+      "refPriceUsd": 4.99,
+      "ratingCount": 22,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N13JXGB42NH",
+      "name": "Petey Pedro unBEETable Adventure",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.42596.13913340857306952.aab7aa50-6878-471e-b42e-417da9cbf43b.7cde2473-cc6e-4984-9515-826e42859943",
+      "priceTry": 186,
+      "msrpTry": 186,
+      "refPriceUsd": 3.99,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9MSZ4G5BH2K7",
+      "name": "Helix Jump",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.4048.13818763131574002.0ca626bc-aa7a-4a1c-94d9-2a984050eda0.5d2f27c8-25d1-4e25-b31d-a88d7ace4f89",
+      "priceTry": 188.75,
+      "msrpTry": 188.75,
+      "refPriceUsd": 4.99,
+      "ratingCount": 53,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NGFSK13WHWX",
+      "name": "Heroes Battle Awakening",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.11850.13650940539067293.16860c17-d152-43ae-a03d-b3eec91f011b.8459648c-5b23-4ea8-ba52-364bf510cf53",
+      "priceTry": 190,
+      "msrpTry": 190,
+      "refPriceUsd": 4.99,
+      "ratingCount": 11,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PP11S01XRNT",
+      "name": "Abyssal Drift",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.43309.14334017504062874.229c3c40-f996-42cb-9370-1555ce4ed3b5.62ab9448-4cef-41a8-955d-3b1fa4c90dfb",
+      "priceTry": 190,
+      "msrpTry": 190,
+      "refPriceUsd": 4.99,
+      "ratingCount": 8,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NFGR7284HXC",
+      "name": "Bridge Race",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.1987.13594920408813832.ba25b61e-748a-4b0b-bdf9-f16d482be282.912969d7-3a54-4bd4-9fed-e66da6401295",
+      "priceTry": 191.25,
+      "msrpTry": 191.25,
+      "refPriceUsd": 4.99,
+      "ratingCount": 44,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P8HZGC2CS41",
+      "name": "Golf Guys",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.39949.14087250702949542.eee05193-b991-40ae-97f5-f4cf52daa0e9.d9565b61-e635-41f1-b6d1-b3dfa6fcef5a",
+      "priceTry": 195,
+      "msrpTry": 195,
+      "refPriceUsd": 4.99,
+      "ratingCount": 61,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9MTLFWH01V2M",
+      "name": "Sweet Survivors",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.15301.13806126069037288.bf1f96af-819c-4079-9290-7255fcf1bc80.ba6719a3-629d-4244-9cbb-409789693a07",
+      "priceTry": 195,
+      "msrpTry": 195,
+      "refPriceUsd": 4.99,
+      "ratingCount": 57,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9MZ7497F3Q83",
+      "name": "Aquapark io",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.62081.13880196322386052.39dd27c6-72cc-4aff-81f1-8eff86fabb14.25e0bf28-60c5-4581-beb5-321c08eca673",
+      "priceTry": 195,
+      "msrpTry": 195,
+      "refPriceUsd": 4.99,
+      "ratingCount": 36,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9MZ4C0120W15",
+      "name": "1 CatLine",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.8055.13877689080751336.27133a8a-3c7b-4edf-95c6-e90a36b95f92.940bd2bb-1260-4e3e-9c18-4ec4aedc4aa8",
+      "priceTry": 195,
+      "msrpTry": 195,
+      "refPriceUsd": 4.99,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NRL00D96M3R",
+      "name": "Minami Lane",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.7151.14385535525236346.6b91828b-0da4-4a9d-a72a-7686dfd21a21.602c9a5f-f320-4216-9947-79c7fab163a9",
+      "priceTry": 200,
+      "msrpTry": 200,
+      "refPriceUsd": 4.99,
+      "ratingCount": 1164,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N60NV20B61D",
+      "name": "Wand & Order: Tidy up the Magic shop!",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.15480.14027881473664341.4a168d76-7e5c-4260-bebd-23ea760a4953.7f7743b0-ce9b-48ea-a545-12cb9ee0be60",
+      "priceTry": 203.35,
+      "msrpTry": 245,
+      "refPriceUsd": 4.97,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NMX5CBTGSDJ",
+      "name": "Strategy game but with a penguin who has a sword (Xbox One)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.7502.13749846256369055.ccb363f1-fe58-463f-9dcf-ece37e74b421.eb39736e-9e73-4504-ba9d-4c58a8ca4a71",
+      "priceTry": 205,
+      "msrpTry": 205,
+      "refPriceUsd": 4.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9MTBMM3234HR",
+      "name": "Strategy game but with a penguin who has a sword",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.7502.13811456113929270.69dade47-e1f2-4106-8e39-532ed1175dce.a141703c-ee15-43cf-99f2-d0a8f0b2bdbb",
+      "priceTry": 205,
+      "msrpTry": 205,
+      "refPriceUsd": 4.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9MW4412JVC6M",
+      "name": "Compra el juego, tengo una pistola 2: Online Open World",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.10729.13846529230241732.6ede12a8-b63e-47cd-bd05-07eaa725e442.d644e675-10d4-44a9-a668-af8d4cbbd1b1",
+      "priceTry": 205,
+      "msrpTry": 205,
+      "refPriceUsd": 4.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N5NPMGBPCCR",
+      "name": "Nubby's Number Factory",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.13949.14030266842823522.e5da8c18-e284-4327-a678-f462f616ccbd.df2b0402-5fe5-448d-ab1f-b8fc88ddc565",
+      "priceTry": 205,
+      "msrpTry": 205,
+      "refPriceUsd": 4.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N51NR4GX891",
+      "name": "Shelldiver",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.1292.13976576036437000.15d2217e-0f3f-430d-bd96-a7159bbf5985.21ad7a97-9737-45b2-915b-0cf6a29694b2",
+      "priceTry": 205,
+      "msrpTry": 205,
+      "refPriceUsd": 4.99,
+      "ratingCount": 2918,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P82LC1ZWSQX",
+      "name": "Shy Dogs Hidden Orchestra",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.49836.14096056317238095.2240ee55-82ec-4884-a929-30ea2b06ddd0.e23e3195-6da9-46b5-910e-63ba1a79315f",
+      "priceTry": 205,
+      "msrpTry": 205,
+      "refPriceUsd": 4.99,
+      "ratingCount": 87,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N7ZF6L6G3BS",
+      "name": "Shy Cats Hidden Orchestra",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.61901.14059981445165543.277b7b4e-103b-4fdd-9c02-3c390cda0eb5.e7382172-4ec7-419c-a170-8a282bec5156",
+      "priceTry": 205,
+      "msrpTry": 205,
+      "refPriceUsd": 4.99,
+      "ratingCount": 82,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PH57C2TWZHP",
+      "name": "myPOPGOES",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.32408.14238298347191908.a33c0bbf-d6d2-48a5-a555-488456116a36.de7ad824-6c13-4e29-a14f-c7d461a6213c",
+      "priceTry": 205,
+      "msrpTry": 205,
+      "refPriceUsd": 4.99,
+      "ratingCount": 16,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P0R8X51KDPH",
+      "name": "Giant Rush",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.3903.14526096170964090.75dfe6ab-e895-4053-8302-05fbf7908fe2.5dfbafc0-e398-4317-bfb8-ddb69d880bab",
+      "priceTry": 205,
+      "msrpTry": 205,
+      "refPriceUsd": 4.99,
+      "ratingCount": 11,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N9CVP5WFDXX",
+      "name": "Zumba - Galactic Marble Blast",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.11355.13539584510252443.ef85135b-d30e-467e-b66e-d7f4222ab842.b446394b-3b51-43c3-8d42-521a1410a8a8",
+      "priceTry": 205,
+      "msrpTry": 205,
+      "refPriceUsd": 4.99,
+      "ratingCount": 5,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NFRT06CVZF6",
+      "name": "Zoo Orbs: Safari (Xbox One)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.25409.13960880662389579.3a830601-5911-4409-970a-7665542c2d29.826bed12-32ca-49d0-a1fd-32b22ea9decf",
+      "priceTry": 205,
+      "msrpTry": 205,
+      "refPriceUsd": 4.99,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NDS73797D47",
+      "name": "Zoo Orbs (Xbox One)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.27832.13608396145084032.23417641-bc8d-47c6-be99-dfb6be0c3ebe.123492a2-1842-4560-a8a3-0242ed071d33",
+      "priceTry": 205,
+      "msrpTry": 205,
+      "refPriceUsd": 4.99,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N9X4WLVN1J5",
+      "name": "Mayhem Heroes",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.46487.13524406126512526.76fb8f24-c5e8-4764-835c-55cd32ba9b64.e2f80732-f418-4517-8470-ad0dbb9d09cf",
+      "priceTry": 230,
+      "msrpTry": 230,
+      "refPriceUsd": 4.99,
+      "ratingCount": 27,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NP8RD9DS0T8",
+      "name": "Full Throttle Parking",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.2786.13723173395144753.1423c39f-451b-4ae0-bfd4-9340e70df07e.70755870-ea29-4aad-9967-e70389be9d89",
+      "priceTry": 230,
+      "msrpTry": 230,
+      "refPriceUsd": 4.99,
+      "ratingCount": 12,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P0L6K7XDMCM",
+      "name": ".T.E.S.T: Expected Behaviour",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.26297.14529360713381518.8612e94b-a1fa-41de-8b20-0856371d6599.d73eca3f-d69f-4074-b4cd-0ad4db93878d",
+      "priceTry": 230,
+      "msrpTry": 230,
+      "refPriceUsd": 7.99,
+      "ratingCount": 11,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N8QFH317FB1",
+      "name": "Pocket Minigolf",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.65225.14040452378891134.694058e0-8756-439e-9014-11f31012a21e.949fcf45-e831-4e03-a95d-15560e87fa1c",
+      "priceTry": 230,
+      "msrpTry": 230,
+      "refPriceUsd": 4.99,
+      "ratingCount": 11,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9MXFGTP6P29D",
+      "name": "Keeper's Toll",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.7449.13891073462674333.5b3e7078-6455-43e0-9fe0-07f1e4514997.2be188c5-1b03-4817-aef7-43317a7bf0e7",
+      "priceTry": 240,
+      "msrpTry": 240,
+      "refPriceUsd": 6.99,
+      "ratingCount": 172,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PLZB3GX6CHX",
+      "name": "Aquapark io: Gold Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.8917.14303835819062141.5e5a89e9-6fef-4848-a08c-6c3021da6acb.24e1a442-b7d3-4347-9900-e8fa61cdf630",
+      "priceTry": 240,
+      "msrpTry": 240,
+      "refPriceUsd": 5.99,
+      "ratingCount": 9,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P5T90GT4LWQ",
+      "name": "Golf Guys: Gold Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.294.14633110940847071.46c2761b-3551-4a59-b17e-3e9a70dc2736.0376c4c2-d5fd-48ad-ac2f-1349497c3ce7",
+      "priceTry": 240,
+      "msrpTry": 240,
+      "refPriceUsd": 5.99,
+      "ratingCount": 5,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NZ2Q7SVNT8C",
+      "name": "TactiCats",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.14071.14484155562868472.fb178ed0-49d0-4cd7-bd99-111c9b0c154d.635d6ffe-17f4-405d-9697-d124811d419b",
+      "priceTry": 240,
+      "msrpTry": 240,
+      "refPriceUsd": 5.99,
+      "ratingCount": 3,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PGRV710MGZR",
+      "name": "Guess the Flag! - World Flags Quiz",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.36159.14245690250314586.5ce1b4a9-abf7-4892-b7e5-50cd7bbfa5ba.db4f3de3-271e-4c4a-bf82-a21c65e2d69b",
+      "priceTry": 245,
+      "msrpTry": 245,
+      "refPriceUsd": 5.99,
+      "ratingCount": 39,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P7Z404QBMQ7",
+      "name": "Push & Bloom (Xbox Series)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.30568.14379528098224595.47b10008-b216-45e9-b5f2-0cc588250699.059714aa-c3ff-485e-af92-adfbdc123941",
+      "priceTry": 250,
+      "msrpTry": 250,
+      "refPriceUsd": 4.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NTPQL2C2304",
+      "name": "Push & Bloom",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.30568.14379528098224595.47b10008-b216-45e9-b5f2-0cc588250699.059714aa-c3ff-485e-af92-adfbdc123941",
+      "priceTry": 250,
+      "msrpTry": 250,
+      "refPriceUsd": 4.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NRW7RLWMTLX",
+      "name": "Push & Bloom (Windows)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.30568.14379528098224595.47b10008-b216-45e9-b5f2-0cc588250699.059714aa-c3ff-485e-af92-adfbdc123941",
+      "priceTry": 250,
+      "msrpTry": 250,
+      "refPriceUsd": 4.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9MSPZ0L3MKSK",
+      "name": "Zoochosis",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.3309.13823784319885210.4bc5ad89-f8ea-44fe-82e7-61bf44ac8891.5a65c8c7-911d-470c-98aa-3460c922094d",
+      "priceTry": 254.5,
+      "msrpTry": 509,
+      "refPriceUsd": 12.49,
+      "ratingCount": 151,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P3SJP23ZS3D",
+      "name": "Something’s Off",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.24466.14532124513052649.37afe6eb-230a-43f2-a279-eb15613064cf.d2195c24-6510-4452-89b0-1882a8f436b0",
+      "priceTry": 260,
+      "msrpTry": 260,
+      "refPriceUsd": 6.29,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PP0X4WZSSRG",
+      "name": "Minigolf Brake!",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.41414.14333787735995063.75afe1c4-d59c-4f50-8892-eb57e5e21818.a63942ea-d992-48ea-adbd-f15b8715fd93",
+      "priceTry": 264,
+      "msrpTry": 330,
+      "refPriceUsd": 6.39,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PHPZWSPMZH3",
+      "name": "Rock, Paper, Rumble",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.12387.14231705618199638.c42d90a7-7035-4031-b666-a95be65e8ef7.526716bc-aa0c-47a8-99ae-6ad98dedc4d4",
+      "priceTry": 264,
+      "msrpTry": 330,
+      "refPriceUsd": 6.39,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NH1FG9LVFTT",
+      "name": "Haunted Places: The Paranormal Jigsaw Archives",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.45694.13635009598119308.52f1268e-5dff-4e85-825d-5ac0dc97e61c.6286f2ed-8e0b-4a0d-a0a5-e81fe269a00e",
+      "priceTry": 276,
+      "msrpTry": 345,
+      "refPriceUsd": 6.39,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P1RSS0N13V5",
+      "name": "The House Always Wins",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.14737.14501599536379442.640efbfa-385d-44a4-8efe-a3e36584f7c2.7bfe4377-0c7b-42f3-af25-9906f55ea4fc",
+      "priceTry": 290,
+      "msrpTry": 290,
+      "refPriceUsd": 6.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P71R0QH1TZF",
+      "name": "Zumba World - The Crazy Marble Dimension",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.12286.14613480034159384.ef762a4f-8aba-4ec7-8510-6494f924187e.a0d0fe16-6037-44c0-af86-497858b1b202",
+      "priceTry": 290,
+      "msrpTry": 290,
+      "refPriceUsd": 6.99,
+      "ratingCount": 6,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9N88MGPZWDCG",
+      "name": "Top Driver",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.1085.14049542289329927.1d55411a-969a-4c93-8d33-602ae99dd087.2bf66999-7af7-4ce4-9afc-5ab36d969461",
+      "priceTry": 300,
+      "msrpTry": 300,
+      "refPriceUsd": 4.99,
+      "ratingCount": 21,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N80WJ0QPPWV",
+      "name": "Wrong Turn",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.45681.14058737274660535.bf67b524-3428-4ef1-8aec-afc76d083cba.d8868934-6813-46c2-89e8-9afba9dedef7",
+      "priceTry": 315,
+      "msrpTry": 315,
+      "refPriceUsd": 7.69,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P04PD24Q0HR",
+      "name": "Zombies Overloaded",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.53276.14467886566998990.4b82f26f-8d53-4009-bcc6-f9558972bef2.4e23ca90-4792-4dcd-8c0d-eacf414e4832",
+      "priceTry": 320,
+      "msrpTry": 320,
+      "refPriceUsd": 6.99,
+      "ratingCount": 25,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NQW05P73KTJ",
+      "name": "Golf Orbit: Starter Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.44429.13761935525976669.b19a2e90-4ec6-4a4e-9778-83f223b57fd4.2a232dae-f850-4314-aea3-675a36a8ebda",
+      "priceTry": 330,
+      "msrpTry": 330,
+      "refPriceUsd": 7.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NLM4TTHCWSH",
+      "name": "Caballeros Floppy",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.578.13705007807700068.2da9547f-257c-4c51-bfac-71a5ec0030fc.0d2f3c1e-a395-4d7f-9fbe-3a77020899b1",
+      "priceTry": 330,
+      "msrpTry": 330,
+      "refPriceUsd": 7.99,
+      "ratingCount": 609,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NRQVQ7ZRM7Z",
+      "name": "FINAL FANTASY VII REMAKE INTERGRADE",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.50920.14378305291947412.8d8cbc22-0457-455b-807c-34822c76e54f.91e88811-dea2-4b9e-b0f8-ccebbb29f2aa",
+      "priceTry": 349.8,
+      "msrpTry": 1749,
+      "refPriceUsd": 7.99,
+      "ratingCount": 2546,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9P1BL4MWKFBS",
+      "name": "LarsGadiel",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.62656.14510103431317543.bcb64ebc-ef7e-4867-8bd5-c9dac8f757ee.5b9be693-83ac-437c-8735-510a354a35fc",
+      "priceTry": 368.1,
+      "msrpTry": 409,
+      "refPriceUsd": 8.99,
+      "ratingCount": 6,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P1G3PBJ6FPX",
+      "name": "The Wrong Way Up",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.34385.14512433489276401.6613a2a5-100b-48b8-abb2-dea87d352e41.ce501d7f-742e-48a5-8324-f5a263e64b95",
+      "priceTry": 370,
+      "msrpTry": 370,
+      "refPriceUsd": 8.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PK9Q8CHQ718",
+      "name": "Buy The Game, I Have a Gun 2: Mega Chad Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.31603.14270747604074949.908b2cea-03d9-44db-904a-c78f58489061.a1a221cf-342b-4ffc-a69d-a6bb9bd5a0c0",
+      "priceTry": 370,
+      "msrpTry": 370,
+      "refPriceUsd": 8.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N7MZ3SPV1SH",
+      "name": "Under Watch",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.40650.14061452771128132.874ce307-c0aa-44a6-8dfb-9adfe0b6df7a.573b6eb6-7196-4f82-8f84-a7cd0dc12740",
+      "priceTry": 405,
+      "msrpTry": 405,
+      "refPriceUsd": 9.79,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N8ZH70WV39B",
+      "name": "Aery - Four Seasons",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.62379.13543001327727523.141ec7fb-3e6e-4acf-9230-6bd82087977a.0466f0f2-f27d-4647-8412-f8d19da62d95",
+      "priceTry": 409,
+      "msrpTry": 409,
+      "refPriceUsd": 9.99,
+      "ratingCount": 6,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NNQWB0S4GW7",
+      "name": "Doug Hates Zombies Over Time Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.56536.13738052993502126.a5fcb9d2-bd09-4dfa-a215-4cc98722a424.4c0d23d5-154f-42f2-8394-783cabe7e223",
+      "priceTry": 409,
+      "msrpTry": 409,
+      "refPriceUsd": 9.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PJD9JHF7QVX",
+      "name": "ZPF",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.47999.14218098225821279.c548f766-ca93-4411-820b-537dca72203e.a583dfbf-4867-4b66-a168-e676102eeac7",
+      "priceTry": 409,
+      "msrpTry": 409,
+      "refPriceUsd": 9.99,
+      "ratingCount": 24,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NSVCBRRGBDZ",
+      "name": "BROK: The Brawl Bar",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.10554.14356300042481066.90fc1112-5694-4129-9cc9-cd7303f39374.24ecba6c-7b15-40cd-8fbd-54fbfa4d481b",
+      "priceTry": 409,
+      "msrpTry": 409,
+      "refPriceUsd": 9.99,
+      "ratingCount": 7,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P415T25GK9F",
+      "name": "Zumba - Treasure of Marble Island",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.7224.14598172405628760.be68724d-03e3-4af2-9e6d-40e038dedddb.2f9eaade-6564-4bb7-a37b-fe72eab45a96",
+      "priceTry": 409,
+      "msrpTry": 409,
+      "refPriceUsd": 9.99,
+      "ratingCount": 6,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "BZJH18QJVDVW",
+      "name": "#IDARB",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.5994.63690149064810272.009c04ea-35c0-4c47-b403-067aac4a313e.ce968963-b6a8-4ee4-a9c9-08228e894018",
+      "priceTry": 429,
+      "msrpTry": 429,
+      "refPriceUsd": 14.99,
+      "ratingCount": 7543,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PNGGCK49FXZ",
+      "name": "Meowsical Nights: Cat Music Puzzles",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.11699.14348984622801238.58eb10ba-bdb6-49ab-8bab-0ad8f8b60536.04f71bd6-adc1-4a15-bb76-3a11c81ba8a8",
+      "priceTry": 449,
+      "msrpTry": 449,
+      "refPriceUsd": 9.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P0RZX43TW1W",
+      "name": "Öoo",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.1267.14525603812847210.51a037a2-2dc7-456c-b60c-2666561d51a9.6e58c61b-53c9-4602-b834-aa5411cfda5e",
+      "priceTry": 469,
+      "msrpTry": 469,
+      "refPriceUsd": 10.99,
+      "ratingCount": 7,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "BVH2R2SBWL51",
+      "name": "Need for Speed™ Heat Deluxe Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.5069.71475369522469696.112bf975-f54d-4d34-b915-6ce0f433ad0e.a629b50a-484a-40d4-9465-f926024e83bc",
+      "priceTry": 485.1,
+      "msrpTry": 539,
+      "refPriceUsd": 62.99,
+      "ratingCount": 1377,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NFZHXPSB473",
+      "name": "Arkheron (Game Preview)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.26633.13589912066336146.960b6af0-616b-4327-891e-43879004fc77.2fde4c71-985a-4bc8-abf0-feb15e7535f6",
+      "priceTry": 489,
+      "msrpTry": 489,
+      "refPriceUsd": 24.99,
+      "ratingCount": 239,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9N8NN3G5MQZB",
+      "name": "Zombuffoonery",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.35772.14045744224387943.a6b23d67-8f7f-48d7-bd04-787a4b78480f.e3d74241-eab3-4ec4-8d0d-6436aaee57c6",
+      "priceTry": 489,
+      "msrpTry": 489,
+      "refPriceUsd": 9.99,
+      "ratingCount": 8,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NP3GFZ9M57M",
+      "name": "Warriors of the Nile 2",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.21670.13726410043032566.52b0e277-975c-4463-b50b-a8b38e5d13f4.7fc4a38e-230e-4412-97e5-6c4f5955fce1",
+      "priceTry": 495.2,
+      "msrpTry": 619,
+      "refPriceUsd": 11.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9P4LDLV2TFBQ",
+      "name": "1-Bit Dungeon Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.10974.14591337025743977.6f48f714-24c7-4c02-b99b-319f94e723b5.8cd53d14-1891-488f-8af3-e0351edec632",
+      "priceTry": 500,
+      "msrpTry": 500,
+      "refPriceUsd": 13.99,
+      "ratingCount": 3,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "BQ4JLQBGJDT1",
+      "name": "#IDARB: Tightwad Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.34205.68344574726277592.f5f3fe5c-524b-48c0-ac37-d60e210b6828.f8259ad0-1199-4bf6-ae83-7f1b36bee37a",
+      "priceTry": 509,
+      "msrpTry": 509,
+      "refPriceUsd": 17.99,
+      "ratingCount": 339,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PBTFFLF6D2T",
+      "name": "#Blud",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.17670.14116474144832194.e7298da6-78d7-4134-8cb6-4f4376edf733.d09112fa-67b0-42e2-ad82-36190d8ebb85",
+      "priceTry": 525,
+      "msrpTry": 525,
+      "refPriceUsd": 24.99,
+      "ratingCount": 77,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NFZW0RBMVKS",
+      "name": "Buy The Game, I Have a Gun 2: Mega Simp Complete Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.27786.13589463984302017.c6d3c9da-6d30-484d-baf9-53a8f3739f77.91f029c4-65cb-4f65-a58d-43c89f4708bb",
+      "priceTry": 529,
+      "msrpTry": 529,
+      "refPriceUsd": 12.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PN8N0XZMLZG",
+      "name": "Mombo Combo Legacy",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.31879.14348469442662291.ad998717-8f4f-4bdc-a37b-b62ea85a12cf.f8e6e3ac-5f08-4388-874a-4b20f757f9b4",
+      "priceTry": 575.2,
+      "msrpTry": 719,
+      "refPriceUsd": 13.99,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9P5P0TB81MGL",
+      "name": "Los Pitufos - Operación Vilhoja",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.1803.14569839180514077.6418cc07-ded0-419d-9baa-adc773299889.5bd75fe8-35b6-4f06-844d-9262e07e5a14",
+      "priceTry": 675,
+      "msrpTry": 675,
+      "refPriceUsd": 24.99,
+      "ratingCount": 280,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "C0W6P6N2Q4QF",
+      "name": "ŌKAMI HD",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.31587.65070011667439814.38a66438-6077-4a22-b955-818468201a12.57f6cf72-aafd-42f4-8ba7-0bdb3371a6c2",
+      "priceTry": 699,
+      "msrpTry": 699,
+      "refPriceUsd": 19.99,
+      "ratingCount": 1065,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NVS570HF8L5",
+      "name": "Breath of Life",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.58252.14393113715715310.9bff18a2-9f3c-4696-b6d4-22c4cadf1926.8c02c871-8690-4865-9962-06ae77c76f1c",
+      "priceTry": 699,
+      "msrpTry": 699,
+      "refPriceUsd": 14.99,
+      "ratingCount": 61,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PB3RHWXB9MR",
+      "name": "Tom Clancy's Rainbow Six Siege: Elite Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.64537.14130689193256226.8d62f3e9-9ac5-4676-92a5-ea70272f517c.2d0b1811-f305-41e2-8cf2-970b5d66ccc3",
+      "priceTry": 700,
+      "msrpTry": 700,
+      "refPriceUsd": 19.99,
+      "ratingCount": 1674,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NCS9NMHBWWF",
+      "name": "THYSIASTERY",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.51708.13562360358663812.6fe89085-adfc-453c-b2a1-6d9425b0f982.4306063b-5df9-4ede-b2ff-2efa5c756dd7",
+      "priceTry": 719,
+      "msrpTry": 719,
+      "refPriceUsd": 17.49,
+      "ratingCount": 8,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PNZP52C1896",
+      "name": "The Falconeer: Revolution Remaster",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.22918.14334632148628411.13123618-2be1-46e3-a225-b6db457d8a66.6c5af4f5-2784-41a1-86ee-ae01c659d124",
+      "priceTry": 737.1,
+      "msrpTry": 819,
+      "refPriceUsd": 17.99,
+      "ratingCount": 12,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9MVJTC8JZ348",
+      "name": "The Precinct",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.39581.13862545416472195.f9ea3a7d-9298-4be1-a93a-ff6bb4f323f3.92ae24fd-d51f-4006-8fc5-014b53253345",
+      "priceTry": 775,
+      "msrpTry": 775,
+      "refPriceUsd": 29.99,
+      "ratingCount": 1744,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NZFTD2PXL5M",
+      "name": "Pitufos Kart",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.64836.14481543895721670.27f01775-1cb3-4ddb-8328-335bba7b426c.d48cf19f-96a6-4d90-b663-8468cb4a6b3a",
+      "priceTry": 775,
+      "msrpTry": 775,
+      "refPriceUsd": 29.99,
+      "ratingCount": 64,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NMJXZHK3GV3",
+      "name": "FUR Squadron Phoenix",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.18765.13690958552842360.eb51773b-4951-4cd9-926b-0024b67bff91.6081a268-9112-4a0d-a7ef-72107d82bade",
+      "priceTry": 799,
+      "msrpTry": 799,
+      "refPriceUsd": 19.49,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NWPRLQBJ2T6",
+      "name": "Godzilla: Destroy All Monsters Melee Remastered - Digital Deluxe Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.43260.14440933005540923.ed6a100e-e61c-470f-8a93-1bd2924ae166.5e657a06-baab-4eed-87be-2c20a3f1c7f7",
+      "priceTry": 819,
+      "msrpTry": 819,
+      "refPriceUsd": 34.99,
+      "ratingCount": 105,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NF3185NPZJ0",
+      "name": "Golf Orbit: Deluxe Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.28809.13607015865691819.485c759a-14b5-455a-aba2-3c579e321b30.1faa75fd-28dc-4131-93db-6229b5d6702b",
+      "priceTry": 819,
+      "msrpTry": 819,
+      "refPriceUsd": 19.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NKZZ3MKBRK0",
+      "name": "#CouchClash Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.60500.13717703535458845.e07a140a-2188-48f0-9483-3cd52f9c1a29.2546e5db-4fd3-4cb2-9bf2-8a4e818da056",
+      "priceTry": 819,
+      "msrpTry": 819,
+      "refPriceUsd": 17.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PBPS0FP2NFR",
+      "name": "Zorro The Chronicles",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.56095.13964499062782948.abb9847f-fac9-444e-8cb5-07c340e8db8a.46ce0389-d198-438e-86b7-ee350173baa1",
+      "priceTry": 849,
+      "msrpTry": 849,
+      "refPriceUsd": 19.99,
+      "ratingCount": 8,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NQ6Z171XZX8",
+      "name": "Undisputed",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.48520.13774773418684979.3ca149e7-9fe2-4ffa-b124-64f40dd38fcf.20b38f54-7360-46da-a79c-3d355fda4e84",
+      "priceTry": 859.6,
+      "msrpTry": 2149,
+      "refPriceUsd": 19.99,
+      "ratingCount": 6196,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NQ0MVSLV0G7",
+      "name": "Lote de Grand Theft Auto V y tarjeta Gran tiburón blanco",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.52122.13783274710563740.bb8c6493-0a13-4fb7-aa2e-a8bfd0d71709.118490e9-a672-47c5-8d42-b299e113d6ae",
+      "priceTry": 874.5,
+      "msrpTry": 1749,
+      "refPriceUsd": 24.99,
+      "ratingCount": 70,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NFKS70W83Z0",
+      "name": "#DRIVE Rally",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.64767.13597604248840517.b31fbe17-329e-4717-8c57-63a78beb63cf.2b1c2097-d06f-49a8-a3f2-3679a9f25ce1",
+      "priceTry": 879,
+      "msrpTry": 879,
+      "refPriceUsd": 19.99,
+      "ratingCount": 47,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PKJ0WF7PTHH",
+      "name": "I Am Jesus Christ",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.41568.14266622154607482.d96b453b-b3eb-4743-becd-a70353605a2a.dc448f4a-9106-42fb-adba-fbca1a7b3e46",
+      "priceTry": 890.1,
+      "msrpTry": 989,
+      "refPriceUsd": 17.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NTJTN5582BD",
+      "name": "Los Pitufos 2: El prisionero de la Piedra Verde",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.39099.14413166039252311.ca77879b-6fda-4432-b8b5-61efd3c25c35.a26885da-6395-4ea0-87c2-c549d2527c4d",
+      "priceTry": 925,
+      "msrpTry": 925,
+      "refPriceUsd": 39.99,
+      "ratingCount": 72,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P8Q9HV5X96Q",
+      "name": "Godzilla: Destroy All Monsters Melee Remastered",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.42284.14083162912735929.cd39c163-9a9a-437c-8685-6b790b6e4b9a.ce792e7d-d0ab-4c21-874a-0ab3cec1d2fd",
+      "priceTry": 929,
+      "msrpTry": 929,
+      "refPriceUsd": 29.99,
+      "ratingCount": 586,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NZSRNT7W790",
+      "name": "SOMBRAS: negative frames",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.30269.14470033750690117.a5cc59f7-811f-41ca-bec8-d3297e41484d.3f801e24-b1ec-4466-b150-58b0c65da4a7",
+      "priceTry": 969,
+      "msrpTry": 969,
+      "refPriceUsd": 19.99,
+      "ratingCount": 5,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NMBDPRKK1XF",
+      "name": "Hela: of Mice & Magic",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.37680.13695455777746470.b5065f12-4f24-419f-8748-b2862b4eb30c.3be8773f-10df-4d40-a088-e321a9b99f87",
+      "priceTry": 976.65,
+      "msrpTry": 1149,
+      "refPriceUsd": 25.49,
+      "ratingCount": 376,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NCMZ07630K6",
+      "name": "Elements Destiny",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.51830.13560615042420491.923a37c7-88d1-479e-b8f2-f4ec5a17dbf8.2a4b0540-6db4-44c3-8141-8c1f5b9a4e86",
+      "priceTry": 989,
+      "msrpTry": 989,
+      "refPriceUsd": 23.99,
+      "ratingCount": 6,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NLGR76G498K",
+      "name": "MX vs ATV Legends",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.11208.13712009559820162.f16fc3d3-fcfc-44db-be0a-a6ab549c8541.fd2a86f4-a2ab-4624-9dd1-8d68589ba7b5",
+      "priceTry": 1000,
+      "msrpTry": 1000,
+      "refPriceUsd": 39.99,
+      "ratingCount": 3880,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P8X6TVW9ZW8",
+      "name": "Mistfall Hunter",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.1812.14079456565345641.6e8f7d58-d469-40c4-827b-64e8dcbdeb18.c5036d3e-caf8-4aff-b693-3e1f93ea2ec8",
+      "priceTry": 1029,
+      "msrpTry": 1029,
+      "refPriceUsd": 24.99,
+      "ratingCount": 4170,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NM86R5B6FVS",
+      "name": "Arizona Sunshine®",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.18134.13983078767338073.184ee476-d19a-424a-8646-8d8cb3b7e338.3f8fecb0-de1d-4475-b26d-e054ed7385e4",
+      "priceTry": 1029,
+      "msrpTry": 1029,
+      "refPriceUsd": 24.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NTT5VGZV7DL",
+      "name": "Gallipoli",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.50187.14411885924193841.1121eba1-e3aa-40be-b04c-39f4abd8fc81.af83172e-eb35-42ac-8281-bd2e84d9db2f",
+      "priceTry": 1089,
+      "msrpTry": 1089,
+      "refPriceUsd": 29.99,
+      "ratingCount": 313,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9P5D9KZ17GS5",
+      "name": "British Empire Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.33357.14571154718297058.42ef6f4a-e524-4076-afe3-4888329e65b4.94b3c84f-1457-4b3d-83e3-854ee93b0ef4",
+      "priceTry": 1094.25,
+      "msrpTry": 1459,
+      "refPriceUsd": 29.99,
+      "ratingCount": 6,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PP23MP1MVDJ",
+      "name": "\"Edna & Harvey\" Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.33773.14337443930330655.eb7d671e-a2c4-4776-91e6-84ab253c7d50.d8f3cc6b-9924-452b-9611-e8c97221bc10",
+      "priceTry": 1191,
+      "msrpTry": 1191,
+      "refPriceUsd": 29.99,
+      "ratingCount": 1,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NGMMXQGS4HB",
+      "name": "Arizona Sunshine® Edición deluxe",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.3095.13647071426383067.ce8b77a9-2736-4b50-90f4-aaea55eec005.2a18c2bb-3d05-4f1f-aa9e-aeb5d46fe5db",
+      "priceTry": 1229,
+      "msrpTry": 1229,
+      "refPriceUsd": 29.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N40V65R2R3R",
+      "name": "Fútbol Freestyle 2 Edición Standard",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.64518.13997035844336362.b1777ef6-a7db-477e-b74e-987a36867662.c475188c-c6bc-49a8-8bcf-7806a42c6a05",
+      "priceTry": 1229,
+      "msrpTry": 1229,
+      "refPriceUsd": 29.99,
+      "ratingCount": 50,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PH5CB29W53R",
+      "name": "The Falconeer Chronicles: Ultimate Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.42656.14237868012592282.11907ded-4bf9-4079-aa8a-5c1bc3292296.4d24bb3b-1ba9-4b2e-a052-f8c5510ce9d4",
+      "priceTry": 1229,
+      "msrpTry": 1229,
+      "refPriceUsd": 29.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P7XX6NSLSBL",
+      "name": "10 Casual Games Collection",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.13716.14103139038802409.7cc6034c-6c1f-4c90-9973-975e6a04ca6b.571b0aa3-ed8e-4d7e-b607-e0eff8b2152c",
+      "priceTry": 1479,
+      "msrpTry": 1479,
+      "refPriceUsd": 34.99,
+      "ratingCount": 1,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PM3J18QM4Q3",
+      "name": "Minecraft Dungeons II",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.26573.14305479850136392.1d44bfb9-b43e-4fae-a421-d6f972529d66.fd3f91b2-3de0-4920-a853-4f5725b2495f",
+      "priceTry": 1499,
+      "msrpTry": 1499,
+      "refPriceUsd": 29.99,
+      "ratingCount": 1367,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9MXDPXSRVML5",
+      "name": "STAR WARS: Galactic Racer™",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.55688.13895904591802218.0ea5fe04-8bbf-42fa-a074-e0f8955f7158.c3e74c61-e9eb-4e81-b0cb-6a926317b587",
+      "priceTry": 1499,
+      "msrpTry": 1499,
+      "refPriceUsd": 59.99,
+      "ratingCount": 993,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9N83LLZT3M2P",
+      "name": "The Cat in the Hat: Caos en el Chaparrón",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.31613.14052807147127954.9bcd975c-7e5c-4105-a59e-7c2b6a2f204c.b8fe05da-359c-4961-b201-b1048540d846",
+      "priceTry": 1530,
+      "msrpTry": 1530,
+      "refPriceUsd": 39.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NRGSQGQ55S9",
+      "name": "Star Trucker -The Whole Haul Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.42993.14383322919869826.e646e5e1-6f97-4d6c-bb00-4a62e1b4257d.1d5fb016-c38e-4434-9d78-40870a268508",
+      "priceTry": 1599,
+      "msrpTry": 1599,
+      "refPriceUsd": 38.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9N4MGB01J32P",
+      "name": "Gallipoli - Expeditions Pass",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.10807.13984485888965002.be483d13-3200-4e46-aa35-1804a0e02d15.ef24974e-a41a-46b9-b580-d31624030baf",
+      "priceTry": 1619.25,
+      "msrpTry": 2159,
+      "refPriceUsd": 44.99,
+      "ratingCount": 6,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NH83M0X42DH",
+      "name": "Achilles: Ultimate Bundle 2026",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.16619.13630597649899576.b34207b9-d68d-4efd-a50e-5a03a332ff21.8ce66f82-e625-438b-9205-30dcbdb7eb9c",
+      "priceTry": 1669,
+      "msrpTry": 1669,
+      "refPriceUsd": 40.49,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P0ZKCGHXB88",
+      "name": "Gallipoli - Ottoman Empire Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.48676.14521975058545367.bf68f815-8c3e-4ef8-ab11-12f8608fa389.4ad778c2-7707-403f-8e6d-d7981e668c6e",
+      "priceTry": 1709,
+      "msrpTry": 1709,
+      "refPriceUsd": 39.99,
+      "ratingCount": 1,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PPSM14VKCLW",
+      "name": "TEKKEN 8",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.43812.14322949163163356.dae4c2ae-9fa8-482a-9815-7473f8376992.169cc773-a4fd-4726-a9c1-7674c007c758",
+      "priceTry": 1749,
+      "msrpTry": 1749,
+      "refPriceUsd": 39.99,
+      "ratingCount": 2641,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9P43B4SRJK0S",
+      "name": "Edge of Memories",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.29962.14601231479917995.a488ad97-ea47-4589-86a8-e408dcf6711f.9da8a982-7c3a-4d90-b0a0-b5103c9603dd",
+      "priceTry": 1749,
+      "msrpTry": 1749,
+      "refPriceUsd": 39.99,
+      "ratingCount": 30,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NJC0DTDQXMG",
+      "name": "F1® 25 2026 Season Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.62385.13679110355044303.50f3f503-51f4-4062-a684-e52f0c9557df.23fa2004-e357-450a-af96-1cd5216e3457",
+      "priceTry": 1799.4,
+      "msrpTry": 2999,
+      "refPriceUsd": 29.99,
+      "ratingCount": 15,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NC7Z1Z6HW8R",
+      "name": "Guns of Eschaton",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.9843.13568692197935644.25931e0c-2d6f-4881-a9ae-0b7e09770afd.ae41f1ac-6d09-4a16-95fa-b30c114b7270",
+      "priceTry": 2059,
+      "msrpTry": 2059,
+      "refPriceUsd": 49.99,
+      "ratingCount": 35,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NGFX4F6HRQ9",
+      "name": "Fallout 76: Pet Trainer Deluxe Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.13803.13650896429335334.d5413d59-3b0d-4ddf-a597-ccac180a6ac8.807daa41-a2a7-4f38-a4e0-31265df3b737",
+      "priceTry": 2099,
+      "msrpTry": 2099,
+      "refPriceUsd": 59.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N4K9N3HSF89",
+      "name": "Edge of Memories - Digital Deluxe Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.58455.13981845569333402.1f449455-0fd5-48c2-9c53-da3574ec2f89.4930527d-904d-4e5f-a7ef-a7f9716a8f51",
+      "priceTry": 2149,
+      "msrpTry": 2149,
+      "refPriceUsd": 49.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PDNR3HH2T17",
+      "name": "NBA 2K27 Edición Vice City",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.50089.14146148147033134.748442ae-19af-43c2-84f1-87f1b3292483.019be218-b776-4d82-b154-36dec90c10cd",
+      "priceTry": 2249.5,
+      "msrpTry": 4499,
+      "refPriceUsd": 40,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9P4DJHFGK810",
+      "name": "Spyro: A Realm Beyond™ - Edición Estándar",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.5199.14595188504354641.e024fa1f-5924-4efc-9c1a-fbd007553628.7badff9b-b6f6-45c9-9e61-f09c96f4ed6e",
+      "priceTry": 2399,
+      "msrpTry": 2399,
+      "refPriceUsd": 59.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NT1N9ZVHXJK",
+      "name": "ACE COMBAT 8: WINGS OF THEVE",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.50117.14422848452564174.73566ad4-aa1c-4ff1-b55a-21efcdc91e00.02c8c2c5-cf30-45cc-a2ac-8fb9ca14ad2e",
+      "priceTry": 2414.3,
+      "msrpTry": 3449,
+      "refPriceUsd": 48.99,
+      "ratingCount": 940,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PHH2LZZHJ8N",
+      "name": "Lords of the Fallen II",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.11197.14235964229568155.7d9b85d9-5294-413e-8fc9-00bf36e8838c.631eb103-dd1b-4b34-ad2b-366c687d7ab7",
+      "priceTry": 2469,
+      "msrpTry": 2469,
+      "refPriceUsd": 59.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9P35K45CL6S8",
+      "name": "NASCAR 26",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.58463.14544407988156055.8e40dcbb-1697-4d9c-a402-863faed4d3f1.9c3a1239-b75b-4835-abfd-e64c648dbbb4",
+      "priceTry": 2469,
+      "msrpTry": 2469,
+      "refPriceUsd": 59.99,
+      "ratingCount": 187,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9P4K0J8ZGT7V",
+      "name": "GUNDAM ROGUE ORBIT",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.30996.14591913741477463.92d578e3-b409-4b9d-895c-3ae4b63e4b8a.ee4553ce-09b8-4057-b4ab-6542668883de",
+      "priceTry": 2579,
+      "msrpTry": 2579,
+      "refPriceUsd": 59.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9MSTNF9TKQMG",
+      "name": "DRAGON QUEST MONSTERS: El reino marchito",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.60135.13825677853630511.34c22f08-dbbb-42c7-9f0e-bf309f685583.7ecd8059-f673-4607-93b3-81ec069669db",
+      "priceTry": 2579,
+      "msrpTry": 2579,
+      "refPriceUsd": 59.99,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PMXGXF9DVRD",
+      "name": "CLUTCH",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.11453.14285013557087185.ede00891-e569-46e0-93fd-c122455d81f9.72b4b644-88af-4880-af9f-804c4cb33f1f",
+      "priceTry": 2589,
+      "msrpTry": 2589,
+      "refPriceUsd": 59.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9N0B6PRBMW9W",
+      "name": "UFC™ 6 Ultimate Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.22055.13924429680905882.a11820cb-c14c-4bd9-8044-f9c568539c28.2f23cda6-70b9-4aad-8433-1e8a7d042207",
+      "priceTry": 2749.5,
+      "msrpTry": 5499,
+      "refPriceUsd": 49.99,
+      "ratingCount": 44,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PF15141CPTG",
+      "name": "Spyro: A Realm Beyond™ - Edición Digital Deluxe",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.8387.14214403381967919.ea43a537-aa23-4eb4-b849-73d289de2f2f.ff786905-ede0-47c8-a149-72e37f1cd312",
+      "priceTry": 2799,
+      "msrpTry": 2799,
+      "refPriceUsd": 69.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NPF9F0DCVKS",
+      "name": "007 First Light - Standard Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.191.13724632036791617.98bbb209-3cdb-4446-9f5d-bb609297f684.261425da-fd03-444f-906e-80930ca39bfb",
+      "priceTry": 2800,
+      "msrpTry": 2800,
+      "refPriceUsd": 69.99,
+      "ratingCount": 802,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NW9MJGG5FSH",
+      "name": "Lords of the Fallen II - Edición deluxe",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.34006.14448894269433324.52b9c749-7c01-407a-bd68-6951e6c4964c.b241db32-0884-4375-af83-cb4595c43d58",
+      "priceTry": 2879,
+      "msrpTry": 2879,
+      "refPriceUsd": 69.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NVD16NP4J8T",
+      "name": "EA SPORTS™ Madden NFL 26",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.17041.14396710821719966.730a4ed9-c54b-46d0-88ec-a2e00b01241b.b12dfe18-a64b-4faf-a7fe-0c50c900664f",
+      "priceTry": 2899.99,
+      "msrpTry": 2899.99,
+      "refPriceUsd": 69.99,
+      "ratingCount": 6167,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9MXZBTLG26VX",
+      "name": "EA SPORTS FC™ 26 Standard Edition para Xbox One y Xbox Series X|S",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.39200.13880594673876343.1289e898-a927-48c2-a81c-660602f0234e.67a779b6-d3fa-4ddd-8363-6619dbfe6cf5",
+      "priceTry": 2899.99,
+      "msrpTry": 2899.99,
+      "refPriceUsd": 69.99,
+      "ratingCount": 3953,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PGRV33VMSL1",
+      "name": "WWE 2K26 Edición Estándar",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.49935.14245693243511042.09f19d31-3dab-4c77-8362-732a985c0400.e7a61b76-e9e7-4b84-a7e5-033365ed3488",
+      "priceTry": 2900,
+      "msrpTry": 2900,
+      "refPriceUsd": 69.99,
+      "ratingCount": 2694,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PJ2RVRC0L1X",
+      "name": "NBA 2K26 Edición Estándar",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.23652.14220255605673269.167b0e48-1b10-4ff3-8231-dbaf3fa1ed77.12dd221d-1bda-49fa-8602-c6fb59ebf56f",
+      "priceTry": 2900,
+      "msrpTry": 2900,
+      "refPriceUsd": 69.99,
+      "ratingCount": 2303,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N4R3TJZ7L9Q",
+      "name": "EXODUS edición estándar",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.21195.13834265201358783.4fcc7f06-1bf6-4616-aadc-22387577ed3b.be465dc8-3133-4c6a-b4ef-6a23fb4cbbb1",
+      "priceTry": 2999,
+      "msrpTry": 2999,
+      "refPriceUsd": 69.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PB9FD3TH795",
+      "name": "Spyro™: Lote Realms and Reignited - Edición Deluxe",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.5497.14122850859650304.5279f235-9060-43f3-bb5e-5df39bc502ba.44df41e3-d302-4373-9490-c0a8c878e3c2",
+      "priceTry": 3199,
+      "msrpTry": 3199,
+      "refPriceUsd": 79.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N7MVHHLZJWG",
+      "name": "007 First Light - Edición Deluxe",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.19299.14061820152705655.e4e0ddf9-b8aa-4ac9-94b7-841d93cd1f08.56a63df2-7a37-49ed-a012-cfe935334173",
+      "priceTry": 3200,
+      "msrpTry": 3200,
+      "refPriceUsd": 79.99,
+      "ratingCount": 234,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9P7X0KPVB8ZH",
+      "name": "Lords of the Fallen II - Edición definitiva",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.17596.14103502970181858.41e43c87-dc30-4c9d-8e0f-1120061fe5cb.86453736-67d0-44d7-a2a2-448af9bdaf7f",
+      "priceTry": 3289,
+      "msrpTry": 3289,
+      "refPriceUsd": 79.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9PL32ZPDH96P",
+      "name": "EXODUS edición digital Deluxe",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.33092.14251025015980722.f398a62f-b941-48bc-8847-17d67d4a8fe9.1eec6c2a-5f05-4585-9eae-6c477fb1037e",
+      "priceTry": 3389,
+      "msrpTry": 3389,
+      "refPriceUsd": 79.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NZZK1F487JS",
+      "name": "Injustice™ 3",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.43443.13836993662836641.59facc55-9b9a-4ba1-8444-f673b742e522.b3fc24dd-8a99-415e-9b0f-36e335029161",
+      "priceTry": 3449,
+      "msrpTry": 3449,
+      "refPriceUsd": 69.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9P5HMFP2DSN0",
+      "name": "FINAL FANTASY VII REVELATION",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.46200.14573471819825151.621f30d0-28f1-4bbd-8ce2-5e3e7b30681b.d2856a4b-81fe-4759-a3a9-53dd15937f90",
+      "priceTry": 3449,
+      "msrpTry": 3449,
+      "refPriceUsd": 69.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NL27TS8CSNB",
+      "name": "GUNDAM ROGUE ORBIT Deluxe Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.43580.13720323269709901.9dfaf1f6-50de-47a7-9dd0-bba4b3802f14.b411ae50-3cc7-42f2-91f3-26e7c6145232",
+      "priceTry": 3449,
+      "msrpTry": 3449,
+      "refPriceUsd": 79.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9N677J1XZB56",
+      "name": "Titan Quest II - Ultimate Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.227.14141741537226126.bb324125-b8c6-403d-8f0f-2d17c134b6c3.366da801-acc5-48b7-8372-45c5c20a17a5",
+      "priceTry": 3499,
+      "msrpTry": 3499,
+      "refPriceUsd": 79.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P6W4ZK1VZ5Z",
+      "name": "NBA 2K26 x PGA TOUR 2K25 Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.3010.14612099843439712.8657b9e3-0f21-4fa3-aca6-e54ef024b2db.ebb686ce-6ab3-4c16-a618-832b6a27c4be",
+      "priceTry": 3600,
+      "msrpTry": 3600,
+      "refPriceUsd": 99.99,
+      "ratingCount": 5,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N1RG9SWRQM7",
+      "name": "SnowRunner – 5-Year Anniversary Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.24608.13900448082528566.643c06e1-d3ce-4afd-a706-b82bbca2b8bc.94afbb60-8d9a-4a55-ac3f-3bed380bde5a",
+      "priceTry": 3680,
+      "msrpTry": 4600,
+      "refPriceUsd": 103.99,
+      "ratingCount": 2,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9MXZ7N14PM3C",
+      "name": "SnowRunner – 5-Year Anniversary Edition (Windows)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.24608.13900448082528566.643c06e1-d3ce-4afd-a706-b82bbca2b8bc.94afbb60-8d9a-4a55-ac3f-3bed380bde5a",
+      "priceTry": 3680,
+      "msrpTry": 4600,
+      "refPriceUsd": 99.19,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PCXX88W9HVB",
+      "name": "CLUTCH - Deluxe Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.54983.14164834142495453.0c62c5be-c2a0-4540-bbd5-48b181cd221a.b71a5da4-a2fb-437b-b3ae-b2ca62815fd6",
+      "priceTry": 3849,
+      "msrpTry": 3849,
+      "refPriceUsd": 89.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9N4XW3N02MNJ",
+      "name": "Forza Horizon 6 Premium Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.60342.13547047233571036.013c5ec3-a5d7-4e8a-83e7-470299116376.2346f664-c01a-4b06-a92c-4819a43e8f75",
+      "priceTry": 3899.25,
+      "msrpTry": 5199,
+      "refPriceUsd": 89.99,
+      "ratingCount": 181,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NSM55P99853",
+      "name": "Edición de la trilogía de la Serie de FINAL FANTASY VII Remake",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.38327.14360787069465286.93e0d9de-e23d-4c3c-b97c-a843193f007f.b75704d4-6adb-4e1e-ae03-c989ad051749",
+      "priceTry": 4049,
+      "msrpTry": 4049,
+      "refPriceUsd": 84.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NSGK9XLGTZ6",
+      "name": "DRAGON QUEST MONSTERS: El reino marchito - Digital Deluxe Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.39885.14368200216623143.d460edf7-ca4f-4cc4-a39d-238876e238b1.2b3bc375-a7dd-46da-b4d0-5e1974d8be94",
+      "priceTry": 4049,
+      "msrpTry": 4049,
+      "refPriceUsd": 94.99,
+      "ratingCount": 9,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9N6GZJZV4XVH",
+      "name": "Warhammer 40,000: Space Marine 2 - 2-Year Anniversary Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.9998.14014313977270156.f65e1f19-1743-4228-8139-0cb146a977e2.7893513a-d837-40ad-ac09-7ea8ba7afe33",
+      "priceTry": 4119.2,
+      "msrpTry": 5149,
+      "refPriceUsd": 103.99,
+      "ratingCount": 9,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9MTJQF3R185J",
+      "name": "Mafia: La colección Omertà",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.22943.13807216489230057.96f0cd5e-7f6b-41d2-96e3-c0e9d72517d1.b72fe73b-1416-47eb-89f1-65ccf3b86434",
+      "priceTry": 4299,
+      "msrpTry": 4299,
+      "refPriceUsd": 99.99,
+      "ratingCount": 38,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NL5HL05RB2B",
+      "name": "Sid Meier's Civilization® VII Edición Colono",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.14144.13713786615968481.e48b6158-78dc-4a3e-b1e6-0b85ff4ba9a3.7f723a75-1782-407f-ba3b-2eb60421efd8",
+      "priceTry": 4299,
+      "msrpTry": 4299,
+      "refPriceUsd": 119.99,
+      "ratingCount": 18,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N228H92J765",
+      "name": "Insurgency: Sandstorm - 4-Year Anniversary Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.29272.13960641106987762.bf0000a8-8573-445d-8e2d-578c59e43718.5431ab79-52a4-4d9d-9d9d-c167e73fc0b9",
+      "priceTry": 4299,
+      "msrpTry": 4299,
+      "refPriceUsd": 99.99,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NF1QZBN04G1",
+      "name": "MX vs ATV Legends - 2025 Ultimate Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.12444.13603558369629074.7e527139-ca88-44ff-85ea-031b8f2126ab.c4e1745a-667c-4019-a47c-97ce86c9c79f",
+      "priceTry": 4300,
+      "msrpTry": 4300,
+      "refPriceUsd": 119.99,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N37X8L1SDNR",
+      "name": "Dying Light: Human & Beast Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.39522.13941712838741960.130bb49e-c266-4786-b45d-868978402246.5e6e13a2-0461-4468-b205-56f153a81d72",
+      "priceTry": 4499,
+      "msrpTry": 4499,
+      "refPriceUsd": 109.99,
+      "ratingCount": 1,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N2W03KZ5776",
+      "name": "Battlefield™ 2042 Elite Edition para Xbox One y Xbox Series X|S",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.3673.13948820153582427.90f2ba94-88bf-4884-a2af-f09a2c471807.bcd39daf-7570-4df4-8646-fa80fbd513e1",
+      "priceTry": 4499.1,
+      "msrpTry": 4999,
+      "refPriceUsd": 89.99,
+      "ratingCount": 193,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NG288VF11FR",
+      "name": "WWE 2K25 Edición Bloodline",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.55838.13587836600835406.887fb66c-01f8-47bb-94ba-c796f357983e.7ead5f7d-09cd-4563-af6b-2e4b072b81ae",
+      "priceTry": 4680,
+      "msrpTry": 4680,
+      "refPriceUsd": 129.99,
+      "ratingCount": 81,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NHXDBVMCXCX",
+      "name": "Premium Edition de FINAL FANTASY VII REVELATION",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.32998.13616976734372105.d563a43f-9786-4190-ac06-2141ba39cfdb.a3afc2a6-b6ce-4c1c-a836-dd2bc85bc27d",
+      "priceTry": 4749,
+      "msrpTry": 4749,
+      "refPriceUsd": 99.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9P1H5LW5016K",
+      "name": "ONE PIECE: PIRATE WARRIORS 4 Legendary Edition (Xbox Series X|S & Xbox One)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.50401.14405783469793193.f3d17afa-2847-4a92-b379-6282b2267d88.219e6cc2-aaca-445d-b387-aabeb4d628da",
+      "priceTry": 4749,
+      "msrpTry": 4749,
+      "refPriceUsd": 109.99,
+      "ratingCount": 7,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PL06PFTV7WN",
+      "name": "The Crew Motorfest: Grand Garage Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.60610.14257242247874397.38da5c83-8183-4eaa-88c9-dc55b4975d81.c380ddab-2c97-4927-8169-cf79bff40bb8",
+      "priceTry": 4799,
+      "msrpTry": 4799,
+      "refPriceUsd": 109.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NX3399P0KTG",
+      "name": "Dustwind - Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.33494.14437901209787863.df2ac78a-e87f-4894-a719-e85601f53731.8604e3de-7235-4d21-aea1-599d846406fe",
+      "priceTry": 4800,
+      "msrpTry": 4800,
+      "refPriceUsd": 28.49,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9N1ZG74KPQPT",
+      "name": "\"Master Detective Archives: RAIN CODE Plus\" \"Danganronpa 1, 2, V3\" Bundle(Xbox Series X|S & Xbox One)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.26712.13966642776585320.1e76a0da-01ff-4bb8-b9aa-b09769caaeb9.7148a1e0-e747-4e9f-93dc-cc2a4b3ad662",
+      "priceTry": 4840.97,
+      "msrpTry": 4840.97,
+      "refPriceUsd": 89.99,
+      "ratingCount": 6,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NJGQLW0JC1M",
+      "name": "The Arkane Collection",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.59408.13681021229010202.96f3eca4-a91d-473a-a476-1bcec9961145.7b166766-1668-4b1a-888c-9295d77834a5",
+      "priceTry": 4900,
+      "msrpTry": 4900,
+      "refPriceUsd": 184.99,
+      "ratingCount": 2,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9PNQ207SL5ZH",
+      "name": "theHunter: Call of the Wild™ - Ultimate Hunting Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.33259.13860076809963790.e23a674b-3052-4629-92e3-cb4cc569ccbe.41368696-73f8-433e-95a2-fd5180f8f20c",
+      "priceTry": 4919.2,
+      "msrpTry": 6149,
+      "refPriceUsd": 119.99,
+      "ratingCount": 2,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9PH8TVDK0NNZ",
+      "name": "Beautiful Sakura Collection",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.50515.14240288891380018.32cb1f6f-6425-449a-8d10-3e88e473fcc5.d096aa79-e5f4-48b1-a8ea-8c2bdd457625",
+      "priceTry": 4949,
+      "msrpTry": 4949,
+      "refPriceUsd": 119.99,
+      "ratingCount": 5,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NQH5FWJQ15L",
+      "name": "Premium Plus Edition de FINAL FANTASY VII REVELATION",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.19512.13774125838630587.357fba87-6694-4cd7-b353-065cded4e2c0.f6ec5c12-6d75-444c-b495-bebebde07f57",
+      "priceTry": 5149,
+      "msrpTry": 5149,
+      "refPriceUsd": 109.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9MVJLHQKQD08",
+      "name": "DRAGON BALL: Sparking! ZERO Legendary Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.24782.13862386926126847.5e636f8d-fb22-486d-a93e-2c1138b96cbd.4ddd9036-5633-4a11-83fe-42be4a73f27d",
+      "priceTry": 5149,
+      "msrpTry": 5149,
+      "refPriceUsd": 119.99,
+      "ratingCount": 3,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NP5H2FRHQ5N",
+      "name": "DRAGON QUEST - Pack trilogía de Erdrick HD-2D",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.37704.13729791662719165.a34d5083-3127-4d3c-a814-25d341059e2d.ec2c719b-d3ee-49d9-af40-737f1da01f17",
+      "priceTry": 5149,
+      "msrpTry": 5149,
+      "refPriceUsd": 99.99,
+      "ratingCount": 3,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NRVZT9LC24Z",
+      "name": "Train Sim World® 7: Ultimate Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.51325.14379908152211682.6812ff45-8f83-4ffd-8485-290092320e55.c0d6361f-573d-4415-b16c-2238e8001206",
+      "priceTry": 5199,
+      "msrpTry": 5199,
+      "refPriceUsd": 129.99,
+      "ratingCount": 10,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NMJVPJ8DLFG",
+      "name": "Age of Wonders 4: 2026 Collector's Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.64163.13686919311124059.f7b1d4d3-fd73-4bac-b12e-db017e913601.a94f7633-0d4f-4690-8183-c47756cdaa4d",
+      "priceTry": 5200,
+      "msrpTry": 5200,
+      "refPriceUsd": 179.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9MTLJ5136Q6D",
+      "name": "Age of Wonders 4: 2026 Collector's Bundle (PC)",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.64163.13806041422135135.b963eedf-9343-41f1-8f6b-dde89f20daee.3a462c48-d312-4169-ae05-26e930c698e5",
+      "priceTry": 5200,
+      "msrpTry": 5200,
+      "refPriceUsd": 179.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9N598NRT0XMX",
+      "name": "WWE 2K26 Edición Monday Night War",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.18000.13971522803734545.e9d88f13-0c76-4515-8581-4db805989851.cc5b38c0-8368-4c73-880e-db91ce2aae69",
+      "priceTry": 5299,
+      "msrpTry": 5299,
+      "refPriceUsd": 149.99,
+      "ratingCount": 54,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NWNFBG3SJVS",
+      "name": "Edición Farewell Tour de WWE 2K25",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.5946.14445935944397427.e5c68160-9ed7-4909-93aa-af4e741c8a15.4cd341ca-db02-49e9-9e9c-0765617b17d8",
+      "priceTry": 5299,
+      "msrpTry": 5299,
+      "refPriceUsd": 149.99,
+      "ratingCount": 4,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NKB13TFF8M6",
+      "name": "World War Z: Year 5 Edition + Armageddon Vault",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.56077.13664501763344399.8c7f4aae-3d0e-4d4c-9a6f-b450fbf43c3e.db6b4ddb-59a6-46db-956e-53e9b83e3c32",
+      "priceTry": 5349,
+      "msrpTry": 5349,
+      "refPriceUsd": 129.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NFMDS74SNWZ",
+      "name": "Wartales: Edición Mercenarios",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.2114.13591937885746768.1f8f9179-0b02-474a-b20b-134c31a1c682.6a12d5ec-89f2-48f4-9943-a264b7b0b01c",
+      "priceTry": 5349,
+      "msrpTry": 5349,
+      "refPriceUsd": 129.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NLXFN3X01LF",
+      "name": "Injustice™ 3: Premium Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.30844.14013975798656214.1a339391-f0e4-4b3b-86e7-52d10d404154.b3865af5-ead5-4ed7-aa27-91d17ae2fd23",
+      "priceTry": 5499,
+      "msrpTry": 5499,
+      "refPriceUsd": 109.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NFHVLFDSFVD",
+      "name": "Edición Deluxe de NBA 2K27",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.32648.13594533984644299.ab342420-588b-409e-8e82-a6a01eadd878.084b9452-c9c4-4cba-a7ea-4523fc086823",
+      "priceTry": 5499,
+      "msrpTry": 5499,
+      "refPriceUsd": 99.99,
+      "ratingCount": 106,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NQ7SDVRWX5C",
+      "name": "Crusader Kings III: Collection Bundle II",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.37513.13778616263317390.7fe4a34b-28d7-46d9-bc3d-8d88fed2e673.9d3a60dd-feb7-4057-80bb-0e4f8e33096d",
+      "priceTry": 5500,
+      "msrpTry": 5500,
+      "refPriceUsd": 219.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NR13MGVRZDL",
+      "name": "Warhammer 40,000: Space Marine 2 - 3-Year Anniversary Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.10813.13759167827064369.a0e8dae9-f43a-4780-b43d-7c467365b045.be97796e-10ff-4bd0-b6fa-e9213cddbdab",
+      "priceTry": 5519.2,
+      "msrpTry": 6899,
+      "refPriceUsd": 127.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9MXVSHL8GBHH",
+      "name": "Serie completa de Yakuza",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.37155.13887005903709422.49af2294-d71c-457d-aa42-20c44c86b8a5.4644e553-8a7e-48be-99ba-a0a3f5a0d314",
+      "priceTry": 5599,
+      "msrpTry": 5599,
+      "refPriceUsd": 129.99,
+      "ratingCount": 5,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P9FXSD5B4S6",
+      "name": "ICARUS: Ultimate Console Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.53211.13837832300898800.22723e9b-856a-404d-87d2-bb80f1ab264f.f9e367a4-73fe-461f-b2e7-d2f0e9c48260",
+      "priceTry": 5749,
+      "msrpTry": 5749,
+      "refPriceUsd": 139.99,
+      "ratingCount": 9,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9N41XQV2S7LP",
+      "name": "Simulator XL Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.5985.13991685294533130.6f5f01cd-9e9b-4646-a3f1-3d1a94006cf2.78a520bd-1014-4097-9b54-e66f7cd4ba80",
+      "priceTry": 5749,
+      "msrpTry": 5749,
+      "refPriceUsd": 115.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9NJ90JLMB8SR",
+      "name": "Vengeance Hunters",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.62829.13684818881916096.700bf2a0-007b-412b-b7de-6b5b92b58351.4f905a04-b358-497a-8cd1-6a80da872551",
+      "priceTry": 5800,
+      "msrpTry": 5800,
+      "refPriceUsd": 19.99,
+      "ratingCount": 22,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NVXJF5JPC3G",
+      "name": "Europa Universalis IV - Ultimate Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.921.14460302732502763.c2ea1b3e-21bb-4dd7-bd62-c562ff69d6ec.25e7fc62-bb2b-4dd8-81ef-ec30b2e47998",
+      "priceTry": 5800,
+      "msrpTry": 5800,
+      "refPriceUsd": 199.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One"
+    },
+    {
+      "xboxProductId": "9NZRKQH7Z8KB",
+      "name": "Microsoft Flight Simulator (2020): 40th Anniversary Aviator Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.58438.14470476271683127.5da1b6f8-c196-4d3d-8c36-f4368c4a57ad.bca5daab-2664-4df6-990b-4840025a1fc8",
+      "priceTry": 6545.11,
+      "msrpTry": 10908.52,
+      "refPriceUsd": 113.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox Series X|S"
+    },
+    {
+      "xboxProductId": "9NTT11CZ5KJ2",
+      "name": "MX vs ATV Legends - 2026 Ultimate Edition",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.62994.14411921879647049.1a61bf45-5e93-4c2c-a820-44da30b575cf.9e321d7d-ed71-49ea-832f-8199e8a17f2c",
+      "priceTry": 7299,
+      "msrpTry": 7299,
+      "refPriceUsd": 169.99,
+      "ratingCount": 0,
+      "consoleLabel": "Xbox One / Series X|S"
+    },
+    {
+      "xboxProductId": "9P6RQLPJH5LK",
+      "name": "Old School Vibes Bundle",
+      "coverUrl": "https://store-images.s-microsoft.com/image/apps.21477.14618805259442126.d23f246e-ce3a-46b6-8681-a1cc659d27a3.e726bc89-c52c-41dc-9520-c765efabe175",
+      "priceTry": 10299,
+      "msrpTry": 10299,
+      "refPriceUsd": 239.99,
+      "ratingCount": 7,
+      "consoleLabel": "Xbox One / Series X|S"
+    }
+  ]
+}

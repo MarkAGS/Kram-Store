@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" width="450" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#107C10"/>
+      <stop offset="60%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#0B0E11"/>
+    </linearGradient>
+  </defs>
+  <rect width="450" height="600" fill="url(#bg)"/>
+  <rect x="40" y="130" width="370" height="225" rx="22" fill="#0B0E11" opacity="0.72" stroke="#4ADE80" stroke-width="3"/>
+  <text x="225" y="235" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="78">$50</text>
+  <text x="225" y="285" text-anchor="middle" fill="#4ADE80" font-family="Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="4">XBOX GIFT CARD</text>
+  <rect x="24" y="24" width="128" height="32" rx="8" fill="#F59E0B"/>
+  <text x="88" y="45" text-anchor="middle" fill="#09090B" font-family="Arial, sans-serif" font-weight="900" font-size="14" letter-spacing="1.2">GIFTCARD</text>
+  <text x="28" y="455" fill="#4ADE80" font-family="Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="3">RECARGA DIGITAL USA</text>
+  <text x="28" y="505" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="36">XBOX GIFTCARD</text>
+  <text x="28" y="546" fill="#E2E8F0" font-family="Arial, sans-serif" font-weight="700" font-size="24">$50 USD SALDO</text>
+</svg>

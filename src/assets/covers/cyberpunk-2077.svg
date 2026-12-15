@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" width="450" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="48%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="darkBottom" x1="0" y1="0.4" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B0E11" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0B0E11" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="450" height="600" fill="url(#bg)"/>
+  <path d="M0 320 L140 240 L210 290 L310 190 L450 280 L450 600 L0 600 Z" fill="#090D16" opacity="0.88"/>
+  <rect x="60" y="130" width="330" height="8" fill="#06B6D4"/>
+  <rect x="100" y="150" width="220" height="5" fill="#EC4899"/>
+  <rect width="450" height="600" fill="url(#darkBottom)"/>
+  <rect x="24" y="24" width="110" height="32" rx="8" fill="#107C10"/>
+  <text x="79" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="1.5">XBOX</text>
+  <text x="28" y="455" fill="#22D3EE" font-family="Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="3">ULTIMATE EDITION</text>
+  <text x="28" y="505" fill="#FACC15" font-family="Arial, sans-serif" font-weight="900" font-size="34">CYBERPUNK</text>
+  <text x="28" y="548" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="38" letter-spacing="4">2077</text>
+</svg>

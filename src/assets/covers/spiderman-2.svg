@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" width="450" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#991B1B"/>
+      <stop offset="50%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="450" height="600" fill="url(#bg)"/>
+  <circle cx="225" cy="235" r="120" fill="#0B0E11" opacity="0.35" stroke="#FCA5A5" stroke-width="2"/>
+  <path d="M225 135 L255 215 L335 235 L255 255 L225 335 L195 255 L115 235 L195 215 Z" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="24" y="24" width="128" height="32" rx="8" fill="#0070D1"/>
+  <text x="88" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="1.2">PS4 / PS5</text>
+  <text x="28" y="455" fill="#FCA5A5" font-family="Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="3">MARVEL'S</text>
+  <text x="28" y="505" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="36">SPIDER-MAN 2</text>
+  <text x="28" y="546" fill="#CBD5E1" font-family="Arial, sans-serif" font-weight="600" font-size="16" letter-spacing="2">PLAYSTATION 5</text>
+</svg>

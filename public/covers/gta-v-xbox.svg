@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" width="450" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#701A75"/>
+    </linearGradient>
+  </defs>
+  <rect width="450" height="600" fill="url(#bg)"/>
+  <rect x="45" y="105" width="165" height="230" rx="14" fill="#10B981" opacity="0.22" stroke="#34D399" stroke-width="2"/>
+  <rect x="240" y="135" width="165" height="230" rx="14" fill="#EC4899" opacity="0.22" stroke="#F472B6" stroke-width="2"/>
+  <text x="225" y="290" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="130" opacity="0.9">V</text>
+  <rect x="24" y="24" width="110" height="32" rx="8" fill="#107C10"/>
+  <text x="79" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="1.5">XBOX</text>
+  <text x="28" y="455" fill="#34D399" font-family="Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="3">OPTIMIZADO SERIES X|S</text>
+  <text x="28" y="505" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="38">GRAND THEFT</text>
+  <text x="28" y="548" fill="#E2E8F0" font-family="Arial, sans-serif" font-weight="800" font-size="32">AUTO V</text>
+</svg>

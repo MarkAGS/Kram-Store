@@ -1,0 +1,325 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: games
+    // Document ID: {gameId}
+    // Public read (storefront catalog); admin-only create, update, delete.
+    // Fields:
+    //   - name: string (required, 1..150 chars)
+    //   - priceUsd: number (required, 0..100000)
+    //   - coverUrl: string (required, 1..400000 chars; URL or compressed WebP/JPEG data URL)
+    //   - platform: string (required, enum: 'xbox', 'playstation', 'nintendo', 'pc', 'giftcard')
+    //   - deliveryMethod: string (required, 0..80 chars)
+    //   - available: bool (required)
+    //   - featured: bool (required)
+    //   - priceMode: string (required, enum: 'auto-tr', 'manual')
+    //   - xboxProductId: string (required, 0..40 chars)
+    //   - priceTry: number (required, 0..1000000)
+    //   - msrpTry: number (required, 0..1000000)
+    //   - refPriceUsd: number (required, 0..100000)
+    //   - createdAt: number (int/float, required, immutable on update)
+    //   - updatedAt: number (int/float, required)
+    //
+    // Singleton Document: settings/store
+    // Public read (storefront config); admin-only create, update; delete denied.
+    // Fields:
+    //   - storeName: string (required, 1..80 chars)
+    //   - tagline: string (required, 0..180 chars)
+    //   - whatsappNumber: string (required, 0..25 chars; public business contact)
+    //   - localCurrencySymbol: string (required, 1..10 chars)
+    //   - localCurrencyCode: string (required, 1..10 chars)
+    //   - exchangeRate: number (required, > 0 and <= 100000000)
+    //   - rateMode: string (required, enum: 'bcv-auto', 'binance-p2p', 'manual')
+    //   - binancePriceType: string (required, enum: 'ask', 'bid', 'avg')
+    //   - showRateBadge: bool (required)
+    //   - localDecimals: int (required, 0 or 2)
+    //   - defaultDeliveryMethod: string (required, 0..80 chars)
+    //   - turkeyPricing: map (required, Xbox Turkey Pricing Engine config: enabled, costMode,
+    //       card50Usd, card100Usd, card300Usd, card500Usd, card1000Usd, card1500Usd,
+    //       card3000Usd, card5000Usd, minMarginUsd, maxMarginUsd, competitiveCapEnabled,
+    //       competitiveUndercutPct, rounding, showDiscountBadge, showGiftGameBadge,
+    //       autoPublishDeals, dealsMinDiscount, dealsMaxCount)
+    //   - updatedAt: number (int/float, required)
+    //
+    // Collection: admins
+    // Document ID: {uid}
+    // Managed solely via Firebase Console or Admin SDK.
+    // Clients can only check (`get`) their own admin document; list and write denied.
+    //
+    // Collection: reviews
+    // Document ID: {reviewId}
+    // Public read & create (buyers post game reviews); no update; admin-only delete.
+    // Fields:
+    //   - gameId: string (required, 1..120 chars)
+    //   - author: string (required, 2..40 chars)
+    //   - rating: int (required, 1..5)
+    //   - comment: string (required, 5..500 chars)
+    //   - createdAt: number (int/float, required)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request comes from an authenticated user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user has a corresponding admin record
+    function isAdmin() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate string type and length bounds
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+        value.size() >= minLen &&
+        value.size() <= maxLen;
+    }
+
+    // Validate numeric type (int or float)
+    function isValidNumber(value) {
+      return value is int || value is number;
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidGame(data) {
+      let allowedFields = [
+        'name',
+        'priceUsd',
+        'coverUrl',
+        'platform',
+        'deliveryMethod',
+        'available',
+        'featured',
+        'priceMode',
+        'xboxProductId',
+        'priceTry',
+        'msrpTry',
+        'refPriceUsd',
+        'createdAt',
+        'updatedAt'
+      ];
+      let validPlatforms = ['xbox', 'playstation', 'nintendo', 'pc', 'giftcard'];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(allowedFields) &&
+        validStringLength(data.name, 1, 150) &&
+        isValidNumber(data.priceUsd) &&
+        data.priceUsd >= 0 &&
+        data.priceUsd <= 100000 &&
+        validStringLength(data.coverUrl, 1, 400000) &&
+        data.platform is string &&
+        data.platform in validPlatforms &&
+        validStringLength(data.deliveryMethod, 0, 80) &&
+        data.available is bool &&
+        data.featured is bool &&
+        data.priceMode is string &&
+        data.priceMode in ['auto-tr', 'manual'] &&
+        validStringLength(data.xboxProductId, 0, 40) &&
+        isValidNumber(data.priceTry) &&
+        data.priceTry >= 0 &&
+        data.priceTry <= 1000000 &&
+        isValidNumber(data.msrpTry) &&
+        data.msrpTry >= 0 &&
+        data.msrpTry <= 1000000 &&
+        isValidNumber(data.refPriceUsd) &&
+        data.refPriceUsd >= 0 &&
+        data.refPriceUsd <= 100000 &&
+        isValidNumber(data.createdAt) &&
+        isValidNumber(data.updatedAt);
+    }
+
+    function isValidTurkeyPricing(tp) {
+      let allowedKeys = [
+        'enabled',
+        'costMode',
+        'card50Usd',
+        'card100Usd',
+        'card300Usd',
+        'card500Usd',
+        'card1000Usd',
+        'card1500Usd',
+        'card3000Usd',
+        'card5000Usd',
+        'minMarginUsd',
+        'maxMarginUsd',
+        'competitiveCapEnabled',
+        'competitiveUndercutPct',
+        'rounding',
+        'showDiscountBadge',
+        'showGiftGameBadge',
+        'autoPublishDeals',
+        'dealsMinDiscount',
+        'dealsMaxCount'
+      ];
+
+      return tp is map &&
+        tp.keys().hasOnly(allowedKeys) &&
+        tp.keys().hasAll(allowedKeys) &&
+        tp.enabled is bool &&
+        tp.costMode is string &&
+        tp.costMode in ['per-lira', 'giftcard-pack'] &&
+        isValidNumber(tp.card50Usd) &&
+        tp.card50Usd > 0 &&
+        tp.card50Usd <= 500 &&
+        isValidNumber(tp.card100Usd) &&
+        tp.card100Usd > 0 &&
+        tp.card100Usd <= 500 &&
+        isValidNumber(tp.card300Usd) &&
+        tp.card300Usd > 0 &&
+        tp.card300Usd <= 1000 &&
+        isValidNumber(tp.card500Usd) &&
+        tp.card500Usd > 0 &&
+        tp.card500Usd <= 1000 &&
+        isValidNumber(tp.card1000Usd) &&
+        tp.card1000Usd > 0 &&
+        tp.card1000Usd <= 2000 &&
+        isValidNumber(tp.card1500Usd) &&
+        tp.card1500Usd > 0 &&
+        tp.card1500Usd <= 5000 &&
+        isValidNumber(tp.card3000Usd) &&
+        tp.card3000Usd > 0 &&
+        tp.card3000Usd <= 10000 &&
+        isValidNumber(tp.card5000Usd) &&
+        tp.card5000Usd > 0 &&
+        tp.card5000Usd <= 15000 &&
+        isValidNumber(tp.minMarginUsd) &&
+        tp.minMarginUsd >= 0 &&
+        tp.minMarginUsd <= 500 &&
+        isValidNumber(tp.maxMarginUsd) &&
+        tp.maxMarginUsd >= tp.minMarginUsd &&
+        tp.maxMarginUsd <= 500 &&
+        tp.competitiveCapEnabled is bool &&
+        isValidNumber(tp.competitiveUndercutPct) &&
+        tp.competitiveUndercutPct >= 0 &&
+        tp.competitiveUndercutPct <= 80 &&
+        tp.rounding is string &&
+        tp.rounding in ['none', 'dot99', 'whole'] &&
+        tp.showDiscountBadge is bool &&
+        tp.showGiftGameBadge is bool &&
+        tp.autoPublishDeals is bool &&
+        isValidNumber(tp.dealsMinDiscount) &&
+        tp.dealsMinDiscount >= 0 &&
+        tp.dealsMinDiscount <= 95 &&
+        tp.dealsMaxCount is int &&
+        tp.dealsMaxCount >= 1 &&
+        tp.dealsMaxCount <= 60;
+    }
+
+    function isValidStoreSettings(data) {
+      let allowedFields = [
+        'storeName',
+        'tagline',
+        'whatsappNumber',
+        'localCurrencySymbol',
+        'localCurrencyCode',
+        'exchangeRate',
+        'rateMode',
+        'binancePriceType',
+        'showRateBadge',
+        'localDecimals',
+        'defaultDeliveryMethod',
+        'turkeyPricing',
+        'updatedAt'
+      ];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(allowedFields) &&
+        validStringLength(data.storeName, 1, 80) &&
+        validStringLength(data.tagline, 0, 180) &&
+        validStringLength(data.whatsappNumber, 0, 25) &&
+        validStringLength(data.localCurrencySymbol, 1, 10) &&
+        validStringLength(data.localCurrencyCode, 1, 10) &&
+        isValidNumber(data.exchangeRate) &&
+        data.exchangeRate > 0 &&
+        data.exchangeRate <= 100000000 &&
+        data.rateMode is string &&
+        data.rateMode in ['bcv-auto', 'binance-p2p', 'manual'] &&
+        data.binancePriceType is string &&
+        data.binancePriceType in ['ask', 'bid', 'avg'] &&
+        data.showRateBadge is bool &&
+        data.localDecimals is int &&
+        (data.localDecimals == 0 || data.localDecimals == 2) &&
+        validStringLength(data.defaultDeliveryMethod, 0, 80) &&
+        isValidTurkeyPricing(data.turkeyPricing) &&
+        isValidNumber(data.updatedAt);
+    }
+
+    function isValidReview(data) {
+      let allowedFields = ['gameId', 'author', 'rating', 'comment', 'createdAt'];
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(allowedFields) &&
+        validStringLength(data.gameId, 1, 120) &&
+        validStringLength(data.author, 2, 40) &&
+        data.rating is int &&
+        data.rating >= 1 &&
+        data.rating <= 5 &&
+        validStringLength(data.comment, 5, 500) &&
+        isValidNumber(data.createdAt);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Catalog games: public read, admin-only write with strict schema validation
+    match /games/{gameId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidGame(request.resource.data);
+      allow update: if isAdmin() &&
+        isValidGame(request.resource.data) &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+
+    // Storefront settings singleton: public read, admin-only create/update, no delete
+    match /settings/store {
+      allow read: if true;
+      allow create: if isAdmin() && isValidStoreSettings(request.resource.data);
+      allow update: if isAdmin() && isValidStoreSettings(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Admin registry: users can only read their own record; managed via Console/Admin SDK
+    match /admins/{uid} {
+      allow get: if isAuthenticated() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // Customer game reviews: public read & create with strict validation; no update; admin-only delete
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isValidReview(request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

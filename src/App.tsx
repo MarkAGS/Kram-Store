@@ -1,0 +1,521 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Gamepad2, SearchX } from 'lucide-react';
+import { CartDrawer } from './components/CartDrawer';
+import { GameCard } from './components/GameCard';
+import { GameReviewsModal } from './components/GameReviewsModal';
+import { HeroBanner } from './components/HeroBanner';
+import { Navbar } from './components/Navbar';
+import {
+  PlatformFilter,
+  PlatformFilterBar,
+  SortOption,
+} from './components/PlatformFilterBar';
+import { DEFAULT_SETTINGS, XBOX_GIFT_RESERVE_POOL } from './data/seedData';
+import xboxGameMetaJson from './data/xboxGameMeta.json';
+import { useBcvRate } from './hooks/useBcvRate';
+import { useBinanceP2pRate } from './hooks/useBinanceP2pRate';
+import { useXboxDeals } from './hooks/useXboxDeals';
+import { useXboxLivePrices } from './hooks/useXboxLivePrices';
+import { pickBinanceRate } from './services/binanceP2pService';
+import { subscribeGames, subscribeSettings } from './services/catalogService';
+import { subscribeReviews } from './services/reviewService';
+import { dealToGame } from './services/xboxDealsService';
+import {
+  CartItem,
+  Game,
+  GameOfficialMeta,
+  GameReview,
+  StoreSettings,
+} from './types/catalog';
+import { resolveCatalogGames } from './utils/pricingEngine';
+
+const OFFICIAL_META_MAP = xboxGameMetaJson as Record<string, GameOfficialMeta>;
+const CART_STORAGE_KEY = 'catalogo_cart_v1';
+
+interface StoredCartEntry {
+  gameId: string;
+  quantity: number;
+  snapshot: Game;
+}
+
+function readStoredCart(): StoredCartEntry[] {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function App() {
+  const [games, setGames] = useState<Game[]>([]);
+  const [reviews, setReviews] = useState<GameReview[]>([]);
+  const [loadingGames, setLoadingGames] = useState(true);
+  const [settings, setSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
+  const { bcvState, refreshBcv } = useBcvRate(settings.rateMode === 'bcv-auto');
+  const { binanceState, refreshBinance } = useBinanceP2pRate(
+    settings.rateMode === 'binance-p2p'
+  );
+
+  const effectiveSettings: StoreSettings = useMemo(() => {
+    if (settings.rateMode === 'bcv-auto') {
+      return {
+        ...settings,
+        localCurrencySymbol: 'Bs.',
+        localCurrencyCode: 'VES',
+        localDecimals: 2,
+        exchangeRate: bcvState.rate > 0 ? bcvState.rate : settings.exchangeRate,
+      };
+    }
+    if (settings.rateMode === 'binance-p2p') {
+      const p2pRate = pickBinanceRate(binanceState, settings.binancePriceType);
+      return {
+        ...settings,
+        localCurrencySymbol: 'Bs.',
+        localCurrencyCode: 'VES',
+        localDecimals: 2,
+        exchangeRate: p2pRate > 0 ? p2pRate : settings.exchangeRate,
+      };
+    }
+    return settings;
+  }, [settings, bcvState.rate, binanceState]);
+
+  const { livePrices } = useXboxLivePrices(
+    games,
+    effectiveSettings.turkeyPricing.enabled
+  );
+
+  const shouldFetchDeals =
+    effectiveSettings.turkeyPricing.enabled &&
+    effectiveSettings.turkeyPricing.autoPublishDeals;
+
+  const { deals } = useXboxDeals(
+    shouldFetchDeals,
+    effectiveSettings.turkeyPricing.dealsMinDiscount,
+    effectiveSettings.turkeyPricing.dealsMaxCount
+  );
+
+  const existingXboxIds = useMemo(() => {
+    const set = new Set<string>();
+    games.forEach((g) => {
+      const id = g.xboxProductId?.trim().toUpperCase();
+      if (id) set.add(id);
+    });
+    return set;
+  }, [games]);
+
+  const gamesWithLivePrices = useMemo(() => {
+    return games
+      .filter((game) => game.platform === 'xbox')
+      .map((game) => {
+        const id = game.xboxProductId?.trim().toUpperCase();
+        const live = id ? livePrices[id] : undefined;
+        if (!live || live.priceTry <= 0) return game;
+        return {
+          ...game,
+          priceTry: live.priceTry,
+          msrpTry: live.msrpTry > 0 ? live.msrpTry : game.msrpTry,
+          refPriceUsd: live.refPriceUsd > 0 ? live.refPriceUsd : game.refPriceUsd,
+        };
+      });
+  }, [games, livePrices]);
+
+  const storefrontSourceGames = useMemo(() => {
+    if (!shouldFetchDeals) {
+      return gamesWithLivePrices;
+    }
+
+    const extraAutoDeals = deals
+      .filter((d) => !existingXboxIds.has(d.xboxProductId.toUpperCase()))
+      .map((d, idx) =>
+        dealToGame(d, effectiveSettings.defaultDeliveryMethod, idx + 1)
+      );
+
+    return [...gamesWithLivePrices, ...extraAutoDeals];
+  }, [
+    shouldFetchDeals,
+    gamesWithLivePrices,
+    deals,
+    existingXboxIds,
+    effectiveSettings.defaultDeliveryMethod,
+  ]);
+
+  const resolvedEntries = useMemo(
+    () =>
+      resolveCatalogGames(
+        storefrontSourceGames,
+        effectiveSettings.turkeyPricing,
+        XBOX_GIFT_RESERVE_POOL
+      ),
+    [storefrontSourceGames, effectiveSettings.turkeyPricing]
+  );
+
+  const reviewsByGameId = useMemo(() => {
+    const map = new Map<string, GameReview[]>();
+    reviews.forEach((rev) => {
+      const list = map.get(rev.gameId);
+      if (list) {
+        list.push(rev);
+      } else {
+        map.set(rev.gameId, [rev]);
+      }
+    });
+    return map;
+  }, [reviews]);
+
+  const [selectedPlatform, setSelectedPlatform] = useState<PlatformFilter>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<SortOption>('newest');
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cartEntries, setCartEntries] = useState<StoredCartEntry[]>(() => readStoredCart());
+  const [visibleCount, setVisibleCount] = useState(60);
+  const [selectedReviewGame, setSelectedReviewGame] = useState<Game | null>(null);
+
+  useEffect(() => {
+    setVisibleCount(60);
+  }, [selectedPlatform, searchQuery, sortBy]);
+
+  useEffect(() => {
+    const unsubGames = subscribeGames((nextGames) => {
+      setGames(nextGames);
+      setLoadingGames(false);
+    });
+    const unsubSettings = subscribeSettings((nextSettings) => {
+      setSettings(nextSettings);
+    });
+    const unsubReviews = subscribeReviews((nextReviews) => {
+      setReviews(nextReviews);
+    });
+
+    return () => {
+      unsubGames();
+      unsubSettings();
+      unsubReviews();
+    };
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartEntries));
+  }, [cartEntries]);
+
+  useEffect(() => {
+    document.title = `${effectiveSettings.storeName} — Catálogo de Juegos Xbox`;
+  }, [effectiveSettings.storeName]);
+
+  const entryById = useMemo(() => {
+    const map = new Map<string, (typeof resolvedEntries)[number]>();
+    resolvedEntries.forEach((entry) => map.set(entry.resolvedGame.id, entry));
+    return map;
+  }, [resolvedEntries]);
+
+  const giftGameIds = useMemo(() => {
+    const set = new Set<string>();
+    const tp = effectiveSettings.turkeyPricing;
+    if (!tp.enabled || tp.costMode !== 'giftcard-pack' || !tp.showGiftGameBadge) {
+      return set;
+    }
+    resolvedEntries.forEach(({ resolvedGame, pricing }) => {
+      if (pricing.suggestedGiftGame) {
+        set.add(resolvedGame.id);
+      }
+    });
+    return set;
+  }, [resolvedEntries, effectiveSettings.turkeyPricing]);
+
+  const cartItems: CartItem[] = useMemo(() => {
+    return cartEntries
+      .map((entry) => {
+        const liveGame = entryById.get(entry.gameId)?.resolvedGame ?? entry.snapshot;
+        return {
+          game: liveGame,
+          quantity: entry.quantity,
+          includesGiftGame: giftGameIds.has(liveGame.id),
+        };
+      })
+      .filter((item) => item.quantity > 0);
+  }, [cartEntries, entryById, giftGameIds]);
+
+  const cartQuantityMap = useMemo(() => {
+    const map = new Map<string, number>();
+    cartItems.forEach((item) => map.set(item.game.id, item.quantity));
+    return map;
+  }, [cartItems]);
+
+  const totalCartCount = useMemo(
+    () => cartItems.reduce((sum, item) => sum + item.quantity, 0),
+    [cartItems]
+  );
+
+  const handleAddToCart = (game: Game) => {
+    setCartEntries((prev) => {
+      const existing = prev.find((e) => e.gameId === game.id);
+      if (existing) {
+        return prev.map((e) =>
+          e.gameId === game.id ? { ...e, quantity: e.quantity + 1, snapshot: game } : e
+        );
+      }
+      return [...prev, { gameId: game.id, quantity: 1, snapshot: game }];
+    });
+  };
+
+  const handleUpdateCartQty = (gameId: string, delta: number) => {
+    setCartEntries((prev) =>
+      prev
+        .map((e) =>
+          e.gameId === gameId ? { ...e, quantity: e.quantity + delta } : e
+        )
+        .filter((e) => e.quantity > 0)
+    );
+  };
+
+  const handleRemoveCartItem = (gameId: string) => {
+    setCartEntries((prev) => prev.filter((e) => e.gameId !== gameId));
+  };
+
+  const handleClearCart = () => {
+    setCartEntries([]);
+  };
+
+  const handleResetHome = () => {
+    setSearchQuery('');
+    setSelectedPlatform('all');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const countsByPlatform = useMemo(() => {
+    const counts: Record<PlatformFilter, number> = {
+      all: resolvedEntries.length,
+      deals: 0,
+      featured: 0,
+      gift: 0,
+    };
+    resolvedEntries.forEach(({ resolvedGame, pricing }) => {
+      if (pricing.discountPercent >= 10) {
+        counts.deals += 1;
+      }
+      if (resolvedGame.featured) {
+        counts.featured += 1;
+      }
+      if (giftGameIds.has(resolvedGame.id)) {
+        counts.gift += 1;
+      }
+    });
+    return counts;
+  }, [resolvedEntries, giftGameIds]);
+
+  const visibleEntries = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = resolvedEntries.filter(({ resolvedGame, pricing }) => {
+      if (selectedPlatform === 'deals' && pricing.discountPercent < 10) {
+        return false;
+      }
+      if (selectedPlatform === 'featured' && !resolvedGame.featured) {
+        return false;
+      }
+      if (selectedPlatform === 'gift' && !giftGameIds.has(resolvedGame.id)) {
+        return false;
+      }
+      if (q && !resolvedGame.name.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const sorted = [...filtered];
+    sorted.sort((a, b) => {
+      switch (sortBy) {
+        case 'price-asc':
+          return a.resolvedGame.priceUsd - b.resolvedGame.priceUsd;
+        case 'price-desc':
+          return b.resolvedGame.priceUsd - a.resolvedGame.priceUsd;
+        case 'name-asc':
+          return a.resolvedGame.name.localeCompare(b.resolvedGame.name, 'es');
+        case 'newest':
+        default:
+          return b.resolvedGame.createdAt - a.resolvedGame.createdAt;
+      }
+    });
+    return sorted;
+  }, [resolvedEntries, selectedPlatform, searchQuery, sortBy, giftGameIds]);
+
+  const activeModalEntry = selectedReviewGame
+    ? entryById.get(selectedReviewGame.id)
+    : undefined;
+  const activeModalGame = activeModalEntry?.resolvedGame ?? selectedReviewGame;
+  const activeModalXboxId = activeModalGame?.xboxProductId?.trim().toUpperCase() ?? '';
+  const activeModalMeta = activeModalXboxId ? OFFICIAL_META_MAP[activeModalXboxId] : undefined;
+  const activeModalReviews = activeModalGame
+    ? reviewsByGameId.get(activeModalGame.id) ?? []
+    : [];
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[#0B0E11] text-slate-100">
+      <Navbar
+        settings={effectiveSettings}
+        bcvState={bcvState}
+        onRefreshBcv={refreshBcv}
+        binanceState={binanceState}
+        onRefreshBinance={refreshBinance}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        cartCount={totalCartCount}
+        onOpenCart={() => setCartOpen(true)}
+        onResetHome={handleResetHome}
+      />
+
+      <main className="flex-1">
+        <HeroBanner
+          settings={effectiveSettings}
+          bcvState={bcvState}
+          onRefreshBcv={refreshBcv}
+          binanceState={binanceState}
+          onRefreshBinance={refreshBinance}
+          totalGames={resolvedEntries.length}
+        />
+
+        <section className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+          <PlatformFilterBar
+            selectedPlatform={selectedPlatform}
+            onSelectPlatform={setSelectedPlatform}
+            countsByPlatform={countsByPlatform}
+            sortBy={sortBy}
+            onSortChange={setSortBy}
+          />
+
+          {loadingGames ? (
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              {Array.from({ length: 10 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="aspect-[3/4] animate-pulse rounded-2xl border border-white/5 bg-[#13181F]"
+                />
+              ))}
+            </div>
+          ) : visibleEntries.length === 0 ? (
+            <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-[#13181F] px-6 py-16 text-center">
+              <SearchX className="h-10 w-10 text-slate-500" />
+              <h2 className="font-display text-lg font-bold text-white">
+                No se encontraron juegos
+              </h2>
+              <p className="max-w-md text-sm text-slate-400">
+                {searchQuery
+                  ? `No hay resultados para "${searchQuery}" en esta categoría.`
+                  : 'Aún no hay juegos publicados en esta categoría.'}
+              </p>
+              {(searchQuery || selectedPlatform !== 'all') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSelectedPlatform('all');
+                  }}
+                  className="mt-1 rounded-xl bg-[#107C10] px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-600"
+                >
+                  Ver todo el catálogo
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5">
+                {visibleEntries.slice(0, visibleCount).map(({ resolvedGame, pricing }) => {
+                  const xid = resolvedGame.xboxProductId?.trim().toUpperCase() ?? '';
+                  const officialMeta = xid ? OFFICIAL_META_MAP[xid] : undefined;
+                  const gameReviews = reviewsByGameId.get(resolvedGame.id) ?? [];
+                  const customerAvg =
+                    gameReviews.length > 0
+                      ? gameReviews.reduce((s, r) => s + r.rating, 0) / gameReviews.length
+                      : 0;
+
+                  return (
+                    <GameCard
+                      key={resolvedGame.id}
+                      game={resolvedGame}
+                      settings={effectiveSettings}
+                      discountPercent={
+                        effectiveSettings.turkeyPricing.showDiscountBadge
+                          ? pricing.discountPercent
+                          : 0
+                      }
+                      hasGiftGame={giftGameIds.has(resolvedGame.id)}
+                      officialMeta={officialMeta}
+                      customerReviewCount={gameReviews.length}
+                      customerAvgRating={customerAvg}
+                      onOpenReviews={setSelectedReviewGame}
+                      cartQuantity={cartQuantityMap.get(resolvedGame.id) ?? 0}
+                      onAdd={handleAddToCart}
+                      onUpdateQuantity={handleUpdateCartQty}
+                    />
+                  );
+                })}
+              </div>
+
+              {visibleCount < visibleEntries.length && (
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 60)}
+                    className="rounded-xl bg-[#107C10] px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-emerald-950/50 transition hover:bg-emerald-600 sm:text-sm"
+                  >
+                    Mostrar 60 más ({visibleEntries.length - visibleCount} restantes)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount(visibleEntries.length)}
+                    className="rounded-xl border border-white/10 bg-[#13181F] px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white sm:text-sm"
+                  >
+                    Ver todos ({visibleEntries.length})
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+      </main>
+
+      <footer className="border-t border-white/10 bg-[#0B0E11] py-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6">
+          <div className="flex items-center gap-2">
+            <Gamepad2 className="h-4 w-4 text-emerald-500" />
+            <span>
+              {effectiveSettings.storeName} • Catálogo digital de juegos Xbox mediante{' '}
+              {effectiveSettings.defaultDeliveryMethod}
+            </span>
+          </div>
+          <span>Entrega digital rápida por WhatsApp</span>
+        </div>
+      </footer>
+
+      <CartDrawer
+        isOpen={cartOpen}
+        onClose={() => setCartOpen(false)}
+        items={cartItems}
+        settings={effectiveSettings}
+        onUpdateQuantity={handleUpdateCartQty}
+        onRemoveItem={handleRemoveCartItem}
+        onClearCart={handleClearCart}
+      />
+
+      {activeModalGame && (
+        <GameReviewsModal
+          game={activeModalGame}
+          settings={effectiveSettings}
+          officialMeta={activeModalMeta}
+          reviews={activeModalReviews}
+          discountPercent={
+            effectiveSettings.turkeyPricing.showDiscountBadge
+              ? activeModalEntry?.pricing.discountPercent ?? 0
+              : 0
+          }
+          hasGiftGame={giftGameIds.has(activeModalGame.id)}
+          cartQuantity={cartQuantityMap.get(activeModalGame.id) ?? 0}
+          onAdd={handleAddToCart}
+          onUpdateQuantity={handleUpdateCartQty}
+          onClose={() => setSelectedReviewGame(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+export default App;

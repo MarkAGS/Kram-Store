@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" width="450" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E0836"/>
+      <stop offset="50%" stop-color="#C2185B"/>
+      <stop offset="100%" stop-color="#FF6F00"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.1"/>
+      <stop offset="65%" stop-color="#0B0E11" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0B0E11" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="450" height="600" fill="url(#bg)"/>
+  <circle cx="340" cy="190" r="140" fill="#FFCA28" opacity="0.22"/>
+  <path d="M0 430 L160 310 L280 390 L450 260 L450 600 L0 600 Z" fill="#0B0E11" opacity="0.45"/>
+  <path d="M-20 470 L470 360" stroke="#22C55E" stroke-width="4" opacity="0.5"/>
+  <path d="M-20 490 L470 380" stroke="#FFCA28" stroke-width="2" opacity="0.6"/>
+  <rect width="450" height="600" fill="url(#fade)"/>
+  <rect x="24" y="24" width="110" height="32" rx="8" fill="#107C10"/>
+  <text x="79" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="1.5">XBOX</text>
+  <text x="28" y="455" fill="#FFCA28" font-family="Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="3">EDICIÓN DIGITAL</text>
+  <text x="28" y="505" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="40">FORZA</text>
+  <text x="28" y="548" fill="#F8FAFC" font-family="Arial, sans-serif" font-weight="800" font-size="32" letter-spacing="1">HORIZON 5</text>
+</svg>

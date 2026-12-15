@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-portable
+.env
+.env.local
+.firebase
+.vercel
+firebase-debug.log*
+XBOX/
+*.log
