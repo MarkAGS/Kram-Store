@@ -1,5 +1,4 @@
 import { FirebaseApp, getApps, initializeApp } from 'firebase/app';
-import { Auth, getAuth } from 'firebase/auth';
 import {
   Firestore,
   getFirestore,
@@ -23,7 +22,6 @@ export const isFirebaseConfigured = Boolean(
 
 let app: FirebaseApp | null = null;
 let db: Firestore | null = null;
-let auth: Auth | null = null;
 
 if (isFirebaseConfigured) {
   app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
@@ -37,7 +35,6 @@ if (isFirebaseConfigured) {
   } catch {
     db = getFirestore(app);
   }
-  auth = getAuth(app);
 }
 
-export { app, db, auth };
+export { app, db };

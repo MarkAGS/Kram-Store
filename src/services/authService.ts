@@ -9,7 +9,8 @@ import {
   verifyBeforeUpdateEmail,
 } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { auth, db, isFirebaseConfigured } from '../lib/firebase';
+import { db, isFirebaseConfigured } from '../lib/firebase';
+import { auth } from '../lib/firebaseAuth';
 
 export interface AuthState {
   uid: string | null;
