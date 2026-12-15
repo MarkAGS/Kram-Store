@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { Gamepad2, SearchX, ShoppingCart } from 'lucide-react';
+import { Gamepad2, MessageCircle, SearchX, ShoppingCart } from 'lucide-react';
 import { GameCard } from './components/GameCard';
 import { HeroBanner } from './components/HeroBanner';
 import { Navbar } from './components/Navbar';
@@ -30,7 +30,7 @@ import {
   StoreSettings,
 } from './types/catalog';
 import { GiftGameCandidate, resolveCatalogGames } from './utils/pricingEngine';
-import { calculateCartSummary, formatUsd } from './utils/formatters';
+import { buildWhatsAppUrl, calculateCartSummary, formatUsd } from './utils/formatters';
 
 const CartDrawer = lazy(() =>
   import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }))
@@ -305,6 +305,15 @@ export function App() {
       ? effectiveSettings.turkeyPricing.minOrderDiscountPct
       : 0;
 
+  const directWhatsappUrl = useMemo(
+    () =>
+      buildWhatsAppUrl(
+        effectiveSettings.whatsappNumber,
+        `Hola *${effectiveSettings.storeName}*, tengo una consulta sobre el catálogo de juegos Xbox.`
+      ),
+    [effectiveSettings.whatsappNumber, effectiveSettings.storeName]
+  );
+
   const handleAddToCart = useCallback((game: Game) => {
     setCartEntries((prev) => {
       const existing = prev.find((e) => e.gameId === game.id);
@@ -553,6 +562,22 @@ export function App() {
           <span>Entrega digital rápida por WhatsApp</span>
         </div>
       </footer>
+
+      {!cartOpen && !activeModalGame && !ordersModalOpen && (
+        <a
+          href={directWhatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Contactar por WhatsApp"
+          title="Escríbenos por WhatsApp"
+          className={`fixed right-4 z-30 inline-flex items-center gap-2 rounded-full border border-emerald-300/40 bg-[#25D366] text-slate-950 font-bold shadow-xl shadow-black/50 transition hover:scale-105 hover:bg-[#20BD5A] active:scale-95 h-12 w-12 justify-center sm:h-auto sm:w-auto sm:px-4 sm:py-3 md:right-5 ${
+            totalCartCount > 0 ? 'bottom-20 md:bottom-5' : 'bottom-4 md:bottom-5'
+          }`}
+        >
+          <MessageCircle className="h-5 w-5 shrink-0" />
+          <span className="hidden text-sm sm:inline">WhatsApp</span>
+        </a>
+      )}
 
       {totalCartCount > 0 && !cartOpen && !activeModalGame && !ordersModalOpen && (
         <div className="fixed inset-x-3 bottom-3 z-30 md:hidden">
