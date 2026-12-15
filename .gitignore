@@ -6,5 +6,5 @@ dist-portable
 .firebase
 .vercel
 firebase-debug.log*
-XBOX/
+/XBOX/
 *.log
