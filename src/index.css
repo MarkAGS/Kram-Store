@@ -72,3 +72,8 @@
 .animate-sheet-up {
   animation: slideUpSheet 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+.game-card-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}

@@ -1,11 +1,9 @@
-import { Game, StoreSettings } from '../types/catalog';
+import { Game } from '../types/catalog';
 import {
   calculateGamePricing,
   DEFAULT_TURKEY_PRICING,
-  GiftGameCandidate,
 } from '../utils/pricingEngine';
 import { XBOX_COVERS } from './coverAssets';
-import xboxGiftDatabase from './xboxGiftDatabase.json';
 import xboxPublicExpansion from './xboxPublicExpansion.json';
 import xboxTurkeyPrices from './xboxTurkeyPrices.json';
 
@@ -30,36 +28,8 @@ interface TopXboxRecord {
   featured: boolean;
 }
 
-interface ReserveXboxRecord {
-  xboxProductId: string;
-  name: string;
-  coverUrl: string;
-  priceTry: number;
-  msrpTry: number;
-  refPriceUsd: number;
-  ratingCount: number;
-  consoleLabel: string;
-}
-
 const SYNCED_ITEMS = xboxTurkeyPrices.items as Record<string, SyncedPriceRecord>;
 const TOP_EXPANSION_ITEMS = (xboxPublicExpansion.items || []) as TopXboxRecord[];
-const RESERVE_ITEMS = (xboxGiftDatabase.items || []) as ReserveXboxRecord[];
-
-export const DEFAULT_SETTINGS: StoreSettings = {
-  storeName: 'VaultPlay Digital',
-  tagline: 'Juegos digitales para Xbox Series X|S, Xbox One y Xbox 360 mediante Giftcards y Recargas',
-  whatsappNumber: '584120000000',
-  localCurrencySymbol: 'Bs.',
-  localCurrencyCode: 'VES',
-  exchangeRate: 50,
-  localDecimals: 2,
-  defaultDeliveryMethod: 'Giftcard / Recarga',
-  rateMode: 'bcv-auto',
-  binancePriceType: 'ask',
-  showRateBadge: true,
-  turkeyPricing: { ...DEFAULT_TURKEY_PRICING },
-  updatedAt: 1765700000000,
-};
 
 interface SeedEntry {
   slug: keyof typeof XBOX_COVERS;
@@ -189,18 +159,3 @@ const TOP_EXPANDED_XBOX_GAMES: Game[] = TOP_EXPANSION_ITEMS.map((item, idx) => {
 });
 
 export const SEED_GAMES: Game[] = [...BASE_XBOX_GAMES, ...TOP_EXPANDED_XBOX_GAMES];
-
-export const XBOX_GIFT_RESERVE_POOL: GiftGameCandidate[] = RESERVE_ITEMS.map((item) => ({
-  id: `reserve-${item.xboxProductId.toLowerCase()}`,
-  name: item.name,
-  priceTry: item.priceTry,
-  msrpTry: item.msrpTry,
-  refPriceUsd: item.refPriceUsd,
-  coverUrl: item.coverUrl,
-  available: true,
-  platform: 'xbox',
-  xboxProductId: item.xboxProductId,
-  ratingCount: item.ratingCount,
-  consoleLabel: item.consoleLabel,
-  fromReserve: true,
-}));

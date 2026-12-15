@@ -1,8 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Gamepad2, SearchX, ShoppingCart } from 'lucide-react';
-import { CartDrawer } from './components/CartDrawer';
 import { GameCard } from './components/GameCard';
-import { GameReviewsModal } from './components/GameReviewsModal';
 import { HeroBanner } from './components/HeroBanner';
 import { Navbar } from './components/Navbar';
 import {
@@ -10,14 +8,17 @@ import {
   PlatformFilterBar,
   SortOption,
 } from './components/PlatformFilterBar';
-import { DEFAULT_SETTINGS, XBOX_GIFT_RESERVE_POOL } from './data/seedData';
-import xboxGameMetaJson from './data/xboxGameMeta.json';
 import { useBcvRate } from './hooks/useBcvRate';
 import { useBinanceP2pRate } from './hooks/useBinanceP2pRate';
 import { useXboxDeals } from './hooks/useXboxDeals';
 import { useXboxLivePrices } from './hooks/useXboxLivePrices';
 import { pickBinanceRate } from './services/binanceP2pService';
-import { subscribeGames, subscribeSettings } from './services/catalogService';
+import {
+  getInitialSettings,
+  hasCachedSettings,
+  subscribeGames,
+  subscribeSettings,
+} from './services/catalogService';
 import { subscribeReviews } from './services/reviewService';
 import { dealToGame } from './services/xboxDealsService';
 import {
@@ -27,10 +28,16 @@ import {
   GameReview,
   StoreSettings,
 } from './types/catalog';
-import { resolveCatalogGames } from './utils/pricingEngine';
+import { GiftGameCandidate, resolveCatalogGames } from './utils/pricingEngine';
 import { formatUsd } from './utils/formatters';
 
-const OFFICIAL_META_MAP = xboxGameMetaJson as Record<string, GameOfficialMeta>;
+const CartDrawer = lazy(() =>
+  import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }))
+);
+const GameReviewsModal = lazy(() =>
+  import('./components/GameReviewsModal').then((m) => ({ default: m.GameReviewsModal }))
+);
+
 const CART_STORAGE_KEY = 'catalogo_cart_v1';
 
 interface StoredCartEntry {
@@ -53,17 +60,23 @@ function readStoredCart(): StoredCartEntry[] {
 export function App() {
   const [games, setGames] = useState<Game[]>([]);
   const [reviews, setReviews] = useState<GameReview[]>([]);
+  const [officialMetaMap, setOfficialMetaMap] = useState<Record<string, GameOfficialMeta>>({});
+  const [giftReservePool, setGiftReservePool] = useState<GiftGameCandidate[]>([]);
   const [loadingGames, setLoadingGames] = useState(true);
-  const [settings, setSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
-  const { bcvState, refreshBcv } = useBcvRate(settings.rateMode === 'bcv-auto');
+  const [settings, setSettings] = useState<StoreSettings>(() => getInitialSettings());
+  const [settingsReady, setSettingsReady] = useState<boolean>(() => hasCachedSettings());
+  const { bcvState, refreshBcv } = useBcvRate(
+    settingsReady && settings.rateMode === 'bcv-auto'
+  );
   const { binanceState, refreshBinance } = useBinanceP2pRate(
-    settings.rateMode === 'binance-p2p'
+    settingsReady && settings.rateMode === 'binance-p2p'
   );
 
   const effectiveSettings: StoreSettings = useMemo(() => {
     if (settings.rateMode === 'bcv-auto') {
       return {
         ...settings,
+        showRateBadge: settingsReady && settings.showRateBadge,
         localCurrencySymbol: 'Bs.',
         localCurrencyCode: 'VES',
         localDecimals: 2,
@@ -74,14 +87,18 @@ export function App() {
       const p2pRate = pickBinanceRate(binanceState, settings.binancePriceType);
       return {
         ...settings,
+        showRateBadge: settingsReady && settings.showRateBadge,
         localCurrencySymbol: 'Bs.',
         localCurrencyCode: 'VES',
         localDecimals: 2,
         exchangeRate: p2pRate > 0 ? p2pRate : settings.exchangeRate,
       };
     }
-    return settings;
-  }, [settings, bcvState.rate, binanceState]);
+    return {
+      ...settings,
+      showRateBadge: settingsReady && settings.showRateBadge,
+    };
+  }, [settings, settingsReady, bcvState.rate, binanceState]);
 
   const { livePrices } = useXboxLivePrices(
     games,
@@ -148,9 +165,9 @@ export function App() {
       resolveCatalogGames(
         storefrontSourceGames,
         effectiveSettings.turkeyPricing,
-        XBOX_GIFT_RESERVE_POOL
+        giftReservePool
       ),
-    [storefrontSourceGames, effectiveSettings.turkeyPricing]
+    [storefrontSourceGames, effectiveSettings.turkeyPricing, giftReservePool]
   );
 
   const reviewsByGameId = useMemo(() => {
@@ -168,6 +185,7 @@ export function App() {
 
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [sortBy, setSortBy] = useState<SortOption>('newest');
   const [cartOpen, setCartOpen] = useState(false);
   const [cartEntries, setCartEntries] = useState<StoredCartEntry[]>(() => readStoredCart());
@@ -176,7 +194,20 @@ export function App() {
 
   useEffect(() => {
     setVisibleCount(60);
-  }, [selectedPlatform, searchQuery, sortBy]);
+  }, [selectedPlatform, deferredSearchQuery, sortBy]);
+
+  useEffect(() => {
+    let active = true;
+    void import('./data/giftReservePool').then((mod) => {
+      if (active) setGiftReservePool(mod.XBOX_GIFT_RESERVE_POOL);
+    });
+    void import('./data/xboxGameMeta.json').then((mod) => {
+      if (active) setOfficialMetaMap(mod.default as Record<string, GameOfficialMeta>);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const unsubGames = subscribeGames((nextGames) => {
@@ -185,6 +216,7 @@ export function App() {
     });
     const unsubSettings = subscribeSettings((nextSettings) => {
       setSettings(nextSettings);
+      setSettingsReady(true);
     });
     const unsubReviews = subscribeReviews((nextReviews) => {
       setReviews(nextReviews);
@@ -254,7 +286,7 @@ export function App() {
     [cartItems]
   );
 
-  const handleAddToCart = (game: Game) => {
+  const handleAddToCart = useCallback((game: Game) => {
     setCartEntries((prev) => {
       const existing = prev.find((e) => e.gameId === game.id);
       if (existing) {
@@ -264,9 +296,9 @@ export function App() {
       }
       return [...prev, { gameId: game.id, quantity: 1, snapshot: game }];
     });
-  };
+  }, []);
 
-  const handleUpdateCartQty = (gameId: string, delta: number) => {
+  const handleUpdateCartQty = useCallback((gameId: string, delta: number) => {
     setCartEntries((prev) =>
       prev
         .map((e) =>
@@ -274,21 +306,21 @@ export function App() {
         )
         .filter((e) => e.quantity > 0)
     );
-  };
+  }, []);
 
-  const handleRemoveCartItem = (gameId: string) => {
+  const handleRemoveCartItem = useCallback((gameId: string) => {
     setCartEntries((prev) => prev.filter((e) => e.gameId !== gameId));
-  };
+  }, []);
 
-  const handleClearCart = () => {
+  const handleClearCart = useCallback(() => {
     setCartEntries([]);
-  };
+  }, []);
 
-  const handleResetHome = () => {
+  const handleResetHome = useCallback(() => {
     setSearchQuery('');
     setSelectedPlatform('all');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
   const countsByPlatform = useMemo(() => {
     const counts: Record<PlatformFilter, number> = {
@@ -312,7 +344,7 @@ export function App() {
   }, [resolvedEntries, giftGameIds]);
 
   const visibleEntries = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = deferredSearchQuery.trim().toLowerCase();
     const filtered = resolvedEntries.filter(({ resolvedGame, pricing }) => {
       if (selectedPlatform === 'deals' && pricing.discountPercent < 10) {
         return false;
@@ -342,14 +374,14 @@ export function App() {
       }
     });
     return sorted;
-  }, [resolvedEntries, selectedPlatform, searchQuery, sortBy, giftGameIds]);
+  }, [resolvedEntries, selectedPlatform, deferredSearchQuery, sortBy, giftGameIds]);
 
   const activeModalEntry = selectedReviewGame
     ? entryById.get(selectedReviewGame.id)
     : undefined;
   const activeModalGame = activeModalEntry?.resolvedGame ?? selectedReviewGame;
   const activeModalXboxId = activeModalGame?.xboxProductId?.trim().toUpperCase() ?? '';
-  const activeModalMeta = activeModalXboxId ? OFFICIAL_META_MAP[activeModalXboxId] : undefined;
+  const activeModalMeta = activeModalXboxId ? officialMetaMap[activeModalXboxId] : undefined;
   const activeModalReviews = activeModalGame
     ? reviewsByGameId.get(activeModalGame.id) ?? []
     : [];
@@ -390,7 +422,7 @@ export function App() {
             visibleCount={visibleEntries.length}
           />
 
-          {loadingGames ? (
+          {loadingGames || !settingsReady ? (
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5">
               {Array.from({ length: 10 }).map((_, idx) => (
                 <div
@@ -426,9 +458,9 @@ export function App() {
           ) : (
             <>
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5">
-                {visibleEntries.slice(0, visibleCount).map(({ resolvedGame, pricing }) => {
+                {visibleEntries.slice(0, visibleCount).map(({ resolvedGame, pricing }, idx) => {
                   const xid = resolvedGame.xboxProductId?.trim().toUpperCase() ?? '';
-                  const officialMeta = xid ? OFFICIAL_META_MAP[xid] : undefined;
+                  const officialMeta = xid ? officialMetaMap[xid] : undefined;
                   const gameReviews = reviewsByGameId.get(resolvedGame.id) ?? [];
                   const customerAvg =
                     gameReviews.length > 0
@@ -440,6 +472,7 @@ export function App() {
                       key={resolvedGame.id}
                       game={resolvedGame}
                       settings={effectiveSettings}
+                      priority={idx < 4}
                       discountPercent={
                         effectiveSettings.turkeyPricing.showDiscountBadge
                           ? pricing.discountPercent
@@ -525,33 +558,39 @@ export function App() {
         </div>
       )}
 
-      <CartDrawer
-        isOpen={cartOpen}
-        onClose={() => setCartOpen(false)}
-        items={cartItems}
-        settings={effectiveSettings}
-        onUpdateQuantity={handleUpdateCartQty}
-        onRemoveItem={handleRemoveCartItem}
-        onClearCart={handleClearCart}
-      />
+      {cartOpen && (
+        <Suspense fallback={null}>
+          <CartDrawer
+            isOpen={cartOpen}
+            onClose={() => setCartOpen(false)}
+            items={cartItems}
+            settings={effectiveSettings}
+            onUpdateQuantity={handleUpdateCartQty}
+            onRemoveItem={handleRemoveCartItem}
+            onClearCart={handleClearCart}
+          />
+        </Suspense>
+      )}
 
       {activeModalGame && (
-        <GameReviewsModal
-          game={activeModalGame}
-          settings={effectiveSettings}
-          officialMeta={activeModalMeta}
-          reviews={activeModalReviews}
-          discountPercent={
-            effectiveSettings.turkeyPricing.showDiscountBadge
-              ? activeModalEntry?.pricing.discountPercent ?? 0
-              : 0
-          }
-          hasGiftGame={giftGameIds.has(activeModalGame.id)}
-          cartQuantity={cartQuantityMap.get(activeModalGame.id) ?? 0}
-          onAdd={handleAddToCart}
-          onUpdateQuantity={handleUpdateCartQty}
-          onClose={() => setSelectedReviewGame(null)}
-        />
+        <Suspense fallback={null}>
+          <GameReviewsModal
+            game={activeModalGame}
+            settings={effectiveSettings}
+            officialMeta={activeModalMeta}
+            reviews={activeModalReviews}
+            discountPercent={
+              effectiveSettings.turkeyPricing.showDiscountBadge
+                ? activeModalEntry?.pricing.discountPercent ?? 0
+                : 0
+            }
+            hasGiftGame={giftGameIds.has(activeModalGame.id)}
+            cartQuantity={cartQuantityMap.get(activeModalGame.id) ?? 0}
+            onAdd={handleAddToCart}
+            onUpdateQuantity={handleUpdateCartQty}
+            onClose={() => setSelectedReviewGame(null)}
+          />
+        </Suspense>
       )}
     </div>
   );

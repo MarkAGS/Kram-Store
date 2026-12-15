@@ -3,6 +3,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   onSnapshot,
   orderBy,
   query,
@@ -10,8 +11,7 @@ import {
   updateDoc,
   writeBatch,
 } from 'firebase/firestore';
-import { resolveCoverUrl } from '../data/coverAssets';
-import { DEFAULT_SETTINGS, SEED_GAMES } from '../data/seedData';
+import { DEFAULT_SETTINGS, resolveCoverUrl } from '../data/defaultSettings';
 import { db, isFirebaseConfigured } from '../lib/firebase';
 import {
   BinancePriceType,
@@ -31,6 +31,7 @@ const LOCAL_GAMES_KEY = 'catalogo_games_v7';
 const LEGACY_GAMES_KEY = 'catalogo_games_v6';
 const LOCAL_SETTINGS_KEY = 'catalogo_settings_v3';
 const LEGACY_SETTINGS_KEY = 'catalogo_settings_v2';
+const CLOUD_SETTINGS_CACHE_KEY = 'catalogo_cloud_settings_v1';
 const LEGACY_MULTIPLATFORM_TAGLINE =
   'Juegos digitales para Xbox, PlayStation y más mediante Giftcards y Recargas';
 const LEGACY_XBOX_NO360_TAGLINE =
@@ -232,30 +233,11 @@ function readLocalGames(): Game[] {
   try {
     const raw = localStorage.getItem(LOCAL_GAMES_KEY);
     if (!raw) {
-      let customXboxGames: Game[] = [];
-      const legacyRaw = localStorage.getItem(LEGACY_GAMES_KEY);
-      if (legacyRaw) {
-        const legacyParsed = JSON.parse(legacyRaw);
-        if (Array.isArray(legacyParsed)) {
-          customXboxGames = legacyParsed
-            .map((item) =>
-              normalizeGame(
-                String((item as Record<string, unknown>).id ?? crypto.randomUUID()),
-                item as Record<string, unknown>
-              )
-            )
-            .filter((g) => g.id.startsWith('game-') && g.platform === 'xbox');
-        }
-      }
-      const seeded = [...customXboxGames, ...SEED_GAMES].sort(
-        (a, b) => b.createdAt - a.createdAt
-      );
-      localStorage.setItem(LOCAL_GAMES_KEY, JSON.stringify(seeded));
-      return seeded;
+      return [];
     }
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) {
-      return [...SEED_GAMES];
+      return [];
     }
     return parsed
       .map((item) =>
@@ -263,7 +245,40 @@ function readLocalGames(): Game[] {
       )
       .sort((a, b) => b.createdAt - a.createdAt);
   } catch {
-    return [...SEED_GAMES];
+    return [];
+  }
+}
+
+async function ensureLocalGamesSeeded(): Promise<Game[]> {
+  try {
+    const existingRaw = localStorage.getItem(LOCAL_GAMES_KEY);
+    if (existingRaw) {
+      return readLocalGames();
+    }
+
+    const { SEED_GAMES } = await import('../data/seedData');
+    let customXboxGames: Game[] = [];
+    const legacyRaw = localStorage.getItem(LEGACY_GAMES_KEY);
+    if (legacyRaw) {
+      const legacyParsed = JSON.parse(legacyRaw);
+      if (Array.isArray(legacyParsed)) {
+        customXboxGames = legacyParsed
+          .map((item) =>
+            normalizeGame(
+              String((item as Record<string, unknown>).id ?? crypto.randomUUID()),
+              item as Record<string, unknown>
+            )
+          )
+          .filter((g) => g.id.startsWith('game-') && g.platform === 'xbox');
+      }
+    }
+    const seeded = [...customXboxGames, ...SEED_GAMES].sort(
+      (a, b) => b.createdAt - a.createdAt
+    );
+    localStorage.setItem(LOCAL_GAMES_KEY, JSON.stringify(seeded));
+    return seeded;
+  } catch {
+    return [];
   }
 }
 
@@ -304,6 +319,36 @@ function writeLocalSettings(settings: StoreSettings): void {
   window.dispatchEvent(new CustomEvent(LOCAL_SETTINGS_EVENT));
 }
 
+function readCachedCloudSettings(): StoreSettings | null {
+  try {
+    const raw = localStorage.getItem(CLOUD_SETTINGS_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<StoreSettings>;
+    return normalizeSettings(parsed);
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedCloudSettings(settings: StoreSettings): void {
+  try {
+    localStorage.setItem(CLOUD_SETTINGS_CACHE_KEY, JSON.stringify(settings));
+  } catch {
+    // Ignore storage quota / private mode failures.
+  }
+}
+
+export function hasCachedSettings(): boolean {
+  return isFirebaseConfigured ? readCachedCloudSettings() !== null : true;
+}
+
+export function getInitialSettings(): StoreSettings {
+  if (isFirebaseConfigured) {
+    return readCachedCloudSettings() ?? { ...DEFAULT_SETTINGS };
+  }
+  return readLocalSettings();
+}
+
 export function subscribeGames(
   onChange: (games: Game[]) => void,
   onError?: (error: Error) => void
@@ -324,12 +369,22 @@ export function subscribeGames(
     );
   }
 
-  onChange(readLocalGames());
+  const initialLocal = readLocalGames();
+  if (initialLocal.length > 0) {
+    onChange(initialLocal);
+  } else {
+    void ensureLocalGamesSeeded().then((seeded) => onChange(seeded));
+  }
 
   const handleLocalChange = () => onChange(readLocalGames());
   const handleStorage = (event: StorageEvent) => {
     if (event.key === LOCAL_GAMES_KEY) {
-      onChange(readLocalGames());
+      const initialLocal = readLocalGames();
+  if (initialLocal.length > 0) {
+    onChange(initialLocal);
+  } else {
+    void ensureLocalGamesSeeded().then((seeded) => onChange(seeded));
+  }
     }
   };
 
@@ -348,12 +403,31 @@ export function subscribeSettings(
 ): () => void {
   if (isFirebaseConfigured && db) {
     const settingsRef = doc(db, 'settings', 'store');
-    return onSnapshot(
+    let active = true;
+
+    const emitRemote = (data: StoreSettings) => {
+      writeCachedCloudSettings(data);
+      if (active) {
+        onChange(data);
+      }
+    };
+
+    void getDoc(settingsRef)
+      .then((snap) => {
+        if (snap.exists()) {
+          emitRemote(normalizeSettings(snap.data() as Partial<StoreSettings>));
+        }
+      })
+      .catch(() => {
+        // Real-time listener below handles initial sync/errors.
+      });
+
+    const unsub = onSnapshot(
       settingsRef,
       (docSnap) => {
         if (docSnap.exists()) {
-          onChange(normalizeSettings(docSnap.data() as Partial<StoreSettings>));
-        } else {
+          emitRemote(normalizeSettings(docSnap.data() as Partial<StoreSettings>));
+        } else if (!docSnap.metadata.fromCache && active) {
           onChange({ ...DEFAULT_SETTINGS });
         }
       },
@@ -361,6 +435,11 @@ export function subscribeSettings(
         onError?.(err);
       }
     );
+
+    return () => {
+      active = false;
+      unsub();
+    };
   }
 
   onChange(readLocalSettings());
@@ -471,6 +550,7 @@ export async function saveSettings(settings: Omit<StoreSettings, 'updatedAt'>): 
 
   if (isFirebaseConfigured && db) {
     await setDoc(doc(db, 'settings', 'store'), payload);
+    writeCachedCloudSettings(payload);
     return;
   }
 
@@ -479,8 +559,10 @@ export async function saveSettings(settings: Omit<StoreSettings, 'updatedAt'>): 
 
 export function resetDemoData(): void {
   if (isFirebaseConfigured) return;
-  writeLocalGames([...SEED_GAMES]);
-  writeLocalSettings({ ...DEFAULT_SETTINGS, updatedAt: Date.now() });
+  void import('../data/seedData').then(({ SEED_GAMES }) => {
+    writeLocalGames([...SEED_GAMES]);
+    writeLocalSettings({ ...DEFAULT_SETTINGS, updatedAt: Date.now() });
+  });
 }
 
 export async function seedFirestoreCatalog(
@@ -489,6 +571,8 @@ export async function seedFirestoreCatalog(
   if (!isFirebaseConfigured || !db) {
     throw new Error('Firebase no está configurado en .env.local.');
   }
+
+  const { SEED_GAMES } = await import('../data/seedData');
 
   const batchSize = 80;
   for (let i = 0; i < SEED_GAMES.length; i += batchSize) {

@@ -1,6 +1,6 @@
 import { ChangeEvent, FormEvent, useState } from 'react';
 import { Gift, ImagePlus, Link as LinkIcon, Loader2, Search, Sparkles, Upload, X } from 'lucide-react';
-import { DEFAULT_COVER_URL } from '../../data/coverAssets';
+import { DEFAULT_COVER_URL } from '../../data/defaultSettings';
 import {
   fetchXboxProductById,
   searchXboxTurkeyGames,

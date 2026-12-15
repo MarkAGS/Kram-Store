@@ -1,8 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { ExternalLink, Gamepad2, Lock, RefreshCw } from 'lucide-react';
-import { AdminDashboard } from './components/admin/AdminDashboard';
 import { AdminLogin } from './components/admin/AdminLogin';
-import { DEFAULT_SETTINGS, XBOX_GIFT_RESERVE_POOL } from './data/seedData';
 import { useBcvRate } from './hooks/useBcvRate';
 import { useBinanceP2pRate } from './hooks/useBinanceP2pRate';
 import { useXboxDeals } from './hooks/useXboxDeals';
@@ -11,15 +9,24 @@ import { isFirebaseConfigured } from './lib/firebase';
 import { AuthState, subscribeAuth } from './services/authService';
 import { formatBs } from './services/bcvService';
 import { pickBinanceRate } from './services/binanceP2pService';
-import { subscribeGames, subscribeSettings } from './services/catalogService';
+import {
+  getInitialSettings,
+  subscribeGames,
+  subscribeSettings,
+} from './services/catalogService';
 import { subscribeReviews } from './services/reviewService';
 import { Game, GameReview, StoreSettings } from './types/catalog';
-import { resolveCatalogGames } from './utils/pricingEngine';
+import { GiftGameCandidate, resolveCatalogGames } from './utils/pricingEngine';
+
+const AdminDashboard = lazy(() =>
+  import('./components/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+);
 
 export function AdminApp() {
   const [games, setGames] = useState<Game[]>([]);
   const [reviews, setReviews] = useState<GameReview[]>([]);
-  const [settings, setSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
+  const [giftReservePool, setGiftReservePool] = useState<GiftGameCandidate[]>([]);
+  const [settings, setSettings] = useState<StoreSettings>(() => getInitialSettings());
   const { bcvState, refreshBcv } = useBcvRate(true);
   const { binanceState, refreshBinance } = useBinanceP2pRate(true);
 
@@ -87,10 +94,20 @@ export function AdminApp() {
       resolveCatalogGames(
         gamesWithLivePrices,
         effectiveSettings.turkeyPricing,
-        XBOX_GIFT_RESERVE_POOL
+        giftReservePool
       ),
-    [gamesWithLivePrices, effectiveSettings.turkeyPricing]
+    [gamesWithLivePrices, effectiveSettings.turkeyPricing, giftReservePool]
   );
+
+  useEffect(() => {
+    let active = true;
+    void import('./data/giftReservePool').then((mod) => {
+      if (active) setGiftReservePool(mod.XBOX_GIFT_RESERVE_POOL);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const [authState, setAuthState] = useState<AuthState>({
     uid: null,
@@ -209,24 +226,32 @@ export function AdminApp() {
             Verificando sesión de administrador...
           </div>
         ) : authState.isAdmin ? (
-          <AdminDashboard
-            authState={authState}
-            resolvedEntries={adminResolvedEntries}
-            existingXboxIds={existingXboxIds}
-            deals={deals}
-            dealsState={dealsState}
-            onRefreshDeals={refreshDeals}
-            reviews={reviews}
-            settings={effectiveSettings}
-            rawSettings={settings}
-            bcvState={bcvState}
-            onRefreshBcv={refreshBcv}
-            binanceState={binanceState}
-            onRefreshBinance={refreshBinance}
-            liveSyncState={liveSyncState}
-            onRefreshXboxPrices={refreshXboxPrices}
-            isFirebaseConfigured={isFirebaseConfigured}
-          />
+          <Suspense
+            fallback={
+              <div className="flex items-center justify-center py-24 text-sm text-slate-400">
+                Cargando panel de administración...
+              </div>
+            }
+          >
+            <AdminDashboard
+              authState={authState}
+              resolvedEntries={adminResolvedEntries}
+              existingXboxIds={existingXboxIds}
+              deals={deals}
+              dealsState={dealsState}
+              onRefreshDeals={refreshDeals}
+              reviews={reviews}
+              settings={effectiveSettings}
+              rawSettings={settings}
+              bcvState={bcvState}
+              onRefreshBcv={refreshBcv}
+              binanceState={binanceState}
+              onRefreshBinance={refreshBinance}
+              liveSyncState={liveSyncState}
+              onRefreshXboxPrices={refreshXboxPrices}
+              isFirebaseConfigured={isFirebaseConfigured}
+            />
+          </Suspense>
         ) : (
           <AdminLogin authState={authState} />
         )}

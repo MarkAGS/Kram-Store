@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Gift, MessageSquare, Minus, Plus, ShoppingCart, Sparkles, Star } from 'lucide-react';
 import { Game, GameOfficialMeta, PLATFORM_META, StoreSettings } from '../types/catalog';
 import { formatLocalPrice, formatUsd } from '../utils/formatters';
@@ -5,6 +6,7 @@ import { formatLocalPrice, formatUsd } from '../utils/formatters';
 interface GameCardProps {
   game: Game;
   settings: StoreSettings;
+  priority?: boolean;
   discountPercent?: number;
   hasGiftGame?: boolean;
   officialMeta?: GameOfficialMeta;
@@ -22,9 +24,10 @@ function formatCompactCount(count: number): string {
   return String(count);
 }
 
-export function GameCard({
+export const GameCard = memo(function GameCard({
   game,
   settings,
+  priority = false,
   discountPercent = 0,
   hasGiftGame = false,
   officialMeta,
@@ -44,7 +47,7 @@ export function GameCard({
       : officialMeta?.avgRating ?? 0;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#13181F] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-xl hover:shadow-black/50">
+    <article className="game-card-cv group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#13181F] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-xl hover:shadow-black/50">
       <div
         onClick={() => onOpenReviews?.(game)}
         className={`relative aspect-[3/4] w-full overflow-hidden bg-[#0B0E11] ${
@@ -54,7 +57,8 @@ export function GameCard({
         <img
           src={game.coverUrl}
           alt={game.name}
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"
           className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
             !game.available ? 'opacity-45 grayscale' : ''
@@ -218,4 +222,4 @@ export function GameCard({
       </div>
     </article>
   );
-}
+});

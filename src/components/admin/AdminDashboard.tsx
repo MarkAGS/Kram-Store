@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import {
   Calculator,
   Edit3,
@@ -44,13 +44,24 @@ import {
   GiftGameCandidate,
   ResolvedGameEntry,
 } from '../../utils/pricingEngine';
-import { XBOX_GIFT_RESERVE_POOL } from '../../data/seedData';
-import { AdminSecurityPanel } from './AdminSecurityPanel';
-import { GameFormModal } from './GameFormModal';
-import { SettingsForm } from './SettingsForm';
-import { TurkeyPricingForm } from './TurkeyPricingForm';
-import { XboxDealsInbox } from './XboxDealsInbox';
-import { XboxGiftDatabaseTab } from './XboxGiftDatabaseTab';
+const AdminSecurityPanel = lazy(() =>
+  import('./AdminSecurityPanel').then((m) => ({ default: m.AdminSecurityPanel }))
+);
+const GameFormModal = lazy(() =>
+  import('./GameFormModal').then((m) => ({ default: m.GameFormModal }))
+);
+const SettingsForm = lazy(() =>
+  import('./SettingsForm').then((m) => ({ default: m.SettingsForm }))
+);
+const TurkeyPricingForm = lazy(() =>
+  import('./TurkeyPricingForm').then((m) => ({ default: m.TurkeyPricingForm }))
+);
+const XboxDealsInbox = lazy(() =>
+  import('./XboxDealsInbox').then((m) => ({ default: m.XboxDealsInbox }))
+);
+const XboxGiftDatabaseTab = lazy(() =>
+  import('./XboxGiftDatabaseTab').then((m) => ({ default: m.XboxGiftDatabaseTab }))
+);
 
 interface AdminDashboardProps {
   authState: AuthState;
@@ -93,6 +104,17 @@ export function AdminDashboard({
     'games' | 'giftdb' | 'deals' | 'reviews' | 'turkey' | 'settings' | 'security'
   >('games');
   const [deletingReviewId, setDeletingReviewId] = useState<string | null>(null);
+  const [reservePool, setReservePool] = useState<GiftGameCandidate[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    void import('../../data/giftReservePool').then((mod) => {
+      if (active) setReservePool(mod.XBOX_GIFT_RESERVE_POOL);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   const [seedingCloud, setSeedingCloud] = useState(false);
   const [seedMessage, setSeedMessage] = useState<string | null>(null);
   const [seedError, setSeedError] = useState<string | null>(null);
@@ -188,8 +210,8 @@ export function AdminDashboard({
         xboxProductId: g.xboxProductId,
         fromReserve: false,
       }));
-    return [...catalogCandidates, ...XBOX_GIFT_RESERVE_POOL];
-  }, [resolvedEntries]);
+    return [...catalogCandidates, ...reservePool];
+  }, [resolvedEntries, reservePool]);
 
   const handleOpenCreate = () => {
     setEditingGame(null);
@@ -364,7 +386,7 @@ export function AdminDashboard({
           }`}
         >
           <Gift className="h-4 w-4" />
-          <span>Base de Regalos ({XBOX_GIFT_RESERVE_POOL.length})</span>
+          <span>Base de Regalos ({reservePool.length})</span>
         </button>
 
         <button
@@ -434,35 +456,43 @@ export function AdminDashboard({
       </div>
 
       {activeTab === 'settings' ? (
-        <SettingsForm
-          settings={rawSettings}
-          bcvState={bcvState}
-          onRefreshBcv={onRefreshBcv}
-          binanceState={binanceState}
-          onRefreshBinance={onRefreshBinance}
-        />
+        <Suspense fallback={<div className="py-12 text-center text-xs text-slate-400">Cargando configuración...</div>}>
+          <SettingsForm
+            settings={rawSettings}
+            bcvState={bcvState}
+            onRefreshBcv={onRefreshBcv}
+            binanceState={binanceState}
+            onRefreshBinance={onRefreshBinance}
+          />
+        </Suspense>
       ) : activeTab === 'security' ? (
-        <AdminSecurityPanel
-          authState={authState}
-          isFirebaseConfigured={isFirebaseConfigured}
-        />
+        <Suspense fallback={<div className="py-12 text-center text-xs text-slate-400">Cargando seguridad...</div>}>
+          <AdminSecurityPanel
+            authState={authState}
+            isFirebaseConfigured={isFirebaseConfigured}
+          />
+        </Suspense>
       ) : activeTab === 'giftdb' ? (
-        <XboxGiftDatabaseTab
-          reserveGames={XBOX_GIFT_RESERVE_POOL}
-          existingXboxIds={existingXboxIds}
-          rawSettings={rawSettings}
-          effectiveSettings={settings}
-        />
+        <Suspense fallback={<div className="py-12 text-center text-xs text-slate-400">Cargando base de regalos...</div>}>
+          <XboxGiftDatabaseTab
+            reserveGames={reservePool}
+            existingXboxIds={existingXboxIds}
+            rawSettings={rawSettings}
+            effectiveSettings={settings}
+          />
+        </Suspense>
       ) : activeTab === 'deals' ? (
-        <XboxDealsInbox
-          deals={deals}
-          dealsState={dealsState}
-          onRefreshDeals={onRefreshDeals}
-          existingXboxIds={existingXboxIds}
-          rawSettings={rawSettings}
-          effectiveSettings={settings}
-          giftPool={giftPool}
-        />
+        <Suspense fallback={<div className="py-12 text-center text-xs text-slate-400">Cargando ofertas Xbox...</div>}>
+          <XboxDealsInbox
+            deals={deals}
+            dealsState={dealsState}
+            onRefreshDeals={onRefreshDeals}
+            existingXboxIds={existingXboxIds}
+            rawSettings={rawSettings}
+            effectiveSettings={settings}
+            giftPool={giftPool}
+          />
+        </Suspense>
       ) : activeTab === 'reviews' ? (
         <div className="space-y-4">
           <div className="rounded-2xl border border-white/10 bg-[#13181F] p-5">
@@ -518,13 +548,15 @@ export function AdminDashboard({
           </div>
         </div>
       ) : activeTab === 'turkey' ? (
-        <TurkeyPricingForm
-          settings={rawSettings}
-          effectiveSettings={settings}
-          liveSyncState={liveSyncState}
-          onRefreshXboxPrices={onRefreshXboxPrices}
-          giftPool={giftPool}
-        />
+        <Suspense fallback={<div className="py-12 text-center text-xs text-slate-400">Cargando motor de precios...</div>}>
+          <TurkeyPricingForm
+            settings={rawSettings}
+            effectiveSettings={settings}
+            liveSyncState={liveSyncState}
+            onRefreshXboxPrices={onRefreshXboxPrices}
+            giftPool={giftPool}
+          />
+        </Suspense>
       ) : (
         <div className="space-y-5">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -767,13 +799,15 @@ export function AdminDashboard({
       )}
 
       {modalOpen && (
-        <GameFormModal
-          initialGame={editingGame}
-          settings={settings}
-          giftPool={giftPool}
-          onClose={() => setModalOpen(false)}
-          onSubmit={handleSaveGame}
-        />
+        <Suspense fallback={null}>
+          <GameFormModal
+            initialGame={editingGame}
+            settings={settings}
+            giftPool={giftPool}
+            onClose={() => setModalOpen(false)}
+            onSubmit={handleSaveGame}
+          />
+        </Suspense>
       )}
     </div>
   );

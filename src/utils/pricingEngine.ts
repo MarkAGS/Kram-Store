@@ -110,7 +110,10 @@ interface DpState {
   counts: number[];
 }
 
-export function computeOptimalGiftcards(
+const OPTIMAL_GIFTCARDS_CACHE = new Map<string, GiftcardPackResult>();
+const MAX_GIFTCARDS_CACHE_SIZE = 2000;
+
+function computeOptimalGiftcardsUncached(
   priceTry: number,
   config: TurkeyPricingConfig
 ): GiftcardPackResult {
@@ -280,6 +283,31 @@ export function computeOptimalGiftcards(
     providers,
     breakdown,
   };
+}
+
+export function computeOptimalGiftcards(
+  priceTry: number,
+  config: TurkeyPricingConfig
+): GiftcardPackResult {
+  if (!Number.isFinite(priceTry) || priceTry <= 0) {
+    return computeOptimalGiftcardsUncached(priceTry, config);
+  }
+
+  const key = `${priceTry}|${config.card50Usd}|${config.card100Usd}|${config.card300Usd}|${config.card500Usd}|${config.card1000Usd}|${config.card1500Usd}|${config.card3000Usd}|${config.card5000Usd}`;
+  const cached = OPTIMAL_GIFTCARDS_CACHE.get(key);
+  if (cached) {
+    return cached;
+  }
+
+  const computed = computeOptimalGiftcardsUncached(priceTry, config);
+  if (OPTIMAL_GIFTCARDS_CACHE.size >= MAX_GIFTCARDS_CACHE_SIZE) {
+    const firstKey = OPTIMAL_GIFTCARDS_CACHE.keys().next().value;
+    if (firstKey !== undefined) {
+      OPTIMAL_GIFTCARDS_CACHE.delete(firstKey);
+    }
+  }
+  OPTIMAL_GIFTCARDS_CACHE.set(key, computed);
+  return computed;
 }
 
 export function findSuggestedGiftGame(

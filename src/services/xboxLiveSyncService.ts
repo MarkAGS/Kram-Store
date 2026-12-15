@@ -58,11 +58,15 @@ function saveXboxLiveCache(payload: StoredXboxCache): void {
   }
 }
 
-function isCacheFresh(syncedAt: string, requestedIds: string[], cachedPrices: Record<string, XboxLivePriceEntry>): boolean {
-  if (!syncedAt) return false;
+function getMissingIdsIfTimestampFresh(
+  syncedAt: string,
+  requestedIds: string[],
+  cachedPrices: Record<string, XboxLivePriceEntry>
+): string[] | null {
+  if (!syncedAt) return null;
   const ageMs = Date.now() - new Date(syncedAt).getTime();
-  if (Number.isNaN(ageMs) || ageMs < 0 || ageMs >= CACHE_TTL_MS) return false;
-  return requestedIds.every((id) => Boolean(cachedPrices[id]));
+  if (Number.isNaN(ageMs) || ageMs < 0 || ageMs >= CACHE_TTL_MS) return null;
+  return requestedIds.filter((id) => !cachedPrices[id]);
 }
 
 export async function syncXboxLivePrices(
@@ -94,17 +98,24 @@ export async function syncXboxLivePrices(
     };
   }
 
-  if (!force && isCacheFresh(cached.syncedAt, uniqueIds, cached.prices)) {
-    return {
-      prices: cached.prices,
-      state: {
-        syncedAt: cached.syncedAt,
-        updatedCount: Object.keys(cached.prices).length,
-        loading: false,
-        available: true,
-        error: null,
-      },
-    };
+  let idsToFetch = uniqueIds;
+  if (!force) {
+    const missing = getMissingIdsIfTimestampFresh(cached.syncedAt, uniqueIds, cached.prices);
+    if (missing !== null) {
+      if (missing.length === 0) {
+        return {
+          prices: cached.prices,
+          state: {
+            syncedAt: cached.syncedAt,
+            updatedCount: Object.keys(cached.prices).length,
+            loading: false,
+            available: true,
+            error: null,
+          },
+        };
+      }
+      idsToFetch = missing;
+    }
   }
 
   if (window.location.protocol === 'file:') {
@@ -125,33 +136,41 @@ export async function syncXboxLivePrices(
     const fetchedPrices: Record<string, XboxLivePriceEntry> = {};
     let syncedAt = '';
     const batchSize = 60;
+    const batches: string[][] = [];
+    for (let i = 0; i < idsToFetch.length; i += batchSize) {
+      batches.push(idsToFetch.slice(i, i + batchSize));
+    }
 
-    for (let i = 0; i < uniqueIds.length; i += batchSize) {
-      const batchIds = uniqueIds.slice(i, i + batchSize);
-      const res = await fetch(
-        `${apiBase}/api/xbox-prices?ids=${encodeURIComponent(batchIds.join(','))}`,
-        { cache: 'no-store' }
+    const concurrency = 3;
+    for (let i = 0; i < batches.length; i += concurrency) {
+      const slice = batches.slice(i, i + concurrency);
+      const results = await Promise.all(
+        slice.map(async (batchIds) => {
+          const res = await fetch(
+            `${apiBase}/api/xbox-prices?ids=${encodeURIComponent(batchIds.join(','))}`,
+            { cache: 'no-store' }
+          );
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const contentType = res.headers.get('content-type') || '';
+          if (!contentType.includes('application/json')) {
+            throw new Error('Respuesta no JSON del servidor');
+          }
+          return (await res.json()) as {
+            syncedAt?: string;
+            prices?: Record<string, XboxLivePriceEntry>;
+          };
+        })
       );
 
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
-
-      const contentType = res.headers.get('content-type') || '';
-      if (!contentType.includes('application/json')) {
-        throw new Error('Respuesta no JSON del servidor');
-      }
-
-      const data = (await res.json()) as {
-        syncedAt?: string;
-        prices?: Record<string, XboxLivePriceEntry>;
-      };
-
-      if (data.syncedAt) {
-        syncedAt = data.syncedAt;
-      }
-      if (data.prices && typeof data.prices === 'object') {
-        Object.assign(fetchedPrices, data.prices);
+      for (const data of results) {
+        if (data.syncedAt) {
+          syncedAt = data.syncedAt;
+        }
+        if (data.prices && typeof data.prices === 'object') {
+          Object.assign(fetchedPrices, data.prices);
+        }
       }
     }
 
@@ -159,7 +178,7 @@ export async function syncXboxLivePrices(
       ...cached.prices,
       ...fetchedPrices,
     };
-    const finalSyncedAt = syncedAt || new Date().toISOString();
+    const finalSyncedAt = syncedAt || cached.syncedAt || new Date().toISOString();
 
     saveXboxLiveCache({ syncedAt: finalSyncedAt, prices: mergedPrices });
 
@@ -167,7 +186,7 @@ export async function syncXboxLivePrices(
       prices: mergedPrices,
       state: {
         syncedAt: finalSyncedAt,
-        updatedCount: Object.keys(fetchedPrices).length,
+        updatedCount: Object.keys(mergedPrices).length,
         loading: false,
         available: true,
         error: null,
