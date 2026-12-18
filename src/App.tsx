@@ -342,6 +342,19 @@ export function App() {
     setCartEntries([]);
   }, []);
 
+  const handleSelectPlatform = useCallback((nextPlatform: PlatformFilter) => {
+    setSelectedPlatform(nextPlatform);
+    if (nextPlatform === 'deals') {
+      setSortBy('discount-desc');
+    } else if (nextPlatform === 'featured') {
+      setSortBy('rating-desc');
+    } else if (nextPlatform === 'gift') {
+      setSortBy('price-asc');
+    } else {
+      setSortBy('featured');
+    }
+  }, []);
+
   const handleResetFilters = useCallback(() => {
     setCompatFilter('all');
     setPriceRange('all');
@@ -407,13 +420,15 @@ export function App() {
       const ratingCount = meta?.ratingCount ?? 0;
       let score = 0;
       if (g.available) score += 1_000_000;
-      if (g.featured) score += 250_000;
+      if (g.featured) score += 220_000;
+      // Slight priority for high-rated popular titles and curated catalog flagships
+      if (rating >= 4.0) score += 45_000;
+      score += rating * 12_000;
+      score += Math.log10(Math.max(1, ratingCount)) * 12_000;
       if (entry.pricing.discountPercent >= 10) {
-        score += 35_000 + entry.pricing.discountPercent * 450;
+        score += 18_000 + entry.pricing.discountPercent * 250;
       }
-      if (giftGameIds.has(g.id)) score += 12_000;
-      score += Math.min(ratingCount, 200_000) * 0.25;
-      score += rating * 4_500;
+      if (giftGameIds.has(g.id)) score += 6_000;
       return score;
     };
 
@@ -575,7 +590,7 @@ export function App() {
         <section className="mx-auto max-w-7xl space-y-4 px-3 py-4 sm:space-y-6 sm:px-6 sm:py-8">
           <PlatformFilterBar
             selectedPlatform={selectedPlatform}
-            onSelectPlatform={setSelectedPlatform}
+            onSelectPlatform={handleSelectPlatform}
             countsByPlatform={countsByPlatform}
             compatFilter={compatFilter}
             onCompatFilterChange={setCompatFilter}
