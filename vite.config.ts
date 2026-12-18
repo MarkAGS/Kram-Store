@@ -7,6 +7,10 @@ import {
   fetchXboxTurkeyDeals,
   searchXboxStoreTurkey,
 } from './server/xboxStoreProxy.mjs';
+import {
+  readLatestStoreHealthReport,
+  runStoreMaintenance,
+} from './server/storeMaintenanceEngine.mjs';
 
 function xboxLiveApiPlugin(): Plugin {
   return {
@@ -23,7 +27,8 @@ function xboxLiveApiPlugin(): Plugin {
         if (
           !rawUrl.startsWith('/api/xbox-prices') &&
           !rawUrl.startsWith('/api/xbox-search') &&
-          !rawUrl.startsWith('/api/xbox-deals')
+          !rawUrl.startsWith('/api/xbox-deals') &&
+          !rawUrl.startsWith('/api/store-health')
         ) {
           next();
           return;
@@ -60,6 +65,26 @@ function xboxLiveApiPlugin(): Plugin {
             const payload = await fetchXboxTurkeyDeals({ minDiscount, limit });
             res.statusCode = 200;
             res.end(JSON.stringify(payload));
+            return;
+          }
+
+          if (parsedUrl.pathname === '/api/store-health') {
+            const report = readLatestStoreHealthReport();
+            res.statusCode = 200;
+            res.end(JSON.stringify({ report }));
+            return;
+          }
+
+          if (parsedUrl.pathname === '/api/store-health-run') {
+            const applyUpdates = parsedUrl.searchParams.get('apply') === '1';
+            const autoAddPromos = parsedUrl.searchParams.get('autoAddPromos') === '1';
+            const report = await runStoreMaintenance({
+              applyUpdates,
+              autoAddPromos,
+              verifyCovers: true,
+            });
+            res.statusCode = 200;
+            res.end(JSON.stringify({ report }));
             return;
           }
 

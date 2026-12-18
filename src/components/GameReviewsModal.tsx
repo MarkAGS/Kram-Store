@@ -1,29 +1,39 @@
 import { FormEvent, useMemo, useState } from 'react';
 import {
   CheckCircle2,
+  Gamepad2,
   Gift,
   MessageSquarePlus,
   Minus,
+  Monitor,
   Plus,
   Send,
   ShoppingCart,
+  Sparkles,
   Star,
   X,
 } from 'lucide-react';
 import { addGameReview } from '../services/reviewService';
 import {
+  CompatiblePlatform,
   Game,
   GameOfficialMeta,
   GameReview,
-  PLATFORM_META,
   StoreSettings,
 } from '../types/catalog';
 import { formatLocalPrice, formatUsd } from '../utils/formatters';
+import {
+  COMPATIBLE_PLATFORM_META,
+  getCoverPlatformBadge,
+  resolveGameCompatiblePlatforms,
+} from '../utils/platformCompatibility';
 
 interface GameReviewsModalProps {
   game: Game;
   settings: StoreSettings;
   officialMeta?: GameOfficialMeta;
+  compatiblePlatforms?: CompatiblePlatform[];
+  optimizedXs?: boolean;
   reviews: GameReview[];
   discountPercent?: number;
   hasGiftGame?: boolean;
@@ -69,6 +79,8 @@ export function GameReviewsModal({
   game,
   settings,
   officialMeta,
+  compatiblePlatforms,
+  optimizedXs = false,
   reviews,
   discountPercent = 0,
   hasGiftGame = false,
@@ -86,7 +98,15 @@ export function GameReviewsModal({
   const [error, setError] = useState<string | null>(null);
   const [submittedNotice, setSubmittedNotice] = useState(false);
 
-  const platformMeta = PLATFORM_META[game.platform];
+  const resolvedPlatforms = useMemo(
+    () =>
+      compatiblePlatforms && compatiblePlatforms.length > 0
+        ? compatiblePlatforms
+        : resolveGameCompatiblePlatforms(game, officialMeta),
+    [compatiblePlatforms, game, officialMeta]
+  );
+  const coverBadge = getCoverPlatformBadge(resolvedPlatforms);
+  const isOptimizedXs = Boolean(optimizedXs || officialMeta?.optimizedXs);
   const showOffer = game.available && discountPercent >= 10;
 
   const customerAvg = useMemo(() => {
@@ -148,70 +168,107 @@ export function GameReviewsModal({
           <X className="h-5 w-5" />
         </button>
 
-        <div className="grid grid-cols-[100px_1fr] gap-3.5 sm:grid-cols-[180px_1fr] sm:gap-5">
-          <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0E11]">
+        <div className="grid grid-cols-[96px_1fr] gap-3.5 sm:grid-cols-[180px_1fr] sm:gap-5">
+          <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0E11] sm:row-span-2">
             <img
               src={game.coverUrl}
               alt={game.name}
               className="h-full w-full object-cover"
             />
             <span
-              className={`absolute top-2.5 left-2.5 rounded-lg px-2 py-0.5 text-[10px] font-bold uppercase ${platformMeta.badgeClass}`}
+              title={coverBadge.tooltip}
+              className={`absolute top-2.5 left-2.5 hidden max-w-[calc(100%-3.5rem)] truncate rounded-lg px-2 py-0.5 text-[10px] font-bold uppercase backdrop-blur-sm sm:inline-block ${coverBadge.badgeClass}`}
             >
-              {platformMeta.shortLabel}
+              {coverBadge.compactLabel}
             </span>
             {showOffer && (
-              <span className="absolute top-2.5 right-2.5 rounded-lg border border-emerald-300/40 bg-[#107C10] px-2 py-0.5 text-[10px] font-extrabold text-white">
+              <span className="absolute top-1.5 right-1.5 rounded-md border border-emerald-300/40 bg-[#107C10] px-1.5 py-0.5 text-[9px] font-extrabold text-white sm:top-2.5 sm:right-2.5 sm:rounded-lg sm:px-2 sm:text-[10px]">
                 -{discountPercent}%
               </span>
             )}
             {game.available && hasGiftGame && (
-              <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-lg border border-amber-300/40 bg-black/85 px-2 py-1 text-[10px] font-bold text-amber-300">
-                <Gift className="h-3 w-3 shrink-0" />
-                <span>+ Juego de regalo</span>
+              <span className="absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded-md border border-amber-300/40 bg-black/85 px-1.5 py-0.5 text-[9px] font-bold text-amber-300 sm:bottom-2.5 sm:left-2.5 sm:rounded-lg sm:px-2 sm:py-1 sm:text-[10px]">
+                <Gift className="h-2.5 w-2.5 shrink-0 sm:h-3 sm:w-3" />
+                <span className="sm:hidden">+ Regalo</span>
+                <span className="hidden sm:inline">+ Juego de regalo</span>
               </span>
             )}
           </div>
 
-          <div className="flex flex-col justify-between gap-4 pr-6 sm:pr-8">
-            <div className="space-y-2.5">
-              <h2
-                id="game-reviews-title"
-                className="font-display text-xl font-bold text-white sm:text-2xl"
-              >
-                {game.name}
-              </h2>
+          <div className="flex flex-col justify-center gap-2 pr-7 sm:justify-start sm:gap-2.5 sm:pr-8">
+            <h2
+              id="game-reviews-title"
+              className="font-display text-lg font-bold leading-snug text-white sm:text-2xl"
+            >
+              {game.name}
+            </h2>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-                {officialMeta?.publisher && <span>{officialMeta.publisher}</span>}
-                {officialMeta?.publisher && officialMeta?.releaseYear ? <span>•</span> : null}
-                {officialMeta?.releaseYear ? <span>{officialMeta.releaseYear}</span> : null}
-                {(officialMeta?.publisher || officialMeta?.releaseYear) && game.deliveryMethod ? (
-                  <span>•</span>
-                ) : null}
-                {game.deliveryMethod && <span>{game.deliveryMethod}</span>}
-              </div>
-
-              {officialMeta && officialMeta.avgRating > 0 && (
-                <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-amber-400/20 bg-[#0B0E11] px-3 py-2 text-xs">
-                  {renderStars(officialMeta.avgRating)}
-                  <span className="font-bold text-amber-300">
-                    {officialMeta.avgRating.toFixed(1)} / 5
-                  </span>
-                  {officialMeta.ratingCount > 0 && (
-                    <span className="text-slate-400">
-                      ({officialMeta.ratingCount.toLocaleString('en-US')} valoraciones Xbox Store)
-                    </span>
-                  )}
-                </div>
-              )}
-
-              {officialMeta?.summary && (
-                <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
-                  {officialMeta.summary}
-                </p>
-              )}
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400 sm:text-xs">
+              {officialMeta?.publisher && <span>{officialMeta.publisher}</span>}
+              {officialMeta?.publisher && officialMeta?.releaseYear ? <span>•</span> : null}
+              {officialMeta?.releaseYear ? <span>{officialMeta.releaseYear}</span> : null}
+              {(officialMeta?.publisher || officialMeta?.releaseYear) && game.deliveryMethod ? (
+                <span>•</span>
+              ) : null}
+              {game.deliveryMethod && <span>{game.deliveryMethod}</span>}
             </div>
+
+            {officialMeta && officialMeta.avgRating > 0 && (
+              <div className="inline-flex w-fit flex-wrap items-center gap-1.5 rounded-xl border border-amber-400/20 bg-[#0B0E11] px-2.5 py-1.5 text-[11px] sm:gap-2 sm:px-3 sm:py-2 sm:text-xs">
+                {renderStars(officialMeta.avgRating)}
+                <span className="font-bold text-amber-300">
+                  {officialMeta.avgRating.toFixed(1)} / 5
+                </span>
+                {officialMeta.ratingCount > 0 && (
+                  <span className="text-slate-400">
+                    ({officialMeta.ratingCount.toLocaleString('en-US')})
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="col-span-2 flex flex-col gap-3 sm:col-span-1 sm:col-start-2 sm:gap-4 sm:pr-8">
+            <div className="space-y-1.5 rounded-xl border border-white/10 bg-[#0B0E11]/85 p-2.5 sm:p-3">
+              <div className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+                Plataformas compatibles
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {resolvedPlatforms.map((plat) => {
+                  const style = COMPATIBLE_PLATFORM_META[plat];
+                  const isPc = plat === 'PC';
+                  return (
+                    <span
+                      key={plat}
+                      title={style.description}
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-bold ${style.pillClass}`}
+                    >
+                      {isPc ? (
+                        <Monitor className="h-3 w-3 shrink-0" />
+                      ) : (
+                        <Gamepad2 className="h-3 w-3 shrink-0" />
+                      )}
+                      <span>{style.label}</span>
+                    </span>
+                  );
+                })}
+                {isOptimizedXs && resolvedPlatforms.includes('Xbox Series X|S') && (
+                  <span
+                    title="Optimizado para aprovechar Xbox Series X|S"
+                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/35 bg-emerald-950/70 px-2 py-1 text-[11px] font-semibold text-emerald-300"
+                  >
+                    <Sparkles className="h-3 w-3 shrink-0" />
+                    <span>Optimizado X|S</span>
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {officialMeta?.summary && (
+              <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
+                {officialMeta.summary}
+              </p>
+            )}
 
             {game.available && minOrderUsd > 0 && game.priceUsd < minOrderUsd && (
               <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-200">
@@ -223,7 +280,7 @@ export function GameReviewsModal({
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0B0E11] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0B0E11] p-3 sm:p-3.5">
               <div>
                 <div className="font-display text-xl font-bold text-white">
                   {formatUsd(game.priceUsd)} <span className="text-xs text-emerald-400">USD</span>

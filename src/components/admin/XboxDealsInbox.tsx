@@ -14,6 +14,7 @@ import { createGame, saveSettings } from '../../services/catalogService';
 import { XboxDealItem, XboxDealsState } from '../../services/xboxDealsService';
 import { StoreSettings } from '../../types/catalog';
 import { formatLocalPrice, formatUsd } from '../../utils/formatters';
+import { getCoverPlatformBadge } from '../../utils/platformCompatibility';
 import {
   buildEnebaSearchUrl,
   buildGgDealsSearchUrl,
@@ -95,6 +96,7 @@ export function XboxDealsInbox({
         priceUsd: pricing.finalPriceUsd,
         coverUrl: deal.coverUrl,
         platform: 'xbox',
+        compatiblePlatforms: deal.compatiblePlatforms,
         deliveryMethod: rawSettings.defaultDeliveryMethod || 'Giftcard / Recarga',
         available: true,
         featured: deal.discountPercent >= 60,
@@ -276,6 +278,17 @@ export function XboxDealsInbox({
                         <span className="rounded bg-[#107C10] px-2 py-0.5 text-[10px] font-extrabold text-white">
                           -{deal.discountPercent}%
                         </span>
+                        {deal.compatiblePlatforms && deal.compatiblePlatforms.length > 0 && (() => {
+                          const badge = getCoverPlatformBadge(deal.compatiblePlatforms);
+                          return (
+                            <span
+                              title={badge.tooltip}
+                              className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase ${badge.badgeClass}`}
+                            >
+                              {badge.label}
+                            </span>
+                          );
+                        })()}
                         <span className="rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-300">
                           TR: {deal.priceTry.toFixed(2)} ₺
                         </span>

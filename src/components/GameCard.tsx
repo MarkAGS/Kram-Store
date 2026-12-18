@@ -1,7 +1,16 @@
 import { memo } from 'react';
 import { Gift, MessageSquare, Minus, Plus, ShoppingCart, Sparkles, Star } from 'lucide-react';
-import { Game, GameOfficialMeta, PLATFORM_META, StoreSettings } from '../types/catalog';
+import {
+  CompatiblePlatform,
+  Game,
+  GameOfficialMeta,
+  StoreSettings,
+} from '../types/catalog';
 import { formatLocalPrice, formatUsd } from '../utils/formatters';
+import {
+  getCoverPlatformBadge,
+  resolveGameCompatiblePlatforms,
+} from '../utils/platformCompatibility';
 
 interface GameCardProps {
   game: Game;
@@ -12,6 +21,7 @@ interface GameCardProps {
   minOrderUsd?: number;
   minOrderDiscountPct?: number;
   officialMeta?: GameOfficialMeta;
+  compatiblePlatforms?: CompatiblePlatform[];
   customerReviewCount?: number;
   customerAvgRating?: number;
   onOpenReviews?: (game: Game) => void;
@@ -35,6 +45,7 @@ export const GameCard = memo(function GameCard({
   minOrderUsd = 0,
   minOrderDiscountPct = 0,
   officialMeta,
+  compatiblePlatforms,
   customerReviewCount = 0,
   customerAvgRating = 0,
   onOpenReviews,
@@ -42,7 +53,11 @@ export const GameCard = memo(function GameCard({
   onAdd,
   onUpdateQuantity,
 }: GameCardProps) {
-  const platformMeta = PLATFORM_META[game.platform];
+  const resolvedPlatforms =
+    compatiblePlatforms && compatiblePlatforms.length > 0
+      ? compatiblePlatforms
+      : resolveGameCompatiblePlatforms(game, officialMeta);
+  const coverBadge = getCoverPlatformBadge(resolvedPlatforms);
   const showOffer = game.available && discountPercent >= 10;
 
   const displayRating =
@@ -72,9 +87,11 @@ export const GameCard = memo(function GameCard({
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#13181F] via-[#13181F]/40 to-transparent" />
 
         <span
-          className={`absolute top-2 left-2 rounded-lg px-1.5 py-0.5 text-[9px] font-bold tracking-wider uppercase shadow-md sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:py-1 sm:text-[10px] ${platformMeta.badgeClass}`}
+          title={coverBadge.tooltip}
+          className={`absolute top-2 left-2 max-w-[calc(100%-3.5rem)] truncate rounded-lg px-1.5 py-0.5 text-[9px] font-bold tracking-wide uppercase shadow-md backdrop-blur-sm sm:top-2.5 sm:left-2.5 sm:px-2 sm:py-1 sm:text-[10px] ${coverBadge.badgeClass}`}
         >
-          {platformMeta.shortLabel}
+          <span className="sm:hidden">{coverBadge.compactLabel}</span>
+          <span className="hidden sm:inline">{coverBadge.label}</span>
         </span>
 
         {showOffer ? (

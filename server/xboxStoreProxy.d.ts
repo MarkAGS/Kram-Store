@@ -3,6 +3,8 @@ export interface XboxProxyPriceEntry {
   msrpTry: number;
   refPriceUsd: number;
   title: string;
+  compatiblePlatforms?: string[];
+  optimizedXs?: boolean;
 }
 
 export interface XboxProxySearchResult {
@@ -11,6 +13,8 @@ export interface XboxProxySearchResult {
   priceTry: number;
   msrpTry: number;
   refPriceUsd: number;
+  compatiblePlatforms?: string[];
+  optimizedXs?: boolean;
 }
 
 export function fetchXboxPricesByIds(bigIds: string[]): Promise<{

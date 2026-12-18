@@ -26,6 +26,7 @@ import {
   TurkeyPricingConfig,
 } from '../types/catalog';
 import { DEFAULT_TURKEY_PRICING } from '../utils/pricingEngine';
+import { normalizeCompatiblePlatforms } from '../utils/platformCompatibility';
 
 const LOCAL_GAMES_KEY = 'catalogo_games_v7';
 const LEGACY_GAMES_KEY = 'catalogo_games_v6';
@@ -197,6 +198,7 @@ function normalizeGame(id: string, raw: Record<string, unknown>): Game {
     priceUsd: normalizeNonNegativeNumber(raw.priceUsd, 0),
     coverUrl: resolveCoverUrl(raw.coverUrl),
     platform: normalizePlatform(raw.platform),
+    compatiblePlatforms: normalizeCompatiblePlatforms(raw.compatiblePlatforms),
     deliveryMethod:
       typeof raw.deliveryMethod === 'string' ? raw.deliveryMethod : DEFAULT_SETTINGS.defaultDeliveryMethod,
     available: typeof raw.available === 'boolean' ? raw.available : true,
@@ -487,7 +489,8 @@ export function subscribeSettings(
 
 export async function createGame(input: GameInput): Promise<void> {
   const now = Date.now();
-  const payload = {
+  const normalizedCompat = normalizeCompatiblePlatforms(input.compatiblePlatforms);
+  const basePayload = {
     name: input.name.trim(),
     priceUsd: Number(input.priceUsd),
     coverUrl: input.coverUrl.trim(),
@@ -503,9 +506,22 @@ export async function createGame(input: GameInput): Promise<void> {
     createdAt: now,
     updatedAt: now,
   };
+  const payload =
+    normalizedCompat.length > 0
+      ? { ...basePayload, compatiblePlatforms: normalizedCompat }
+      : basePayload;
 
   if (isFirebaseConfigured && db) {
-    await addDoc(collection(db, 'games'), payload);
+    try {
+      await addDoc(collection(db, 'games'), payload);
+    } catch (err) {
+      const code = (err as { code?: string })?.code;
+      if (normalizedCompat.length > 0 && code === 'permission-denied') {
+        await addDoc(collection(db, 'games'), basePayload);
+      } else {
+        throw err;
+      }
+    }
     return;
   }
 
@@ -525,6 +541,12 @@ export async function updateGame(id: string, patch: Partial<GameInput>): Promise
   if (patch.priceUsd !== undefined) cleanPatch.priceUsd = Number(patch.priceUsd);
   if (patch.coverUrl !== undefined) cleanPatch.coverUrl = patch.coverUrl.trim();
   if (patch.platform !== undefined) cleanPatch.platform = patch.platform;
+  if (patch.compatiblePlatforms !== undefined) {
+    const normalizedCompat = normalizeCompatiblePlatforms(patch.compatiblePlatforms);
+    if (normalizedCompat.length > 0) {
+      cleanPatch.compatiblePlatforms = normalizedCompat;
+    }
+  }
   if (patch.deliveryMethod !== undefined) cleanPatch.deliveryMethod = patch.deliveryMethod.trim();
   if (patch.available !== undefined) cleanPatch.available = Boolean(patch.available);
   if (patch.featured !== undefined) cleanPatch.featured = Boolean(patch.featured);
@@ -535,7 +557,18 @@ export async function updateGame(id: string, patch: Partial<GameInput>): Promise
   if (patch.refPriceUsd !== undefined) cleanPatch.refPriceUsd = normalizeNonNegativeNumber(patch.refPriceUsd, 0);
 
   if (isFirebaseConfigured && db) {
-    await updateDoc(doc(db, 'games', id), cleanPatch);
+    try {
+      await updateDoc(doc(db, 'games', id), cleanPatch);
+    } catch (err) {
+      const code = (err as { code?: string })?.code;
+      if ('compatiblePlatforms' in cleanPatch && code === 'permission-denied') {
+        const fallbackPatch = { ...cleanPatch };
+        delete fallbackPatch.compatiblePlatforms;
+        await updateDoc(doc(db, 'games', id), fallbackPatch);
+      } else {
+        throw err;
+      }
+    }
     return;
   }
 

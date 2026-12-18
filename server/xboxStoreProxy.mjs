@@ -29,6 +29,62 @@ const EXCLUDED_KEYWORDS = [
 
 const COVER_PURPOSE_PRIORITY = ['Poster', 'BrandedKeyArt', 'BoxArt'];
 
+export function extractXboxCompatibility(product) {
+  if (!product) {
+    return { compatiblePlatforms: ['Xbox One', 'Xbox Series X|S'], optimizedXs: false };
+  }
+
+  const title = product?.LocalizedProperties?.[0]?.ProductTitle || '';
+  const pkgFamilies = [product?.Properties?.PackageFamilyName || ''];
+  for (const skuEntry of product?.DisplaySkuAvailabilities || []) {
+    for (const pkg of skuEntry?.Sku?.Properties?.Packages || []) {
+      if (pkg?.PackageFamilyName) pkgFamilies.push(pkg.PackageFamilyName);
+    }
+  }
+  const familyStr = pkgFamilies.join(' ');
+
+  const genComp = Array.isArray(product?.Properties?.XboxConsoleGenCompatible)
+    ? product.Properties.XboxConsoleGenCompatible
+    : [];
+  const genOpt = Array.isArray(product?.Properties?.XboxConsoleGenOptimized)
+    ? product.Properties.XboxConsoleGenOptimized
+    : [];
+  const attrs = Array.isArray(product?.Properties?.Attributes)
+    ? product.Properties.Attributes.map((a) => a?.Name).filter(Boolean)
+    : [];
+
+  const isXbox360 =
+    /\bXbox\s*360\b|\(360\)|Retrocompatible/i.test(title) ||
+    /Xbox360|BackwardCompat|OriginalXbox|XboxOriginal/i.test(familyStr);
+
+  const hasGen8 = genComp.includes('ConsoleGen8') || genOpt.includes('ConsoleGen8');
+  const hasGen9 = genComp.includes('ConsoleGen9') || genOpt.includes('ConsoleGen9');
+  const optimizedXs = genOpt.includes('ConsoleGen9');
+
+  let hasDesktopPkg = false;
+  for (const skuEntry of product?.DisplaySkuAvailabilities || []) {
+    for (const pkg of skuEntry?.Sku?.Properties?.Packages || []) {
+      const deps = pkg.PlatformDependencies || [];
+      if (deps.some((d) => d?.PlatformName === 'Windows.Desktop')) {
+        hasDesktopPkg = true;
+      }
+    }
+  }
+  const hasPc = attrs.includes('XPA') || hasDesktopPkg;
+
+  const platforms = [];
+  if (isXbox360) platforms.push('Xbox 360');
+  if (hasGen8 || isXbox360) platforms.push('Xbox One');
+  if (hasGen9 || hasGen8 || isXbox360) platforms.push('Xbox Series X|S');
+  if (hasPc) platforms.push('PC');
+
+  if (platforms.length === 0) {
+    platforms.push('Xbox One', 'Xbox Series X|S');
+  }
+
+  return { compatiblePlatforms: platforms, optimizedXs };
+}
+
 export function extractBestCoverUrl(product) {
   const images = product?.LocalizedProperties?.[0]?.Images;
   if (!Array.isArray(images) || images.length === 0) return '';
@@ -135,6 +191,7 @@ export async function fetchXboxPricesByIds(bigIds) {
       '';
     const coverUrl = extractBestCoverUrl(trProd || usProd);
     const productKind = trProd?.ProductKind || usProd?.ProductKind || '';
+    const { compatiblePlatforms, optimizedXs } = extractXboxCompatibility(trProd || usProd);
 
     if (trPrice || usPrice || coverUrl) {
       prices[id] = {
@@ -144,6 +201,8 @@ export async function fetchXboxPricesByIds(bigIds) {
         title,
         coverUrl,
         productKind,
+        compatiblePlatforms,
+        optimizedXs,
       };
     }
   }
@@ -208,6 +267,8 @@ export async function searchXboxStoreTurkey(query) {
         priceTry: p?.priceTry ?? 0,
         msrpTry: p?.msrpTry ?? 0,
         refPriceUsd: p?.refPriceUsd ?? 0,
+        compatiblePlatforms: p?.compatiblePlatforms ?? ['Xbox One', 'Xbox Series X|S'],
+        optimizedXs: Boolean(p?.optimizedXs),
       };
     })
     .sort((a, b) => {
@@ -277,6 +338,7 @@ export async function fetchXboxTurkeyDeals({ minDiscount = 30, limit = 25 } = {}
     if (!coverUrl) continue;
 
     const usPrice = extractPurchasePrice(usProd);
+    const { compatiblePlatforms, optimizedXs } = extractXboxCompatibility(trProd || usProd);
 
     deals.push({
       xboxProductId: id,
@@ -286,6 +348,8 @@ export async function fetchXboxTurkeyDeals({ minDiscount = 30, limit = 25 } = {}
       msrpTry: trPrice.msrp,
       discountPercent,
       refPriceUsd: usPrice?.current ?? 0,
+      compatiblePlatforms,
+      optimizedXs,
     });
 
     if (deals.length >= safeLimit) break;

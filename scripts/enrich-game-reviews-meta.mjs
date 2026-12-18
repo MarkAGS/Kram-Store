@@ -32,6 +32,69 @@ function extractYear(prod) {
   return Number.isFinite(year) && year >= 1995 && year <= 2035 ? year : 0;
 }
 
+function extractCompatibility(prod) {
+  const title = prod?.LocalizedProperties?.[0]?.ProductTitle || '';
+  const pkgFamilies = [prod?.Properties?.PackageFamilyName || ''];
+  for (const skuEntry of prod?.DisplaySkuAvailabilities || []) {
+    for (const pkg of skuEntry?.Sku?.Properties?.Packages || []) {
+      if (pkg?.PackageFamilyName) pkgFamilies.push(pkg.PackageFamilyName);
+    }
+  }
+  const familyStr = pkgFamilies.join(' ');
+
+  const genComp = Array.isArray(prod?.Properties?.XboxConsoleGenCompatible)
+    ? prod.Properties.XboxConsoleGenCompatible
+    : [];
+  const genOpt = Array.isArray(prod?.Properties?.XboxConsoleGenOptimized)
+    ? prod.Properties.XboxConsoleGenOptimized
+    : [];
+  const attrs = Array.isArray(prod?.Properties?.Attributes)
+    ? prod.Properties.Attributes.map((a) => a?.Name).filter(Boolean)
+    : [];
+
+  const isXbox360 =
+    /\bXbox\s*360\b|\(360\)|Retrocompatible/i.test(title) ||
+    /Xbox360|BackwardCompat|OriginalXbox|XboxOriginal/i.test(familyStr);
+
+  const hasGen8 = genComp.includes('ConsoleGen8') || genOpt.includes('ConsoleGen8');
+  const hasGen9 = genComp.includes('ConsoleGen9') || genOpt.includes('ConsoleGen9');
+  const optimizedXs = genOpt.includes('ConsoleGen9');
+
+  let hasDesktopPkg = false;
+  for (const skuEntry of prod?.DisplaySkuAvailabilities || []) {
+    for (const pkg of skuEntry?.Sku?.Properties?.Packages || []) {
+      const deps = pkg.PlatformDependencies || [];
+      if (deps.some((d) => d?.PlatformName === 'Windows.Desktop')) {
+        hasDesktopPkg = true;
+      }
+    }
+  }
+  const hasPc = attrs.includes('XPA') || hasDesktopPkg;
+
+  const platforms = [];
+  if (isXbox360) {
+    platforms.push('Xbox 360');
+  }
+  if (hasGen8 || isXbox360) {
+    platforms.push('Xbox One');
+  }
+  if (hasGen9 || hasGen8 || isXbox360) {
+    platforms.push('Xbox Series X|S');
+  }
+  if (hasPc) {
+    platforms.push('PC');
+  }
+
+  if (platforms.length === 0) {
+    platforms.push('Xbox One', 'Xbox Series X|S');
+  }
+
+  return {
+    compatiblePlatforms: platforms,
+    optimizedXs,
+  };
+}
+
 async function runWithConcurrency(items, concurrency, worker) {
   let index = 0;
   const workers = Array.from({ length: concurrency }, async () => {
@@ -115,6 +178,7 @@ async function main() {
       cleanSummary(usLp.ShortDescription, usLp.ProductDescription);
     const publisher = String(trLp.PublisherName || usLp.PublisherName || '').trim();
     const releaseYear = extractYear(trProd) || extractYear(usProd);
+    const { compatiblePlatforms, optimizedXs } = extractCompatibility(trProd || usProd);
 
     if (avgRating > 0 || summary) {
       populated++;
@@ -126,6 +190,8 @@ async function main() {
       summary,
       publisher,
       releaseYear,
+      compatiblePlatforms,
+      optimizedXs,
     };
   }
 

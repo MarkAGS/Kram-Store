@@ -4,8 +4,10 @@ import { GameCard } from './components/GameCard';
 import { HeroBanner } from './components/HeroBanner';
 import { Navbar } from './components/Navbar';
 import {
+  ConsoleCompatFilter,
   PlatformFilter,
   PlatformFilterBar,
+  PriceRangeFilter,
   SortOption,
 } from './components/PlatformFilterBar';
 import { useBcvRate } from './hooks/useBcvRate';
@@ -30,6 +32,7 @@ import {
 } from './types/catalog';
 import { GiftGameCandidate, resolveCatalogGames } from './utils/pricingEngine';
 import { buildWhatsAppUrl, calculateCartSummary, formatUsd } from './utils/formatters';
+import { resolveGameCompatiblePlatforms } from './utils/platformCompatibility';
 
 const CartDrawer = lazy(() =>
   import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }))
@@ -184,9 +187,12 @@ export function App() {
   }, [reviews]);
 
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformFilter>('all');
+  const [compatFilter, setCompatFilter] = useState<ConsoleCompatFilter>('all');
+  const [priceRange, setPriceRange] = useState<PriceRangeFilter>('all');
+  const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const deferredSearchQuery = useDeferredValue(searchQuery);
-  const [sortBy, setSortBy] = useState<SortOption>('newest');
+  const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [cartOpen, setCartOpen] = useState(false);
   const [cartEntries, setCartEntries] = useState<StoredCartEntry[]>(() => readStoredCart());
   const [visibleCount, setVisibleCount] = useState(60);
@@ -194,7 +200,7 @@ export function App() {
 
   useEffect(() => {
     setVisibleCount(60);
-  }, [selectedPlatform, deferredSearchQuery, sortBy]);
+  }, [selectedPlatform, compatFilter, priceRange, onlyAvailable, deferredSearchQuery, sortBy]);
 
   useEffect(() => {
     let active = true;
@@ -336,9 +342,19 @@ export function App() {
     setCartEntries([]);
   }, []);
 
+  const handleResetFilters = useCallback(() => {
+    setCompatFilter('all');
+    setPriceRange('all');
+    setOnlyAvailable(false);
+  }, []);
+
   const handleResetHome = useCallback(() => {
     setSearchQuery('');
     setSelectedPlatform('all');
+    setCompatFilter('all');
+    setPriceRange('all');
+    setOnlyAvailable(false);
+    setSortBy('featured');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -365,6 +381,42 @@ export function App() {
 
   const visibleEntries = useMemo(() => {
     const q = deferredSearchQuery.trim().toLowerCase();
+
+    const getEntryMeta = (game: Game) => {
+      const xid = game.xboxProductId?.trim().toUpperCase() ?? '';
+      return {
+        meta: xid ? officialMetaMap[xid] : undefined,
+        live: xid ? livePrices[xid] : undefined,
+      };
+    };
+
+    const getEffectiveRating = (game: Game, meta?: GameOfficialMeta) => {
+      const revs = reviewsByGameId.get(game.id);
+      if (revs && revs.length > 0) {
+        return revs.reduce((sum, r) => sum + r.rating, 0) / revs.length;
+      }
+      return meta?.avgRating ?? 0;
+    };
+
+    const getInterestScore = (
+      entry: (typeof resolvedEntries)[number],
+      meta?: GameOfficialMeta
+    ) => {
+      const g = entry.resolvedGame;
+      const rating = getEffectiveRating(g, meta);
+      const ratingCount = meta?.ratingCount ?? 0;
+      let score = 0;
+      if (g.available) score += 1_000_000;
+      if (g.featured) score += 250_000;
+      if (entry.pricing.discountPercent >= 10) {
+        score += 35_000 + entry.pricing.discountPercent * 450;
+      }
+      if (giftGameIds.has(g.id)) score += 12_000;
+      score += Math.min(ratingCount, 200_000) * 0.25;
+      score += rating * 4_500;
+      return score;
+    };
+
     const filtered = resolvedEntries.filter(({ resolvedGame, pricing }) => {
       if (selectedPlatform === 'deals' && pricing.discountPercent < 10) {
         return false;
@@ -375,13 +427,78 @@ export function App() {
       if (selectedPlatform === 'gift' && !giftGameIds.has(resolvedGame.id)) {
         return false;
       }
+      if (onlyAvailable && !resolvedGame.available) {
+        return false;
+      }
+      if (priceRange === 'under-10' && resolvedGame.priceUsd > 10) {
+        return false;
+      }
+      if (
+        priceRange === '10-25' &&
+        (resolvedGame.priceUsd < 10 || resolvedGame.priceUsd > 25)
+      ) {
+        return false;
+      }
+      if (
+        priceRange === '25-45' &&
+        (resolvedGame.priceUsd < 25 || resolvedGame.priceUsd > 45)
+      ) {
+        return false;
+      }
+      if (priceRange === 'over-45' && resolvedGame.priceUsd <= 45) {
+        return false;
+      }
+      if (compatFilter !== 'all') {
+        const { meta, live } = getEntryMeta(resolvedGame);
+        const platforms = resolveGameCompatiblePlatforms(
+          resolvedGame,
+          meta,
+          live?.compatiblePlatforms
+        );
+        if (compatFilter === 'xs-only') {
+          const isXsOnly =
+            platforms.includes('Xbox Series X|S') &&
+            !platforms.includes('Xbox One') &&
+            !platforms.includes('Xbox 360');
+          if (!isXsOnly) return false;
+        } else if (compatFilter === 'one-xs') {
+          if (
+            !(platforms.includes('Xbox One') && platforms.includes('Xbox Series X|S'))
+          ) {
+            return false;
+          }
+        } else if (compatFilter === 'x360') {
+          if (!platforms.includes('Xbox 360')) return false;
+        } else if (compatFilter === 'pc') {
+          if (!platforms.includes('PC')) return false;
+        }
+      }
       if (q && !resolvedGame.name.toLowerCase().includes(q)) return false;
       return true;
     });
 
     const sorted = [...filtered];
     sorted.sort((a, b) => {
+      const metaA = getEntryMeta(a.resolvedGame).meta;
+      const metaB = getEntryMeta(b.resolvedGame).meta;
       switch (sortBy) {
+        case 'featured': {
+          const diff = getInterestScore(b, metaB) - getInterestScore(a, metaA);
+          if (diff !== 0) return diff;
+          return b.resolvedGame.createdAt - a.resolvedGame.createdAt;
+        }
+        case 'discount-desc': {
+          const diff = b.pricing.discountPercent - a.pricing.discountPercent;
+          if (diff !== 0) return diff;
+          return getInterestScore(b, metaB) - getInterestScore(a, metaA);
+        }
+        case 'rating-desc': {
+          const rDiff =
+            getEffectiveRating(b.resolvedGame, metaB) -
+            getEffectiveRating(a.resolvedGame, metaA);
+          if (rDiff !== 0) return rDiff;
+          return (metaB?.ratingCount ?? 0) - (metaA?.ratingCount ?? 0);
+        }
         case 'price-asc':
           return a.resolvedGame.priceUsd - b.resolvedGame.priceUsd;
         case 'price-desc':
@@ -394,14 +511,37 @@ export function App() {
       }
     });
     return sorted;
-  }, [resolvedEntries, selectedPlatform, deferredSearchQuery, sortBy, giftGameIds]);
+  }, [
+    resolvedEntries,
+    selectedPlatform,
+    compatFilter,
+    priceRange,
+    onlyAvailable,
+    deferredSearchQuery,
+    sortBy,
+    giftGameIds,
+    officialMetaMap,
+    livePrices,
+    reviewsByGameId,
+  ]);
 
   const activeModalEntry = selectedReviewGame
     ? entryById.get(selectedReviewGame.id)
     : undefined;
   const activeModalGame = activeModalEntry?.resolvedGame ?? selectedReviewGame;
   const activeModalXboxId = activeModalGame?.xboxProductId?.trim().toUpperCase() ?? '';
+  const activeModalLive = activeModalXboxId ? livePrices[activeModalXboxId] : undefined;
   const activeModalMeta = activeModalXboxId ? officialMetaMap[activeModalXboxId] : undefined;
+  const activeModalPlatforms = activeModalGame
+    ? resolveGameCompatiblePlatforms(
+        activeModalGame,
+        activeModalMeta,
+        activeModalLive?.compatiblePlatforms
+      )
+    : [];
+  const activeModalOptimizedXs = Boolean(
+    activeModalLive?.optimizedXs || activeModalMeta?.optimizedXs
+  );
   const activeModalReviews = activeModalGame
     ? reviewsByGameId.get(activeModalGame.id) ?? []
     : [];
@@ -437,8 +577,15 @@ export function App() {
             selectedPlatform={selectedPlatform}
             onSelectPlatform={setSelectedPlatform}
             countsByPlatform={countsByPlatform}
+            compatFilter={compatFilter}
+            onCompatFilterChange={setCompatFilter}
+            priceRange={priceRange}
+            onPriceRangeChange={setPriceRange}
+            onlyAvailable={onlyAvailable}
+            onOnlyAvailableChange={setOnlyAvailable}
             sortBy={sortBy}
             onSortChange={setSortBy}
+            onResetFilters={handleResetFilters}
             visibleCount={visibleEntries.length}
           />
 
@@ -462,12 +609,17 @@ export function App() {
                   ? `No hay resultados para "${searchQuery}" en esta categoría.`
                   : 'Aún no hay juegos publicados en esta categoría.'}
               </p>
-              {(searchQuery || selectedPlatform !== 'all') && (
+              {(searchQuery ||
+                selectedPlatform !== 'all' ||
+                compatFilter !== 'all' ||
+                priceRange !== 'all' ||
+                onlyAvailable) && (
                 <button
                   type="button"
                   onClick={() => {
                     setSearchQuery('');
                     setSelectedPlatform('all');
+                    handleResetFilters();
                   }}
                   className="mt-1 rounded-xl bg-[#107C10] px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-600"
                 >
@@ -481,6 +633,12 @@ export function App() {
                 {visibleEntries.slice(0, visibleCount).map(({ resolvedGame, pricing }, idx) => {
                   const xid = resolvedGame.xboxProductId?.trim().toUpperCase() ?? '';
                   const officialMeta = xid ? officialMetaMap[xid] : undefined;
+                  const liveEntry = xid ? livePrices[xid] : undefined;
+                  const compatiblePlatforms = resolveGameCompatiblePlatforms(
+                    resolvedGame,
+                    officialMeta,
+                    liveEntry?.compatiblePlatforms
+                  );
                   const gameReviews = reviewsByGameId.get(resolvedGame.id) ?? [];
                   const customerAvg =
                     gameReviews.length > 0
@@ -502,6 +660,7 @@ export function App() {
                       minOrderUsd={activeMinOrderUsd}
                       minOrderDiscountPct={activeMinOrderDiscountPct}
                       officialMeta={officialMeta}
+                      compatiblePlatforms={compatiblePlatforms}
                       customerReviewCount={gameReviews.length}
                       customerAvgRating={customerAvg}
                       onOpenReviews={setSelectedReviewGame}
@@ -626,6 +785,8 @@ export function App() {
             game={activeModalGame}
             settings={effectiveSettings}
             officialMeta={activeModalMeta}
+            compatiblePlatforms={activeModalPlatforms}
+            optimizedXs={activeModalOptimizedXs}
             reviews={activeModalReviews}
             discountPercent={
               effectiveSettings.turkeyPricing.showDiscountBadge

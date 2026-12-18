@@ -1,3 +1,5 @@
+import { CompatiblePlatform } from '../types/catalog';
+
 const K_XBOX_LIVE = 'CATALOGO_XBOX_LIVE_PRICES_V1';
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 
@@ -7,6 +9,8 @@ export interface XboxLivePriceEntry {
   refPriceUsd: number;
   title: string;
   coverUrl?: string;
+  compatiblePlatforms?: CompatiblePlatform[];
+  optimizedXs?: boolean;
 }
 
 export interface XboxLiveSyncState {
@@ -24,6 +28,8 @@ export interface XboxSearchResult {
   priceTry: number;
   msrpTry: number;
   refPriceUsd: number;
+  compatiblePlatforms?: CompatiblePlatform[];
+  optimizedXs?: boolean;
 }
 
 interface StoredXboxCache {
@@ -265,5 +271,7 @@ export async function fetchXboxProductById(
     priceTry: entry.priceTry ?? 0,
     msrpTry: entry.msrpTry ?? 0,
     refPriceUsd: entry.refPriceUsd ?? 0,
+    compatiblePlatforms: entry.compatiblePlatforms,
+    optimizedXs: entry.optimizedXs,
   };
 }

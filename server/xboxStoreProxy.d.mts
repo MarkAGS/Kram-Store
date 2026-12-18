@@ -5,6 +5,8 @@ export interface XboxProxyPriceEntry {
   title: string;
   coverUrl: string;
   productKind: string;
+  compatiblePlatforms?: string[];
+  optimizedXs?: boolean;
 }
 
 export interface XboxProxySearchResult {
@@ -14,6 +16,8 @@ export interface XboxProxySearchResult {
   priceTry: number;
   msrpTry: number;
   refPriceUsd: number;
+  compatiblePlatforms?: string[];
+  optimizedXs?: boolean;
 }
 
 export interface XboxProxyDealItem {
@@ -24,6 +28,8 @@ export interface XboxProxyDealItem {
   msrpTry: number;
   discountPercent: number;
   refPriceUsd: number;
+  compatiblePlatforms?: string[];
+  optimizedXs?: boolean;
 }
 
 export function fetchXboxPricesByIds(bigIds: string[]): Promise<{

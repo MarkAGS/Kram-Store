@@ -1,4 +1,4 @@
-import { Game } from '../types/catalog';
+import { CompatiblePlatform, Game } from '../types/catalog';
 
 const K_XBOX_DEALS = 'CATALOGO_XBOX_DEALS_V1';
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
@@ -11,6 +11,8 @@ export interface XboxDealItem {
   msrpTry: number;
   discountPercent: number;
   refPriceUsd: number;
+  compatiblePlatforms?: CompatiblePlatform[];
+  optimizedXs?: boolean;
 }
 
 export interface XboxDealsState {
@@ -157,6 +159,7 @@ export function dealToGame(
     priceUsd: deal.refPriceUsd > 0 ? deal.refPriceUsd : 19.99,
     coverUrl: deal.coverUrl,
     platform: 'xbox',
+    compatiblePlatforms: deal.compatiblePlatforms,
     deliveryMethod: defaultDeliveryMethod || 'Giftcard / Recarga',
     available: true,
     featured: deal.discountPercent >= 60,

@@ -1,0 +1,31 @@
+{
+  "ranAt": "2026-12-18T02:43:47.714Z",
+  "durationMs": 7520,
+  "status": "warning",
+  "summary": {
+    "totalGames": 345,
+    "syncedPrices": 344,
+    "priceChanges": 161,
+    "activeOffers": 201,
+    "newPromosDetected": 0,
+    "newPromosImported": 0,
+    "checkedCovers": 45,
+    "brokenCovers": 0,
+    "unavailableInTr": 1,
+    "bcvOk": true,
+    "bcvRate": 939.92,
+    "binanceOk": true,
+    "binanceRate": 1078,
+    "appliedToLocalFiles": true
+  },
+  "alerts": [
+    {
+      "severity": "warning",
+      "category": "pricing",
+      "title": "Sin precio activo en TR: Power Rangers: Battle for the Grid",
+      "detail": "ID 9P5VMG8D4P4B no devolvió precio comprable en Microsoft Store Turquía."
+    }
+  ],
+  "newPromos": [],
+  "updatedAt": 1797561827715
+}

@@ -15,6 +15,7 @@ service cloud.firestore {
     //   - priceUsd: number (required, 0..100000)
     //   - coverUrl: string (required, 1..400000 chars; URL or compressed WebP/JPEG data URL)
     //   - platform: string (required, enum: 'xbox', 'playstation', 'nintendo', 'pc', 'giftcard')
+    //   - compatiblePlatforms: list<string> (optional, 0..4 items, enum: 'Xbox Series X|S', 'Xbox One', 'Xbox 360', 'PC')
     //   - deliveryMethod: string (required, 0..80 chars)
     //   - available: bool (required)
     //   - featured: bool (required)
@@ -90,6 +91,18 @@ service cloud.firestore {
     //   - createdAt: number (int/float, required, immutable)
     //   - updatedAt: number (int/float, required)
     //
+    // Singleton Document: system/health
+    // Admin-only read, create, and update (Store Auto-Sync & Verification Engine
+    // health report); delete denied.
+    // Fields:
+    //   - ranAt: string (required, 1..60 chars, ISO 8601 timestamp)
+    //   - durationMs: number (required, 0..600000)
+    //   - status: string (required, enum: 'ok', 'warning', 'error')
+    //   - summary: map (required, <= 40 entries; sync & verification metrics)
+    //   - alerts: list (required, 0..100 alert maps)
+    //   - newPromos: list (required, 0..50 detected promo maps)
+    //   - updatedAt: number (int/float, required)
+    //
     // ===============================================================
 
     // ===============================================================
@@ -140,7 +153,7 @@ service cloud.firestore {
     // ===============================================================
 
     function isValidGame(data) {
-      let allowedFields = [
+      let requiredFields = [
         'name',
         'priceUsd',
         'coverUrl',
@@ -156,10 +169,28 @@ service cloud.firestore {
         'createdAt',
         'updatedAt'
       ];
+      let allowedFields = [
+        'name',
+        'priceUsd',
+        'coverUrl',
+        'platform',
+        'compatiblePlatforms',
+        'deliveryMethod',
+        'available',
+        'featured',
+        'priceMode',
+        'xboxProductId',
+        'priceTry',
+        'msrpTry',
+        'refPriceUsd',
+        'createdAt',
+        'updatedAt'
+      ];
       let validPlatforms = ['xbox', 'playstation', 'nintendo', 'pc', 'giftcard'];
+      let validCompatiblePlatforms = ['Xbox Series X|S', 'Xbox One', 'Xbox 360', 'PC'];
 
       return hasOnlyAllowedFields(allowedFields) &&
-        hasRequiredFields(allowedFields) &&
+        hasRequiredFields(requiredFields) &&
         validStringLength(data.name, 1, 150) &&
         isValidNumber(data.priceUsd) &&
         data.priceUsd >= 0 &&
@@ -167,6 +198,10 @@ service cloud.firestore {
         validStringLength(data.coverUrl, 1, 400000) &&
         data.platform is string &&
         data.platform in validPlatforms &&
+        (!('compatiblePlatforms' in data) ||
+          (data.compatiblePlatforms is list &&
+            data.compatiblePlatforms.size() <= 4 &&
+            data.compatiblePlatforms.hasOnly(validCompatiblePlatforms))) &&
         validStringLength(data.deliveryMethod, 0, 80) &&
         data.available is bool &&
         data.featured is bool &&
@@ -401,6 +436,43 @@ service cloud.firestore {
         isValidNumber(data.updatedAt);
     }
 
+    function isValidHealthReport(data) {
+      let allowedFields = [
+        'ranAt',
+        'durationMs',
+        'status',
+        'summary',
+        'alerts',
+        'newPromos',
+        'updatedAt'
+      ];
+      let requiredFields = [
+        'ranAt',
+        'durationMs',
+        'status',
+        'summary',
+        'alerts',
+        'newPromos',
+        'updatedAt'
+      ];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(requiredFields) &&
+        validStringLength(data.ranAt, 1, 60) &&
+        isValidNumber(data.durationMs) &&
+        data.durationMs >= 0 &&
+        data.durationMs <= 600000 &&
+        data.status is string &&
+        data.status in ['ok', 'warning', 'error'] &&
+        data.summary is map &&
+        data.summary.size() <= 40 &&
+        data.alerts is list &&
+        data.alerts.size() <= 100 &&
+        data.newPromos is list &&
+        data.newPromos.size() <= 50 &&
+        isValidNumber(data.updatedAt);
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -456,6 +528,13 @@ service cloud.firestore {
         request.resource.data.status in ['pendiente', 'confirmada', 'completada', 'cancelada'] &&
         isValidNumber(request.resource.data.updatedAt);
       allow delete: if isAdmin();
+    }
+
+    // System health report singleton: admin-only read/create/update, no delete
+    match /system/health {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && isValidHealthReport(request.resource.data);
+      allow delete: if false;
     }
 
     // Default deny catch-all

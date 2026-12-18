@@ -1,5 +1,16 @@
 import { ChangeEvent, FormEvent, useState } from 'react';
-import { Gift, ImagePlus, Link as LinkIcon, Loader2, Search, Sparkles, Upload, X } from 'lucide-react';
+import {
+  Gamepad2,
+  Gift,
+  ImagePlus,
+  Link as LinkIcon,
+  Loader2,
+  Monitor,
+  Search,
+  Sparkles,
+  Upload,
+  X,
+} from 'lucide-react';
 import { DEFAULT_COVER_URL } from '../../data/defaultSettings';
 import {
   fetchXboxProductById,
@@ -7,19 +18,28 @@ import {
   XboxSearchResult,
 } from '../../services/xboxLiveSyncService';
 import {
+  CompatiblePlatform,
   Game,
   GameInput,
+  GameOfficialMeta,
   GamePriceMode,
-  PLATFORM_META,
   Platform,
   StoreSettings,
 } from '../../types/catalog';
 import { formatLocalPrice, formatUsd } from '../../utils/formatters';
 import { compressCoverImage } from '../../utils/imageCompress';
+import {
+  ALL_COMPATIBLE_PLATFORMS,
+  COMPATIBLE_PLATFORM_META,
+  getCoverPlatformBadge,
+  normalizeCompatiblePlatforms,
+  resolveGameCompatiblePlatforms,
+} from '../../utils/platformCompatibility';
 import { calculateGamePricing, GiftGameCandidate } from '../../utils/pricingEngine';
 
 interface GameFormModalProps {
   initialGame: Game | null;
+  initialOfficialMeta?: GameOfficialMeta;
   settings: StoreSettings;
   giftPool?: GiftGameCandidate[];
   onClose: () => void;
@@ -28,6 +48,7 @@ interface GameFormModalProps {
 
 export function GameFormModal({
   initialGame,
+  initialOfficialMeta,
   settings,
   giftPool = [],
   onClose,
@@ -49,6 +70,11 @@ export function GameFormModal({
   );
   const [xboxProductId, setXboxProductId] = useState(initialGame?.xboxProductId ?? '');
   const platform: Platform = 'xbox';
+  const [compatiblePlatforms, setCompatiblePlatforms] = useState<CompatiblePlatform[]>(() =>
+    initialGame
+      ? resolveGameCompatiblePlatforms(initialGame, initialOfficialMeta)
+      : ['Xbox Series X|S', 'Xbox One']
+  );
   const [coverUrl, setCoverUrl] = useState(
     initialGame?.coverUrl ?? DEFAULT_COVER_URL
   );
@@ -102,8 +128,21 @@ export function GameFormModal({
     if (item.priceTry > 0) setPriceTry(String(item.priceTry));
     if (item.msrpTry > 0) setMsrpTry(String(item.msrpTry));
     if (item.refPriceUsd > 0) setRefPriceUsd(String(item.refPriceUsd));
+    if (item.compatiblePlatforms && item.compatiblePlatforms.length > 0) {
+      setCompatiblePlatforms(normalizeCompatiblePlatforms(item.compatiblePlatforms));
+    }
     setXboxResults([]);
     setXboxSearchError(null);
+  };
+
+  const handleToggleCompatiblePlatform = (plat: CompatiblePlatform) => {
+    setCompatiblePlatforms((prev) => {
+      if (prev.includes(plat)) {
+        if (prev.length === 1) return prev;
+        return prev.filter((p) => p !== plat);
+      }
+      return normalizeCompatiblePlatforms([...prev, plat]);
+    });
   };
 
   const handleLoadByXboxId = async () => {
@@ -202,6 +241,7 @@ export function GameFormModal({
         priceUsd: Number(previewUsd.toFixed(2)),
         coverUrl: coverUrl.trim(),
         platform,
+        compatiblePlatforms: normalizeCompatiblePlatforms(compatiblePlatforms),
         deliveryMethod: deliveryMethod.trim(),
         available,
         featured,
@@ -220,15 +260,19 @@ export function GameFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4">
       <div
         className="fixed inset-0 bg-black/75 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/10 bg-[#13181F] p-5 shadow-2xl sm:p-6">
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+      <div className="animate-sheet-up relative z-10 max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl rounded-b-none border border-white/10 bg-[#13181F] p-4 pb-6 shadow-2xl sm:animate-none sm:rounded-2xl sm:p-6">
+        <div
+          className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-white/20 sm:hidden"
+          aria-hidden="true"
+        />
+        <div className="flex items-center justify-between border-b border-white/10 pb-3.5 sm:pb-4">
           <h2 className="font-display text-lg font-bold text-white">
             {initialGame ? 'Editar juego' : 'Nuevo juego en catálogo'}
           </h2>
@@ -482,20 +526,47 @@ export function GameFormModal({
               </div>
             )}
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-3 rounded-xl border border-white/10 bg-[#0B0E11]/60 p-3.5">
               <div>
-                <span className="mb-1.5 block text-xs font-semibold text-slate-300">
-                  Plataforma
-                </span>
-                <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-[#107C10]/15 px-3.5 py-2.5 text-xs font-bold text-emerald-200">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                  <span>Xbox Series X|S / Xbox One / Xbox 360</span>
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-slate-200">
+                    Plataformas compatibles (etiqueta en carátula y descripción)
+                  </span>
+                  <span className="text-[10px] font-medium text-slate-400">
+                    Selecciona al menos 1
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {ALL_COMPATIBLE_PLATFORMS.map((plat) => {
+                    const active = compatiblePlatforms.includes(plat);
+                    const meta = COMPATIBLE_PLATFORM_META[plat];
+                    const isPc = plat === 'PC';
+                    return (
+                      <button
+                        key={plat}
+                        type="button"
+                        onClick={() => handleToggleCompatiblePlatform(plat)}
+                        className={`flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-left text-[11px] font-semibold transition sm:gap-2 sm:px-3 sm:text-xs ${
+                          active
+                            ? meta.pillClass
+                            : 'border-white/10 bg-[#0B0E11] text-slate-400 hover:border-white/20 hover:text-slate-200'
+                        }`}
+                      >
+                        {isPc ? (
+                          <Monitor className="h-3.5 w-3.5 shrink-0" />
+                        ) : (
+                          <Gamepad2 className="h-3.5 w-3.5 shrink-0" />
+                        )}
+                        <span className="truncate">{meta.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
               <div>
                 <label htmlFor="game-xbox-id" className="mb-1.5 block text-xs font-semibold text-slate-300">
-                  Xbox Store ID (carátula y precio auto)
+                  Xbox Store ID (carátula, plataformas y precio auto)
                 </label>
                 <div className="flex gap-1.5">
                   <input
@@ -510,8 +581,8 @@ export function GameFormModal({
                     type="button"
                     onClick={() => void handleLoadByXboxId()}
                     disabled={loadingById || !xboxProductId.trim()}
-                    title="Cargar carátula HD y precios desde Microsoft Store por ID"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-sky-400/35 bg-sky-500/15 px-2.5 py-2 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25 disabled:opacity-50"
+                    title="Cargar carátula HD, plataformas y precios desde Microsoft Store por ID"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-sky-400/35 bg-sky-500/15 px-3 py-2 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25 disabled:opacity-50"
                   >
                     {loadingById ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -640,11 +711,17 @@ export function GameFormModal({
                     Sin carátula
                   </div>
                 )}
-                <span
-                  className={`absolute top-2 left-2 rounded-md px-2 py-0.5 text-[10px] font-bold uppercase ${PLATFORM_META[platform].badgeClass}`}
-                >
-                  {PLATFORM_META[platform].shortLabel}
-                </span>
+                {(() => {
+                  const previewBadge = getCoverPlatformBadge(compatiblePlatforms);
+                  return (
+                    <span
+                      title={previewBadge.tooltip}
+                      className={`absolute top-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-md px-2 py-0.5 text-[10px] font-bold uppercase backdrop-blur-sm ${previewBadge.badgeClass}`}
+                    >
+                      {previewBadge.label}
+                    </span>
+                  );
+                })()}
               </div>
               <div className="p-2.5">
                 <div className="truncate text-xs font-semibold text-white">

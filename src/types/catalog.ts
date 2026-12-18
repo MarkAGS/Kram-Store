@@ -1,5 +1,7 @@
 export type Platform = 'xbox' | 'playstation' | 'nintendo' | 'pc' | 'giftcard';
 
+export type CompatiblePlatform = 'Xbox Series X|S' | 'Xbox One' | 'Xbox 360' | 'PC';
+
 export type RateMode = 'bcv-auto' | 'binance-p2p' | 'manual';
 
 export type BinancePriceType = 'ask' | 'bid' | 'avg';
@@ -43,6 +45,7 @@ export interface Game {
   priceUsd: number;
   coverUrl: string;
   platform: Platform;
+  compatiblePlatforms?: CompatiblePlatform[];
   deliveryMethod: string;
   available: boolean;
   featured: boolean;
@@ -94,6 +97,8 @@ export interface GameOfficialMeta {
   summary: string;
   publisher: string;
   releaseYear: number;
+  compatiblePlatforms?: CompatiblePlatform[];
+  optimizedXs?: boolean;
 }
 
 export type OrderStatus = 'pendiente' | 'confirmada' | 'completada' | 'cancelada';

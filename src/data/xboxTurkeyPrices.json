@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-12-15T03:23:00.787Z",
+  "syncedAt": "2026-12-18T02:43:47.714Z",
   "syncedCount": 44,
   "totalCount": 44,
   "items": {
     "cod-mw4": {
       "xboxProductId": "9P36PB4N42GW",
       "matchedTitle": "Call of Duty®: Modern Warfare® 4",
-      "priceTry": 3199,
+      "priceTry": 2239.3,
       "msrpTry": 3199,
-      "refPriceUsd": 69.99
+      "refPriceUsd": 48.99
     },
     "battlefield-6": {
       "xboxProductId": "9P2FF14JZLL3",
       "matchedTitle": "Battlefield™ 6",
-      "priceTry": 2899.99,
+      "priceTry": 724.99,
       "msrpTry": 2899.99,
-      "refPriceUsd": 69.99
+      "refPriceUsd": 17.49
     },
     "gears-of-war-e-day": {
       "xboxProductId": "9N4PT8HGCDHQ",
@@ -27,9 +27,9 @@
     "cronos-the-new-dawn": {
       "xboxProductId": "9P7TFLQ7CTXN",
       "matchedTitle": "Cronos: The New Dawn",
-      "priceTry": 1750,
+      "priceTry": 875,
       "msrpTry": 1750,
-      "refPriceUsd": 59.99
+      "refPriceUsd": 29.99
     },
     "ff7-rebirth": {
       "xboxProductId": "9NP9F7WWKRP1",
@@ -41,23 +41,23 @@
     "ac-black-flag-resynced": {
       "xboxProductId": "9MXQ1PFK7NC0",
       "matchedTitle": "Assassin's Creed Black Flag Resynced",
-      "priceTry": 2569,
+      "priceTry": 1926.75,
       "msrpTry": 2569,
-      "refPriceUsd": 59.99
+      "refPriceUsd": 44.99
     },
     "gta-v": {
       "xboxProductId": "9P8RQH67TTT1",
       "matchedTitle": "Grand Theft Auto V (Xbox One & Xbox Series X|S)",
-      "priceTry": 1119.2,
+      "priceTry": 699.5,
       "msrpTry": 1399,
-      "refPriceUsd": 31.99
+      "refPriceUsd": 19.99
     },
     "rdr2": {
       "xboxProductId": "9N2ZDN7NWQKV",
       "matchedTitle": "Red Dead Redemption 2",
-      "priceTry": 2099,
+      "priceTry": 524.75,
       "msrpTry": 2099,
-      "refPriceUsd": 59.99
+      "refPriceUsd": 14.99
     },
     "forza-horizon-5": {
       "xboxProductId": "9NKX70BBCDRN",
@@ -90,72 +90,72 @@
     "dead-space": {
       "xboxProductId": "9NLB6V0GNC9P",
       "matchedTitle": "Dead Space",
-      "priceTry": 2899.99,
+      "priceTry": 289.99,
       "msrpTry": 2899.99,
-      "refPriceUsd": 69.99
+      "refPriceUsd": 6.99
     },
     "ac-valhalla": {
       "xboxProductId": "9P4NJFH17MRT",
       "matchedTitle": "Assassin's Creed Valhalla",
-      "priceTry": 600,
+      "priceTry": 90,
       "msrpTry": 600,
-      "refPriceUsd": 59.99
+      "refPriceUsd": 8.99
     },
     "far-cry-6": {
       "xboxProductId": "9PBNGCVBGML0",
       "matchedTitle": "FARCRY 6",
-      "priceTry": 600,
+      "priceTry": 150,
       "msrpTry": 600,
-      "refPriceUsd": 59.99
+      "refPriceUsd": 14.99
     },
     "far-cry-5": {
       "xboxProductId": "BR7X7MVBBQKM",
       "matchedTitle": "Far Cry® 5",
-      "priceTry": 600,
+      "priceTry": 90,
       "msrpTry": 600,
-      "refPriceUsd": 59.99
+      "refPriceUsd": 8.99
     },
     "far-cry-4": {
       "xboxProductId": "C0KJ40T9QD86",
       "matchedTitle": "Far Cry® 4",
-      "priceTry": 140,
+      "priceTry": 42,
       "msrpTry": 140,
-      "refPriceUsd": 19.99
+      "refPriceUsd": 5.99
     },
     "far-cry-3": {
       "xboxProductId": "BPX57N768756",
       "matchedTitle": "Far Cry 3",
-      "priceTry": 49,
+      "priceTry": 9.8,
       "msrpTry": 49,
-      "refPriceUsd": 19.99
+      "refPriceUsd": 3.99
     },
     "gta-trilogy": {
       "xboxProductId": "9MXMJFNZMVWD",
       "matchedTitle": "Grand Theft Auto: The Trilogy – The Definitive Edition",
-      "priceTry": 529,
+      "priceTry": 174.57,
       "msrpTry": 529,
-      "refPriceUsd": 59.99
+      "refPriceUsd": 19.79
     },
     "gta-iv": {
       "xboxProductId": "BRQ2SCZCTXF2",
       "matchedTitle": "Grand Theft Auto IV",
-      "priceTry": 59,
+      "priceTry": 20.65,
       "msrpTry": 59,
-      "refPriceUsd": 19.99
+      "refPriceUsd": 6.99
     },
     "mafia-trilogy": {
       "xboxProductId": "9NKG0X1MGQTX",
       "matchedTitle": "Mafia: Trilogy",
-      "priceTry": 469.8,
+      "priceTry": 2349,
       "msrpTry": 2349,
-      "refPriceUsd": 12
+      "refPriceUsd": 59.99
     },
     "tomb-raider-trilogy": {
       "xboxProductId": "9PG7MTR0MVP9",
       "matchedTitle": "Tomb Raider: Definitive Survivor Trilogy",
-      "priceTry": 86.97,
+      "priceTry": 173.95,
       "msrpTry": 869.75,
-      "refPriceUsd": 4.99
+      "refPriceUsd": 9.99
     },
     "tomb-raider-definitive": {
       "xboxProductId": "BQXTS0SX4W0N",
@@ -167,16 +167,16 @@
     "ac-triple-pack": {
       "xboxProductId": "C48ZFTBQ17Q3",
       "matchedTitle": "Assassin's Creed Triple Pack: Black Flag, Unity, Syndicate",
-      "priceTry": 226,
+      "priceTry": 70.62,
       "msrpTry": 282.5,
-      "refPriceUsd": 71.99
+      "refPriceUsd": 22.49
     },
     "ac-ezio-collection": {
       "xboxProductId": "BQ9S8ZKCT3Q7",
       "matchedTitle": "Assassin's Creed® The Ezio Collection",
-      "priceTry": 210,
+      "priceTry": 63,
       "msrpTry": 210,
-      "refPriceUsd": 39.99
+      "refPriceUsd": 11.99
     },
     "mk11-ultimate": {
       "xboxProductId": "9PG26DBX43L1",
@@ -195,16 +195,16 @@
     "tekken-7-originals": {
       "xboxProductId": "9PBZLMJZ5MMW",
       "matchedTitle": "TEKKEN 7 - Originals Edition",
-      "priceTry": 458.99,
+      "priceTry": 68.84,
       "msrpTry": 458.99,
-      "refPriceUsd": 99.99
+      "refPriceUsd": 14.99
     },
     "cod-mw-remastered": {
       "xboxProductId": "BQLMFLL88BSW",
       "matchedTitle": "Call of Duty®: Modern Warfare® Remastered",
-      "priceTry": 193.75,
+      "priceTry": 77.5,
       "msrpTry": 193.75,
-      "refPriceUsd": 39.99
+      "refPriceUsd": 15.99
     },
     "resident-evil-2": {
       "xboxProductId": "BWMH951M3G3P",
@@ -230,9 +230,9 @@
     "re-revelations-bundle": {
       "xboxProductId": "BNLVSCJC2P0Q",
       "matchedTitle": "Resident Evil Revelations 1 & 2 Bundle",
-      "priceTry": 539,
+      "priceTry": 134.75,
       "msrpTry": 539,
-      "refPriceUsd": 29.99
+      "refPriceUsd": 7.49
     },
     "dark-souls-remastered": {
       "xboxProductId": "BS18VCF4NLQ9",
@@ -244,23 +244,23 @@
     "nier-automata": {
       "xboxProductId": "9PM2P9HQD1ML",
       "matchedTitle": "NieR:Automata BECOME AS GODS Edition",
-      "priceTry": 210,
+      "priceTry": 84,
       "msrpTry": 210,
-      "refPriceUsd": 39.99
+      "refPriceUsd": 15.99
     },
     "mgsv-definitive": {
       "xboxProductId": "BW050BMB7FD7",
       "matchedTitle": "METAL GEAR SOLID V: THE DEFINITIVE EXPERIENCE",
-      "priceTry": 138.64,
+      "priceTry": 83.18,
       "msrpTry": 138.64,
-      "refPriceUsd": 29.99
+      "refPriceUsd": 17.99
     },
     "sifu": {
       "xboxProductId": "9P7PF6ZP3958",
       "matchedTitle": "Sifu",
-      "priceTry": 369.99,
+      "priceTry": 92.49,
       "msrpTry": 369.99,
-      "refPriceUsd": 39.99
+      "refPriceUsd": 9.99
     },
     "payday-3": {
       "xboxProductId": "9P39PW6HM5WF",
@@ -279,30 +279,30 @@
     "nfs-heat": {
       "xboxProductId": "BRZZLBF5T245",
       "matchedTitle": "Need for Speed™ Heat",
-      "priceTry": 468,
+      "priceTry": 46.8,
       "msrpTry": 468,
-      "refPriceUsd": 59.99
+      "refPriceUsd": 5.99
     },
     "nfs-payback": {
       "xboxProductId": "C355T88BBX1S",
       "matchedTitle": "Need for Speed™ Payback",
-      "priceTry": 235,
+      "priceTry": 70.5,
       "msrpTry": 235,
-      "refPriceUsd": 19.99
+      "refPriceUsd": 5.99
     },
     "just-cause-3-xxl": {
       "xboxProductId": "BZX2GNKXKNHL",
       "matchedTitle": "Just Cause 3: XXL Edition",
-      "priceTry": 158.75,
+      "priceTry": 23.81,
       "msrpTry": 158.75,
-      "refPriceUsd": 29.99
+      "refPriceUsd": 4.49
     },
     "alien-isolation": {
       "xboxProductId": "C1H9V6SLK2K5",
       "matchedTitle": "Alien: Isolation",
-      "priceTry": 379,
+      "priceTry": 113.7,
       "msrpTry": 379,
-      "refPriceUsd": 39.99
+      "refPriceUsd": 11.99
     },
     "sniper-elite-3": {
       "xboxProductId": "C1RDD3SZKT6S",

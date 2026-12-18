@@ -1,0 +1,43 @@
+name: Store Auto-Sync & Health Verification
+
+on:
+  schedule:
+    # Ejecuta cada 6 horas (00:00, 06:00, 12:00, 18:00 UTC)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      auto_add_promos:
+        description: 'Importar automáticamente nuevas promociones detectadas (TR + USA)'
+        required: false
+        default: 'false'
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run store verification & price sync
+        run: |
+          if [ "${{ github.event.inputs.auto_add_promos }}" = "true" ]; then
+            node scripts/auto-sync-and-verify.mjs --apply --auto-add-promos
+          else
+            node scripts/auto-sync-and-verify.mjs --apply
+          fi
+
+      - name: Upload health report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-health-report
+          path: src/data/storeHealthReport.json
+          retention-days: 14

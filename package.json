@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "build:html": "tsc -b && vite build --config vite.singlefile.config.ts",
     "preview": "vite preview",
-    "sync:xbox-tr": "node scripts/sync-xbox-turkey.mjs"
+    "sync:xbox-tr": "node scripts/sync-xbox-turkey.mjs",
+    "verify:store": "node scripts/auto-sync-and-verify.mjs",
+    "sync:store": "node scripts/auto-sync-and-verify.mjs --apply"
   },
   "dependencies": {
     "firebase": "^11.4.0",

@@ -23,6 +23,7 @@ interface SettingsFormProps {
   onRefreshBcv: () => Promise<unknown>;
   binanceState: BinanceP2pState;
   onRefreshBinance: () => Promise<unknown>;
+  section?: 'all' | 'store' | 'rates';
 }
 
 const BCV_SOURCE_LABELS: Record<BcvRateState['source'], string> = {
@@ -48,7 +49,10 @@ export function SettingsForm({
   onRefreshBcv,
   binanceState,
   onRefreshBinance,
+  section = 'all',
 }: SettingsFormProps) {
+  const showStoreSection = section === 'all' || section === 'store';
+  const showRatesSection = section === 'all' || section === 'rates';
   const [storeName, setStoreName] = useState(settings.storeName);
   const [tagline, setTagline] = useState(settings.tagline);
   const [whatsappNumber, setWhatsappNumber] = useState(settings.whatsappNumber);
@@ -163,81 +167,97 @@ export function SettingsForm({
   const cleanPhone = sanitizePhoneDigits(whatsappNumber);
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-[1fr_340px]">
-      <div className="space-y-5 rounded-2xl border border-white/10 bg-[#13181F] p-5 sm:p-6">
+    <form
+      onSubmit={handleSubmit}
+      className={showRatesSection ? 'grid gap-6 lg:grid-cols-[1fr_340px]' : 'max-w-3xl'}
+    >
+      <div className="space-y-5 rounded-2xl border border-white/[0.08] bg-[#13181F] p-5 sm:p-6">
         <div>
           <h2 className="font-display text-lg font-bold text-white">
-            Configuración de la Tienda y Tasa de Cambio
+            {section === 'rates'
+              ? 'Tasa de Cambio y Moneda Local'
+              : section === 'store'
+                ? 'Datos Generales de la Tienda'
+                : 'Configuración de la Tienda y Tasa de Cambio'}
           </h2>
           <p className="mt-1 text-xs text-slate-400">
-            Elige entre Tasa Oficial BCV (formato MASTECH), Binance P2P USDT/VES en tiempo real o tasa manual.
+            {section === 'rates'
+              ? 'Elige entre Tasa Oficial BCV (formato MASTECH), Binance P2P USDT/VES en tiempo real o tasa manual.'
+              : section === 'store'
+                ? 'Personaliza el nombre público, enlace de WhatsApp, subtítulo del banner y método de entrega por defecto.'
+                : 'Elige entre Tasa Oficial BCV (formato MASTECH), Binance P2P USDT/VES en tiempo real o tasa manual.'}
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="store-name" className="mb-1.5 block text-xs font-semibold text-slate-300">
-              Nombre de tu tienda *
-            </label>
-            <input
-              id="store-name"
-              type="text"
-              required
-              value={storeName}
-              onChange={(e) => setStoreName(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#0B0E11] px-3.5 py-2.5 text-sm text-white focus:border-emerald-500/60 focus:outline-none"
-            />
+        {showStoreSection && (
+          <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="store-name" className="mb-1.5 block text-xs font-semibold text-slate-300">
+                  Nombre de tu tienda *
+                </label>
+                <input
+                  id="store-name"
+                  type="text"
+                  required
+                  value={storeName}
+                  onChange={(e) => setStoreName(e.target.value)}
+                  className="w-full rounded-xl border border-white/10 bg-[#0B0E11] px-3.5 py-2.5 text-sm text-white focus:border-emerald-500/60 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="store-whatsapp" className="mb-1.5 block text-xs font-semibold text-slate-300">
+                  WhatsApp (con código de país)
+                </label>
+                <input
+                  id="store-whatsapp"
+                  type="text"
+                  value={whatsappNumber}
+                  onChange={(e) => setWhatsappNumber(e.target.value)}
+                  placeholder="Ej: 584121234567"
+                  className="w-full rounded-xl border border-white/10 bg-[#0B0E11] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500/60 focus:outline-none"
+                />
+                <p className="mt-1 text-[11px] text-slate-400">
+                  Enlace: <span className="text-emerald-400">wa.me/{cleanPhone || 'tu-numero'}</span>
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="store-tagline" className="mb-1.5 block text-xs font-semibold text-slate-300">
+                Descripción / Subtítulo del banner
+              </label>
+              <input
+                id="store-tagline"
+                type="text"
+                value={tagline}
+                onChange={(e) => setTagline(e.target.value)}
+                className="w-full rounded-xl border border-white/10 bg-[#0B0E11] px-3.5 py-2.5 text-sm text-white focus:border-emerald-500/60 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="store-method" className="mb-1.5 block text-xs font-semibold text-slate-300">
+                Método de entrega por defecto
+              </label>
+              <input
+                id="store-method"
+                type="text"
+                value={defaultDeliveryMethod}
+                onChange={(e) => setDefaultDeliveryMethod(e.target.value)}
+                placeholder="Giftcard / Recarga"
+                className="w-full rounded-xl border border-white/10 bg-[#0B0E11] px-3.5 py-2.5 text-sm text-white focus:border-emerald-500/60 focus:outline-none"
+              />
+            </div>
           </div>
+        )}
 
-          <div>
-            <label htmlFor="store-whatsapp" className="mb-1.5 block text-xs font-semibold text-slate-300">
-              WhatsApp (con código de país)
-            </label>
-            <input
-              id="store-whatsapp"
-              type="text"
-              value={whatsappNumber}
-              onChange={(e) => setWhatsappNumber(e.target.value)}
-              placeholder="Ej: 584121234567"
-              className="w-full rounded-xl border border-white/10 bg-[#0B0E11] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500/60 focus:outline-none"
-            />
-            <p className="mt-1 text-[11px] text-slate-400">
-              Enlace: <span className="text-emerald-400">wa.me/{cleanPhone || 'tu-numero'}</span>
-            </p>
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="store-tagline" className="mb-1.5 block text-xs font-semibold text-slate-300">
-            Descripción / Subtítulo del banner
-          </label>
-          <input
-            id="store-tagline"
-            type="text"
-            value={tagline}
-            onChange={(e) => setTagline(e.target.value)}
-            className="w-full rounded-xl border border-white/10 bg-[#0B0E11] px-3.5 py-2.5 text-sm text-white focus:border-emerald-500/60 focus:outline-none"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="store-method" className="mb-1.5 block text-xs font-semibold text-slate-300">
-            Método de entrega por defecto
-          </label>
-          <input
-            id="store-method"
-            type="text"
-            value={defaultDeliveryMethod}
-            onChange={(e) => setDefaultDeliveryMethod(e.target.value)}
-            placeholder="Giftcard / Recarga"
-            className="w-full rounded-xl border border-white/10 bg-[#0B0E11] px-3.5 py-2.5 text-sm text-white focus:border-emerald-500/60 focus:outline-none"
-          />
-        </div>
-
-        <div className="space-y-4 border-t border-white/10 pt-4">
-          <h3 className="font-display text-sm font-bold text-emerald-400">
-            Modo de Tasa de Cambio
-          </h3>
+        {showRatesSection && (
+          <div className={`space-y-4 ${showStoreSection ? 'border-t border-white/10 pt-4' : ''}`}>
+            <h3 className="font-display text-sm font-bold text-emerald-400">
+              Modo de Tasa de Cambio
+            </h3>
 
           <div className="grid gap-3 sm:grid-cols-3">
             <button
@@ -561,6 +581,7 @@ export function SettingsForm({
             </div>
           </label>
         </div>
+        )}
 
         {error && (
           <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-300">
@@ -587,30 +608,32 @@ export function SettingsForm({
         </div>
       </div>
 
-      <aside className="h-fit space-y-4 rounded-2xl border border-white/10 bg-[#13181F] p-5">
-        <h3 className="font-display text-sm font-bold text-white">Vista previa en vivo</h3>
-        <p className="text-xs text-slate-400">
-          {rateMode === 'bcv-auto'
-            ? `Conversión BCV usando ${formatBs(activePreviewRate)}:`
-            : rateMode === 'binance-p2p'
-              ? `Conversión Binance P2P (${BINANCE_PRICE_TYPE_LABELS[binancePriceType]}) usando ${formatBs(activePreviewRate)}:`
-              : 'Así verán tus clientes la conversión con tu tasa manual:'}
-        </p>
+      {showRatesSection && (
+        <aside className="h-fit space-y-4 rounded-2xl border border-white/[0.08] bg-[#13181F] p-5">
+          <h3 className="font-display text-sm font-bold text-white">Vista previa en vivo</h3>
+          <p className="text-xs text-slate-400">
+            {rateMode === 'bcv-auto'
+              ? `Conversión BCV usando ${formatBs(activePreviewRate)}:`
+              : rateMode === 'binance-p2p'
+                ? `Conversión Binance P2P (${BINANCE_PRICE_TYPE_LABELS[binancePriceType]}) usando ${formatBs(activePreviewRate)}:`
+                : 'Así verán tus clientes la conversión con tu tasa manual:'}
+          </p>
 
-        <div className="space-y-2.5 rounded-xl border border-white/5 bg-[#0B0E11] p-4">
-          {[10, 30, 60].map((usd) => (
-            <div
-              key={usd}
-              className="flex items-center justify-between border-b border-white/5 pb-2 last:border-none last:pb-0"
-            >
-              <span className="font-display text-sm font-bold text-white">${usd}.00 USD</span>
-              <span className="text-sm font-semibold text-emerald-400">
-                {formatLocalAmount(usd * activePreviewRate, previewSettings)}
-              </span>
-            </div>
-          ))}
-        </div>
-      </aside>
+          <div className="space-y-2.5 rounded-xl border border-white/5 bg-[#0B0E11] p-4">
+            {[10, 30, 60].map((usd) => (
+              <div
+                key={usd}
+                className="flex items-center justify-between border-b border-white/5 pb-2 last:border-none last:pb-0"
+              >
+                <span className="font-display text-sm font-bold text-white">${usd}.00 USD</span>
+                <span className="text-sm font-semibold text-emerald-400">
+                  {formatLocalAmount(usd * activePreviewRate, previewSettings)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </aside>
+      )}
     </form>
   );
 }
