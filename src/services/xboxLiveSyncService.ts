@@ -212,15 +212,29 @@ export async function syncXboxLivePrices(
   }
 }
 
-export async function searchXboxTurkeyGames(query: string): Promise<XboxSearchResult[]> {
+const LIVE_SEARCH_CACHE = new Map<string, { ts: number; results: XboxSearchResult[] }>();
+const LIVE_SEARCH_CACHE_TTL_MS = 10 * 60 * 1000;
+
+export async function searchXboxTurkeyGames(
+  query: string,
+  options?: { storefrontOnly?: boolean }
+): Promise<XboxSearchResult[]> {
   const clean = query.trim();
   if (clean.length < 2) return [];
 
+  const storefrontOnly = Boolean(options?.storefrontOnly);
+  const cacheKey = `${storefrontOnly ? 'sf:' : 'adm:'}${clean.toLowerCase()}`;
+  const cached = LIVE_SEARCH_CACHE.get(cacheKey);
+  if (cached && Date.now() - cached.ts < LIVE_SEARCH_CACHE_TTL_MS) {
+    return cached.results;
+  }
+
   const apiBase = getApiBase();
-  const res = await fetch(
-    `${apiBase}/api/xbox-search?q=${encodeURIComponent(clean)}`,
-    { cache: 'no-store' }
-  );
+  const params = new URLSearchParams({ q: clean });
+  if (storefrontOnly) params.set('storefrontOnly', '1');
+  const res = await fetch(`${apiBase}/api/xbox-search?${params.toString()}`, {
+    cache: 'no-store',
+  });
 
   if (!res.ok) {
     throw new Error('No se pudo consultar el catálogo de Xbox Store Turquía.');
@@ -232,7 +246,9 @@ export async function searchXboxTurkeyGames(query: string): Promise<XboxSearchRe
   }
 
   const data = (await res.json()) as { results?: XboxSearchResult[] };
-  return Array.isArray(data.results) ? data.results : [];
+  const results = Array.isArray(data.results) ? data.results : [];
+  LIVE_SEARCH_CACHE.set(cacheKey, { ts: Date.now(), results });
+  return results;
 }
 
 export async function fetchXboxProductById(

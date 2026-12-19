@@ -115,7 +115,7 @@ interface DpState {
 }
 
 const OPTIMAL_GIFTCARDS_CACHE = new Map<string, GiftcardPackResult>();
-const MAX_GIFTCARDS_CACHE_SIZE = 2000;
+const MAX_GIFTCARDS_CACHE_SIZE = 4000;
 
 function computeOptimalGiftcardsUncached(
   priceTry: number,
@@ -384,13 +384,104 @@ function applyCommercialRounding(amount: number, rounding: TurkeyPricingConfig['
   return Number(safe.toFixed(2));
 }
 
+type GiftGameFinder = (
+  game: { id?: string; xboxProductId?: string },
+  leftoverTry: number
+) => SuggestedGiftGame | null;
+
+function createGiftGameFinder(pool: GiftGameCandidate[]): GiftGameFinder {
+  const validSorted = pool
+    .filter((c) => c.available && c.priceTry > 0)
+    .sort((a, b) => a.priceTry - b.priceTry);
+
+  if (validSorted.length === 0) {
+    return () => null;
+  }
+
+  const bandCache = new Map<number, GiftGameCandidate[]>();
+
+  const findBestBand = (leftoverTry: number): GiftGameCandidate[] => {
+    const key = Math.round(leftoverTry * 100);
+    const cached = bandCache.get(key);
+    if (cached !== undefined) return cached;
+
+    // Binary search last index with priceTry <= leftoverTry
+    let lo = 0;
+    let hi = validSorted.length - 1;
+    let endIdx = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >>> 1;
+      if (validSorted[mid].priceTry <= leftoverTry) {
+        endIdx = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+
+    if (endIdx < 0) {
+      bandCache.set(key, []);
+      return [];
+    }
+
+    const maxFitPrice = validSorted[endIdx].priceTry;
+    const threshold = Math.max(0, maxFitPrice - Math.max(8, maxFitPrice * 0.15));
+    const band: GiftGameCandidate[] = [];
+    for (let i = endIdx; i >= 0 && validSorted[i].priceTry >= threshold; i--) {
+      band.push(validSorted[i]);
+    }
+
+    band.sort((a, b) => {
+      const popA = a.ratingCount ?? 0;
+      const popB = b.ratingCount ?? 0;
+      if (popB !== popA) return popB - popA;
+      if (b.priceTry !== a.priceTry) return b.priceTry - a.priceTry;
+      if (b.refPriceUsd !== a.refPriceUsd) return b.refPriceUsd - a.refPriceUsd;
+      return a.name.localeCompare(b.name, 'es');
+    });
+
+    const top = band.slice(0, 3);
+    bandCache.set(key, top);
+    return top;
+  };
+
+  return (game, leftoverTry) => {
+    if (leftoverTry < MIN_LEFTOVER_FOR_GIFT_TRY) return null;
+    const top = findBestBand(leftoverTry);
+    if (top.length === 0) return null;
+
+    const currentId = game.id ?? '';
+    const currentXboxId = (game.xboxProductId ?? '').trim().toUpperCase();
+    const first = top[0];
+    const firstXboxId = (first.xboxProductId ?? '').trim().toUpperCase();
+    const isSelf =
+      (currentId && first.id === currentId) ||
+      Boolean(currentXboxId && firstXboxId && firstXboxId === currentXboxId);
+
+    if (isSelf) {
+      return findSuggestedGiftGame(game, leftoverTry, validSorted);
+    }
+
+    return {
+      id: first.id,
+      name: first.name,
+      priceTry: first.priceTry,
+      coverUrl: first.coverUrl,
+      remainingAfterGiftTry: Number(Math.max(0, leftoverTry - first.priceTry).toFixed(2)),
+      fromReserve: first.fromReserve,
+      consoleLabel: first.consoleLabel,
+    };
+  };
+}
+
 export function calculateGamePricing(
   game: Pick<Game, 'priceUsd' | 'priceMode' | 'priceTry' | 'msrpTry' | 'refPriceUsd'> & {
     id?: string;
     xboxProductId?: string;
   },
   config: TurkeyPricingConfig,
-  giftPool: GiftGameCandidate[] = []
+  giftPool: GiftGameCandidate[] = [],
+  giftFinder?: GiftGameFinder
 ): GamePricingBreakdown {
   const discountPercent =
     game.msrpTry > game.priceTry && game.priceTry > 0
@@ -468,7 +559,9 @@ export function calculateGamePricing(
       ? Number((game.refPriceUsd - finalPriceUsd).toFixed(2))
       : 0;
 
-  const suggestedGiftGame = findSuggestedGiftGame(game, giftcardPack.leftoverTry, giftPool);
+  const suggestedGiftGame = giftFinder
+    ? giftFinder(game, giftcardPack.leftoverTry)
+    : findSuggestedGiftGame(game, giftcardPack.leftoverTry, giftPool);
 
   return {
     finalPriceUsd,
@@ -521,8 +614,13 @@ export function resolveCatalogGames(
     giftPool.push({ ...extra, fromReserve: true });
   }
 
+  const giftFinder =
+    config.enabled && config.costMode === 'giftcard-pack'
+      ? createGiftGameFinder(giftPool)
+      : () => null;
+
   return games.map((game) => {
-    const pricing = calculateGamePricing(game, config, giftPool);
+    const pricing = calculateGamePricing(game, config, giftPool, giftFinder);
     return {
       game,
       resolvedGame: {

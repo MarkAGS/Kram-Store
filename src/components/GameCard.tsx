@@ -1,5 +1,15 @@
 import { memo } from 'react';
-import { Gift, MessageSquare, Minus, Plus, ShoppingCart, Sparkles, Star } from 'lucide-react';
+import {
+  Gift,
+  Globe,
+  Loader2,
+  MessageSquare,
+  Minus,
+  Plus,
+  ShoppingCart,
+  Sparkles,
+  Star,
+} from 'lucide-react';
 import {
   CompatiblePlatform,
   Game,
@@ -24,6 +34,8 @@ interface GameCardProps {
   compatiblePlatforms?: CompatiblePlatform[];
   customerReviewCount?: number;
   customerAvgRating?: number;
+  isLiveResult?: boolean;
+  verifyingPrice?: boolean;
   onOpenReviews?: (game: Game) => void;
   cartQuantity: number;
   onAdd: (game: Game) => void;
@@ -48,6 +60,8 @@ export const GameCard = memo(function GameCard({
   compatiblePlatforms,
   customerReviewCount = 0,
   customerAvgRating = 0,
+  isLiveResult = false,
+  verifyingPrice = false,
   onOpenReviews,
   cartQuantity,
   onAdd,
@@ -121,6 +135,13 @@ export const GameCard = memo(function GameCard({
             <Gift className="h-2.5 w-2.5 shrink-0 sm:h-3 sm:w-3" />
             <span className="sm:hidden">+ Regalo</span>
             <span className="hidden sm:inline">+ Juego de regalo</span>
+          </span>
+        )}
+
+        {game.available && isLiveResult && (
+          <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-lg border border-sky-400/40 bg-sky-950/90 px-1.5 py-0.5 text-[9px] font-bold text-sky-200 shadow-md backdrop-blur-sm sm:right-2.5 sm:bottom-2.5 sm:px-2 sm:py-1 sm:text-[10px]">
+            <Globe className="h-2.5 w-2.5 shrink-0 sm:h-3 sm:w-3" />
+            <span>Xbox en vivo</span>
           </span>
         )}
       </div>
@@ -244,12 +265,22 @@ export const GameCard = memo(function GameCard({
           ) : (
             <button
               type="button"
+              disabled={verifyingPrice}
               onClick={() => onAdd(game)}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#107C10] py-2 text-xs font-semibold text-white shadow-md shadow-emerald-950/50 transition hover:bg-emerald-600 active:scale-[0.98] sm:gap-2 sm:py-2.5 sm:text-sm"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#107C10] py-2 text-xs font-semibold text-white shadow-md shadow-emerald-950/50 transition hover:bg-emerald-600 active:scale-[0.98] disabled:cursor-wait disabled:opacity-75 sm:gap-2 sm:py-2.5 sm:text-sm"
             >
-              <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              <span className="sm:hidden">Agregar</span>
-              <span className="hidden sm:inline">Agregar al carrito</span>
+              {verifyingPrice ? (
+                <>
+                  <Loader2 className="h-3.5 w-3.5 animate-spin sm:h-4 sm:w-4" />
+                  <span>Verificando...</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <span className="sm:hidden">Agregar</span>
+                  <span className="hidden sm:inline">Agregar al carrito</span>
+                </>
+              )}
             </button>
           )}
         </div>

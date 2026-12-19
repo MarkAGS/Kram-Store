@@ -219,25 +219,44 @@ function isLikelyAccessoryOrCurrency(query, title) {
   return EXCLUDED_KEYWORDS.some((kw) => !qLower.includes(kw) && tLower.includes(kw));
 }
 
-export async function searchXboxStoreTurkey(query) {
+export async function searchXboxStoreTurkey(query, { storefrontOnly = false } = {}) {
   const cleanQuery = String(query || '').trim();
   if (cleanQuery.length < 2) {
     return { query: cleanQuery, results: [] };
   }
 
-  const url = `https://www.microsoft.com/msstoreapiprod/api/autosuggest?market=tr-tr&clientId=7F27B536-CF6B-4C65-8638-A0F8CBDFCA65&sources=Iris-Products,DCatAll-Products&filter=%2BClientType%3AStoreWeb&counts=10,2&query=${encodeURIComponent(
+  const dcatUrl = `https://displaycatalog.mp.microsoft.com/v7.0/productFamilies/autosuggest?market=TR&languages=es-ES,en-US&query=${encodeURIComponent(
+    cleanQuery
+  )}&productFamilyNames=Games&topProducts=12&MS-CV=DGU1mcuYo0WMMp+F.1`;
+  const storeUrl = `https://www.microsoft.com/msstoreapiprod/api/autosuggest?market=tr-tr&clientId=7F27B536-CF6B-4C65-8638-A0F8CBDFCA65&sources=Iris-Products,DCatAll-Products&filter=%2BClientType%3AStoreWeb&counts=12,4&query=${encodeURIComponent(
     cleanQuery
   )}`;
 
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) {
-    return { query: cleanQuery, results: [] };
-  }
+  const [dcatData, storeData] = await Promise.all([
+    fetch(dcatUrl, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+    fetch(storeUrl, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+  ]);
 
-  const data = await res.json();
   const candidateMap = new Map();
 
-  for (const rs of data.ResultSets || []) {
+  // Primary: DisplayCatalog Games autosuggest (returns real purchasable game SKUs)
+  for (const group of dcatData?.Results || []) {
+    for (const prod of group?.Products || []) {
+      const id = String(prod?.ProductId || '').trim().toUpperCase();
+      const title = String(prod?.Title || '').trim();
+      if (!id || !title || candidateMap.has(id)) continue;
+      if (storefrontOnly && prod?.Type && prod.Type !== 'Game') continue;
+      if (isLikelyAccessoryOrCurrency(cleanQuery, title)) continue;
+      candidateMap.set(id, { xboxProductId: id, title });
+    }
+  }
+
+  // Secondary: Microsoft Store Web autosuggest (catches extra regional aliases)
+  for (const rs of storeData?.ResultSets || []) {
     for (const suggest of rs.Suggests || []) {
       const meta = (suggest.Metas || []).find((m) => m.Key === 'BigCatalogId');
       const id = meta?.Value ? String(meta.Value).trim().toUpperCase() : '';
@@ -248,7 +267,8 @@ export async function searchXboxStoreTurkey(query) {
     }
   }
 
-  const topCandidates = Array.from(candidateMap.values()).slice(0, 6);
+  const maxCandidates = storefrontOnly ? 16 : 8;
+  const topCandidates = Array.from(candidateMap.values()).slice(0, maxCandidates);
   if (topCandidates.length === 0) {
     return { query: cleanQuery, results: [] };
   }
@@ -257,25 +277,41 @@ export async function searchXboxStoreTurkey(query) {
     topCandidates.map((item) => item.xboxProductId)
   );
 
-  const results = topCandidates
-    .map((item) => {
-      const p = prices[item.xboxProductId];
-      return {
-        xboxProductId: item.xboxProductId,
-        title: p?.title || item.title,
-        coverUrl: p?.coverUrl || '',
-        priceTry: p?.priceTry ?? 0,
-        msrpTry: p?.msrpTry ?? 0,
-        refPriceUsd: p?.refPriceUsd ?? 0,
-        compatiblePlatforms: p?.compatiblePlatforms ?? ['Xbox One', 'Xbox Series X|S'],
-        optimizedXs: Boolean(p?.optimizedXs),
-      };
-    })
-    .sort((a, b) => {
-      if (a.priceTry > 0 && b.priceTry <= 0) return -1;
-      if (b.priceTry > 0 && a.priceTry <= 0) return 1;
-      return 0;
-    });
+  let results = topCandidates.map((item) => {
+    const p = prices[item.xboxProductId];
+    return {
+      xboxProductId: item.xboxProductId,
+      title: p?.title || item.title,
+      coverUrl: p?.coverUrl || '',
+      priceTry: p?.priceTry ?? 0,
+      msrpTry: p?.msrpTry ?? 0,
+      refPriceUsd: p?.refPriceUsd ?? 0,
+      productKind: p?.productKind || '',
+      compatiblePlatforms: p?.compatiblePlatforms ?? ['Xbox One', 'Xbox Series X|S'],
+      optimizedXs: Boolean(p?.optimizedXs),
+    };
+  });
+
+  if (storefrontOnly) {
+    results = results
+      .filter((item) => {
+        if (item.productKind !== 'Game') return false;
+        if (item.priceTry <= 0 || !item.coverUrl) return false;
+        if (isLikelyAccessoryOrCurrency('', item.title)) return false;
+        const hasConsole =
+          item.compatiblePlatforms.includes('Xbox Series X|S') ||
+          item.compatiblePlatforms.includes('Xbox One') ||
+          item.compatiblePlatforms.includes('Xbox 360');
+        return hasConsole;
+      })
+      .slice(0, 10);
+  }
+
+  results.sort((a, b) => {
+    if (a.priceTry > 0 && b.priceTry <= 0) return -1;
+    if (b.priceTry > 0 && a.priceTry <= 0) return 1;
+    return 0;
+  });
 
   return { query: cleanQuery, results };
 }

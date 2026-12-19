@@ -37,7 +37,10 @@ export function fetchXboxPricesByIds(bigIds: string[]): Promise<{
   prices: Record<string, XboxProxyPriceEntry>;
 }>;
 
-export function searchXboxStoreTurkey(query: string): Promise<{
+export function searchXboxStoreTurkey(
+  query: string,
+  options?: { storefrontOnly?: boolean }
+): Promise<{
   query: string;
   results: XboxProxySearchResult[];
 }>;

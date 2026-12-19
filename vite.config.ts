@@ -73,7 +73,8 @@ function xboxLiveApiPlugin(): Plugin {
 
           if (parsedUrl.pathname === '/api/xbox-search') {
             const q = parsedUrl.searchParams.get('q') || '';
-            const payload = await searchXboxStoreTurkey(q);
+            const storefrontOnly = parsedUrl.searchParams.get('storefrontOnly') === '1';
+            const payload = await searchXboxStoreTurkey(q, { storefrontOnly });
             res.statusCode = 200;
             res.end(JSON.stringify(payload));
             return;

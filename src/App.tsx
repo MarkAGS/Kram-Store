@@ -1,5 +1,16 @@
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { Gamepad2, MessageCircle, SearchX, ShoppingCart } from 'lucide-react';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Gamepad2,
+  Globe,
+  Loader2,
+  MessageCircle,
+  Search,
+  SearchX,
+  ShoppingCart,
+  X,
+} from 'lucide-react';
 import { GameCard } from './components/GameCard';
 import { HeroBanner } from './components/HeroBanner';
 import { Navbar } from './components/Navbar';
@@ -21,16 +32,32 @@ import {
   subscribeGames,
   subscribeSettings,
 } from './services/catalogService';
+import {
+  fetchExtendedXboxCatalog,
+  isExtendedCatalogGameId,
+  normalizeCatalogTitle,
+  searchResultToGame,
+} from './services/extendedCatalogService';
 import { subscribeReviews } from './services/reviewService';
 import { dealToGame } from './services/xboxDealsService';
 import {
+  fetchXboxProductById,
+  searchXboxTurkeyGames,
+} from './services/xboxLiveSyncService';
+import {
   CartItem,
+  CompatiblePlatform,
   Game,
   GameOfficialMeta,
   GameReview,
   StoreSettings,
 } from './types/catalog';
-import { GiftGameCandidate, resolveCatalogGames } from './utils/pricingEngine';
+import {
+  calculateGamePricing,
+  GiftGameCandidate,
+  resolveCatalogGames,
+  ResolvedGameEntry,
+} from './utils/pricingEngine';
 import { buildWhatsAppUrl, calculateCartSummary, formatUsd } from './utils/formatters';
 import { resolveGameCompatiblePlatforms } from './utils/platformCompatibility';
 
@@ -62,6 +89,32 @@ function readStoredCart(): StoredCartEntry[] {
 
 export function App() {
   const [games, setGames] = useState<Game[]>([]);
+  const [extendedGames, setExtendedGames] = useState<Game[]>([]);
+  const [extendedMetaMap, setExtendedMetaMap] = useState<Record<string, GameOfficialMeta>>({});
+  const [verifiedExtendedPrices, setVerifiedExtendedPrices] = useState<
+    Record<
+      string,
+      {
+        priceTry: number;
+        msrpTry: number;
+        refPriceUsd: number;
+        compatiblePlatforms?: CompatiblePlatform[];
+        verifiedAt: number;
+      }
+    >
+  >({});
+  const [unavailableExtendedIds, setUnavailableExtendedIds] = useState<Set<string>>(
+    () => new Set()
+  );
+  const [verifyingGameId, setVerifyingGameId] = useState<string | null>(null);
+  const [priceToast, setPriceToast] = useState<{
+    message: string;
+    tone: 'info' | 'warning';
+  } | null>(null);
+  const [liveSearchGames, setLiveSearchGames] = useState<Game[]>([]);
+  const [liveSearchLoading, setLiveSearchLoading] = useState(false);
+  const [liveSearchError, setLiveSearchError] = useState<string | null>(null);
+  const [liveSearchExecutedQuery, setLiveSearchExecutedQuery] = useState('');
   const [reviews, setReviews] = useState<GameReview[]>([]);
   const [officialMetaMap, setOfficialMetaMap] = useState<Record<string, GameOfficialMeta>>({});
   const [giftReservePool, setGiftReservePool] = useState<GiftGameCandidate[]>([]);
@@ -127,6 +180,20 @@ export function App() {
     return set;
   }, [games]);
 
+  const existingNormalizedTitles = useMemo(() => {
+    const set = new Set<string>();
+    games.forEach((g) => {
+      const norm = normalizeCatalogTitle(g.name);
+      if (norm) set.add(norm);
+    });
+    return set;
+  }, [games]);
+
+  const mergedMetaMap = useMemo(
+    () => ({ ...extendedMetaMap, ...officialMetaMap }),
+    [extendedMetaMap, officialMetaMap]
+  );
+
   const gamesWithLivePrices = useMemo(() => {
     return games
       .filter((game) => game.platform === 'xbox')
@@ -143,21 +210,69 @@ export function App() {
       });
   }, [games, livePrices]);
 
+  const mergedExtendedGames = useMemo(() => {
+    if (extendedGames.length === 0) return [];
+    const delivery = effectiveSettings.defaultDeliveryMethod || 'Giftcard / Recarga';
+    const result: Game[] = [];
+    for (const ext of extendedGames) {
+      const xid = ext.xboxProductId?.trim().toUpperCase() ?? '';
+      if (xid && existingXboxIds.has(xid)) continue;
+      const normTitle = normalizeCatalogTitle(ext.name);
+      if (normTitle && existingNormalizedTitles.has(normTitle)) continue;
+
+      const verified = xid ? verifiedExtendedPrices[xid] : undefined;
+      const isUnavailable = xid ? unavailableExtendedIds.has(xid) : false;
+
+      if (verified || isUnavailable || ext.deliveryMethod !== delivery) {
+        result.push({
+          ...ext,
+          deliveryMethod: delivery,
+          available: !isUnavailable,
+          priceTry: verified ? verified.priceTry : ext.priceTry,
+          msrpTry: verified && verified.msrpTry > 0 ? verified.msrpTry : ext.msrpTry,
+          refPriceUsd: verified && verified.refPriceUsd > 0 ? verified.refPriceUsd : ext.refPriceUsd,
+          compatiblePlatforms:
+            verified?.compatiblePlatforms && verified.compatiblePlatforms.length > 0
+              ? verified.compatiblePlatforms
+              : ext.compatiblePlatforms,
+        });
+      } else {
+        result.push(ext);
+      }
+    }
+    return result;
+  }, [
+    extendedGames,
+    existingXboxIds,
+    existingNormalizedTitles,
+    verifiedExtendedPrices,
+    unavailableExtendedIds,
+    effectiveSettings.defaultDeliveryMethod,
+  ]);
+
   const storefrontSourceGames = useMemo(() => {
+    const base = [...gamesWithLivePrices, ...mergedExtendedGames];
     if (!shouldFetchDeals) {
-      return gamesWithLivePrices;
+      return base;
     }
 
+    const coveredXboxIds = new Set(existingXboxIds);
+    mergedExtendedGames.forEach((g) => {
+      const id = g.xboxProductId?.trim().toUpperCase();
+      if (id) coveredXboxIds.add(id);
+    });
+
     const extraAutoDeals = deals
-      .filter((d) => !existingXboxIds.has(d.xboxProductId.toUpperCase()))
+      .filter((d) => !coveredXboxIds.has(d.xboxProductId.toUpperCase()))
       .map((d, idx) =>
         dealToGame(d, effectiveSettings.defaultDeliveryMethod, idx + 1)
       );
 
-    return [...gamesWithLivePrices, ...extraAutoDeals];
+    return [...base, ...extraAutoDeals];
   }, [
     shouldFetchDeals,
     gamesWithLivePrices,
+    mergedExtendedGames,
     deals,
     existingXboxIds,
     effectiveSettings.defaultDeliveryMethod,
@@ -210,10 +325,32 @@ export function App() {
     void import('./data/xboxGameMeta.json').then((mod) => {
       if (active) setOfficialMetaMap(mod.default as Record<string, GameOfficialMeta>);
     });
+    void fetchExtendedXboxCatalog(effectiveSettings.defaultDeliveryMethod).then((loaded) => {
+      if (!active) return;
+      if (loaded.games.length > 0) {
+        setExtendedGames(loaded.games);
+        setExtendedMetaMap(loaded.metaByXboxId);
+      }
+    });
     return () => {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!priceToast) return;
+    const timer = window.setTimeout(() => setPriceToast(null), 6000);
+    return () => window.clearTimeout(timer);
+  }, [priceToast]);
+
+  useEffect(() => {
+    const clean = searchQuery.trim().toLowerCase();
+    if (liveSearchExecutedQuery && clean !== liveSearchExecutedQuery.toLowerCase()) {
+      setLiveSearchGames([]);
+      setLiveSearchError(null);
+      setLiveSearchExecutedQuery('');
+    }
+  }, [searchQuery, liveSearchExecutedQuery]);
 
   useEffect(() => {
     const unsubGames = subscribeGames((nextGames) => {
@@ -243,11 +380,31 @@ export function App() {
     document.title = `${effectiveSettings.storeName} — Catálogo de Juegos Xbox`;
   }, [effectiveSettings.storeName]);
 
+  const liveSearchResolvedEntries: ResolvedGameEntry[] = useMemo(() => {
+    if (liveSearchGames.length === 0) return [];
+    return liveSearchGames.map((game) => {
+      const pricing = calculateGamePricing(
+        game,
+        effectiveSettings.turkeyPricing,
+        giftReservePool
+      );
+      return {
+        game,
+        resolvedGame: {
+          ...game,
+          priceUsd: pricing.finalPriceUsd,
+        },
+        pricing,
+      };
+    });
+  }, [liveSearchGames, effectiveSettings.turkeyPricing, giftReservePool]);
+
   const entryById = useMemo(() => {
     const map = new Map<string, (typeof resolvedEntries)[number]>();
     resolvedEntries.forEach((entry) => map.set(entry.resolvedGame.id, entry));
+    liveSearchResolvedEntries.forEach((entry) => map.set(entry.resolvedGame.id, entry));
     return map;
-  }, [resolvedEntries]);
+  }, [resolvedEntries, liveSearchResolvedEntries]);
 
   const giftGameIds = useMemo(() => {
     const set = new Set<string>();
@@ -312,7 +469,7 @@ export function App() {
     [effectiveSettings.whatsappNumber, effectiveSettings.storeName]
   );
 
-  const handleAddToCart = useCallback((game: Game) => {
+  const appendToCart = useCallback((game: Game) => {
     setCartEntries((prev) => {
       const existing = prev.find((e) => e.gameId === game.id);
       if (existing) {
@@ -323,6 +480,127 @@ export function App() {
       return [...prev, { gameId: game.id, quantity: 1, snapshot: game }];
     });
   }, []);
+
+  const handleAddToCart = useCallback(
+    (game: Game) => {
+      const xid = game.xboxProductId?.trim().toUpperCase() ?? '';
+      if (!isExtendedCatalogGameId(game.id) || !xid) {
+        appendToCart(game);
+        return;
+      }
+
+      const cached = verifiedExtendedPrices[xid];
+      if (cached && Date.now() - cached.verifiedAt < 30 * 60 * 1000) {
+        appendToCart(game);
+        return;
+      }
+
+      if (verifyingGameId === game.id) return;
+      setVerifyingGameId(game.id);
+
+      void fetchXboxProductById(xid)
+        .then((live) => {
+          if (!live || live.priceTry <= 0) {
+            setUnavailableExtendedIds((prev) => {
+              const next = new Set(prev);
+              next.add(xid);
+              return next;
+            });
+            setPriceToast({
+              tone: 'warning',
+              message: `"${game.name}" ya no tiene precio activo en Xbox Store Turquía.`,
+            });
+            return;
+          }
+
+          setVerifiedExtendedPrices((prev) => ({
+            ...prev,
+            [xid]: {
+              priceTry: live.priceTry,
+              msrpTry: live.msrpTry,
+              refPriceUsd: live.refPriceUsd,
+              compatiblePlatforms: live.compatiblePlatforms,
+              verifiedAt: Date.now(),
+            },
+          }));
+
+          const freshPricing = calculateGamePricing(
+            {
+              priceUsd: game.priceUsd,
+              priceMode: 'auto-tr',
+              priceTry: live.priceTry,
+              msrpTry: live.msrpTry,
+              refPriceUsd: live.refPriceUsd,
+            },
+            effectiveSettings.turkeyPricing,
+            giftReservePool
+          );
+
+          const verifiedGame: Game = {
+            ...game,
+            priceTry: live.priceTry,
+            msrpTry: live.msrpTry > 0 ? live.msrpTry : game.msrpTry,
+            refPriceUsd: live.refPriceUsd > 0 ? live.refPriceUsd : game.refPriceUsd,
+            priceUsd: freshPricing.finalPriceUsd,
+            compatiblePlatforms:
+              live.compatiblePlatforms && live.compatiblePlatforms.length > 0
+                ? live.compatiblePlatforms
+                : game.compatiblePlatforms,
+          };
+
+          appendToCart(verifiedGame);
+
+          if (Math.abs(verifiedGame.priceUsd - game.priceUsd) >= 0.01) {
+            setPriceToast({
+              tone: 'info',
+              message: `Precio actualizado en vivo desde Xbox Store: ${game.name} → ${formatUsd(verifiedGame.priceUsd)} USD`,
+            });
+          }
+        })
+        .catch(() => {
+          // Graceful fallback: never block a purchase on transient API hiccups
+          appendToCart(game);
+        })
+        .finally(() => {
+          setVerifyingGameId((current) => (current === game.id ? null : current));
+        });
+    },
+    [
+      appendToCart,
+      verifiedExtendedPrices,
+      verifyingGameId,
+      effectiveSettings.turkeyPricing,
+      giftReservePool,
+    ]
+  );
+
+  const handleLiveXboxSearch = useCallback(async () => {
+    const clean = searchQuery.trim();
+    if (clean.length < 3 || liveSearchLoading) return;
+
+    setLiveSearchLoading(true);
+    setLiveSearchError(null);
+    setLiveSearchExecutedQuery(clean);
+
+    try {
+      const results = await searchXboxTurkeyGames(clean, { storefrontOnly: true });
+      const mapped = results
+        .filter((r) => r.priceTry > 0 && Boolean(r.coverUrl))
+        .map((r, idx) =>
+          searchResultToGame(r, effectiveSettings.defaultDeliveryMethod, idx + 1)
+        );
+      setLiveSearchGames(mapped);
+    } catch (err) {
+      setLiveSearchGames([]);
+      setLiveSearchError(
+        err instanceof Error
+          ? err.message
+          : 'No se pudo consultar Xbox Store Turquía en este momento.'
+      );
+    } finally {
+      setLiveSearchLoading(false);
+    }
+  }, [searchQuery, liveSearchLoading, effectiveSettings.defaultDeliveryMethod]);
 
   const handleUpdateCartQty = useCallback((gameId: string, delta: number) => {
     setCartEntries((prev) =>
@@ -398,7 +676,7 @@ export function App() {
     const getEntryMeta = (game: Game) => {
       const xid = game.xboxProductId?.trim().toUpperCase() ?? '';
       return {
-        meta: xid ? officialMetaMap[xid] : undefined,
+        meta: xid ? mergedMetaMap[xid] : undefined,
         live: xid ? livePrices[xid] : undefined,
       };
     };
@@ -421,7 +699,8 @@ export function App() {
       let score = 0;
       if (g.available) score += 1_000_000;
       if (g.featured) score += 220_000;
-      // Slight priority for high-rated popular titles and curated catalog flagships
+      // Keep curated Firestore catalog ahead of extended CDN tail when sorting by default relevance
+      if (!isExtendedCatalogGameId(g.id)) score += 60_000;
       if (rating >= 4.0) score += 45_000;
       score += rating * 12_000;
       score += Math.log10(Math.max(1, ratingCount)) * 12_000;
@@ -535,10 +814,27 @@ export function App() {
     deferredSearchQuery,
     sortBy,
     giftGameIds,
-    officialMetaMap,
+    mergedMetaMap,
     livePrices,
     reviewsByGameId,
   ]);
+
+  const dedupedLiveSearchEntries = useMemo(() => {
+    if (liveSearchResolvedEntries.length === 0) return [];
+    const visibleIds = new Set(
+      visibleEntries
+        .map((e) => e.resolvedGame.xboxProductId?.trim().toUpperCase())
+        .filter((id): id is string => Boolean(id))
+    );
+    return liveSearchResolvedEntries.filter((entry) => {
+      const xid = entry.resolvedGame.xboxProductId?.trim().toUpperCase();
+      return !xid || !visibleIds.has(xid);
+    });
+  }, [liveSearchResolvedEntries, visibleEntries]);
+
+  const canTriggerLiveXboxSearch =
+    searchQuery.trim().length >= 3 &&
+    liveSearchExecutedQuery.toLowerCase() !== searchQuery.trim().toLowerCase();
 
   const activeModalEntry = selectedReviewGame
     ? entryById.get(selectedReviewGame.id)
@@ -546,7 +842,7 @@ export function App() {
   const activeModalGame = activeModalEntry?.resolvedGame ?? selectedReviewGame;
   const activeModalXboxId = activeModalGame?.xboxProductId?.trim().toUpperCase() ?? '';
   const activeModalLive = activeModalXboxId ? livePrices[activeModalXboxId] : undefined;
-  const activeModalMeta = activeModalXboxId ? officialMetaMap[activeModalXboxId] : undefined;
+  const activeModalMeta = activeModalXboxId ? mergedMetaMap[activeModalXboxId] : undefined;
   const activeModalPlatforms = activeModalGame
     ? resolveGameCompatiblePlatforms(
         activeModalGame,
@@ -614,32 +910,106 @@ export function App() {
               ))}
             </div>
           ) : visibleEntries.length === 0 ? (
-            <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-[#13181F] px-6 py-16 text-center">
-              <SearchX className="h-10 w-10 text-slate-500" />
-              <h2 className="font-display text-lg font-bold text-white">
-                No se encontraron juegos
-              </h2>
-              <p className="max-w-md text-sm text-slate-400">
-                {searchQuery
-                  ? `No hay resultados para "${searchQuery}" en esta categoría.`
-                  : 'Aún no hay juegos publicados en esta categoría.'}
-              </p>
-              {(searchQuery ||
-                selectedPlatform !== 'all' ||
-                compatFilter !== 'all' ||
-                priceRange !== 'all' ||
-                onlyAvailable) && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setSelectedPlatform('all');
-                    handleResetFilters();
-                  }}
-                  className="mt-1 rounded-xl bg-[#107C10] px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-600"
-                >
-                  Ver todo el catálogo
-                </button>
+            <div className="space-y-5">
+              <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-[#13181F] px-6 py-12 text-center">
+                <SearchX className="h-10 w-10 text-slate-500" />
+                <h2 className="font-display text-lg font-bold text-white">
+                  No se encontraron juegos en el catálogo
+                </h2>
+                <p className="max-w-md text-sm text-slate-400">
+                  {searchQuery
+                    ? `No hay resultados para "${searchQuery}" en esta vista.`
+                    : 'Aún no hay juegos publicados en esta categoría.'}
+                </p>
+                <div className="mt-1 flex flex-wrap items-center justify-center gap-2.5">
+                  {canTriggerLiveXboxSearch && (
+                    <button
+                      type="button"
+                      disabled={liveSearchLoading}
+                      onClick={() => void handleLiveXboxSearch()}
+                      className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-sky-950/50 transition hover:bg-sky-500 disabled:opacity-60 sm:text-sm"
+                    >
+                      {liveSearchLoading ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Globe className="h-4 w-4" />
+                      )}
+                      <span>
+                        {liveSearchLoading
+                          ? 'Buscando en Xbox Store...'
+                          : `Buscar "${searchQuery.trim()}" en toda la Xbox Store`}
+                      </span>
+                    </button>
+                  )}
+                  {(searchQuery ||
+                    selectedPlatform !== 'all' ||
+                    compatFilter !== 'all' ||
+                    priceRange !== 'all' ||
+                    onlyAvailable) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchQuery('');
+                        setSelectedPlatform('all');
+                        handleResetFilters();
+                      }}
+                      className="rounded-xl bg-[#107C10] px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-600 sm:text-sm"
+                    >
+                      Ver todo el catálogo
+                    </button>
+                  )}
+                </div>
+                {liveSearchError && (
+                  <p className="text-xs font-medium text-red-300">{liveSearchError}</p>
+                )}
+                {!liveSearchLoading &&
+                  liveSearchExecutedQuery &&
+                  dedupedLiveSearchEntries.length === 0 &&
+                  !liveSearchError && (
+                    <p className="text-xs text-slate-400">
+                      Tampoco se encontraron juegos de consola Xbox activos en Turquía para "
+                      {liveSearchExecutedQuery}".
+                    </p>
+                  )}
+              </div>
+
+              {dedupedLiveSearchEntries.length > 0 && (
+                <div className="space-y-3 rounded-2xl border border-sky-500/25 bg-[#13181F]/80 p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Globe className="h-4 w-4 text-sky-400" />
+                      <h3 className="font-display text-sm font-bold text-white sm:text-base">
+                        Resultados en vivo · Xbox Store Turquía ({dedupedLiveSearchEntries.length})
+                      </h3>
+                    </div>
+                    <span className="text-[11px] text-sky-300">
+                      Precio calculado en vivo · Pedido listo por WhatsApp
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5">
+                    {dedupedLiveSearchEntries.map(({ resolvedGame, pricing }) => (
+                      <GameCard
+                        key={resolvedGame.id}
+                        game={resolvedGame}
+                        settings={effectiveSettings}
+                        discountPercent={
+                          effectiveSettings.turkeyPricing.showDiscountBadge
+                            ? pricing.discountPercent
+                            : 0
+                        }
+                        hasGiftGame={Boolean(pricing.suggestedGiftGame)}
+                        minOrderUsd={activeMinOrderUsd}
+                        minOrderDiscountPct={activeMinOrderDiscountPct}
+                        compatiblePlatforms={resolvedGame.compatiblePlatforms}
+                        isLiveResult
+                        onOpenReviews={setSelectedReviewGame}
+                        cartQuantity={cartQuantityMap.get(resolvedGame.id) ?? 0}
+                        onAdd={handleAddToCart}
+                        onUpdateQuantity={handleUpdateCartQty}
+                      />
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
           ) : (
@@ -647,7 +1017,7 @@ export function App() {
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5">
                 {visibleEntries.slice(0, visibleCount).map(({ resolvedGame, pricing }, idx) => {
                   const xid = resolvedGame.xboxProductId?.trim().toUpperCase() ?? '';
-                  const officialMeta = xid ? officialMetaMap[xid] : undefined;
+                  const officialMeta = xid ? mergedMetaMap[xid] : undefined;
                   const liveEntry = xid ? livePrices[xid] : undefined;
                   const compatiblePlatforms = resolveGameCompatiblePlatforms(
                     resolvedGame,
@@ -678,6 +1048,7 @@ export function App() {
                       compatiblePlatforms={compatiblePlatforms}
                       customerReviewCount={gameReviews.length}
                       customerAvgRating={customerAvg}
+                      verifyingPrice={verifyingGameId === resolvedGame.id}
                       onOpenReviews={setSelectedReviewGame}
                       cartQuantity={cartQuantityMap.get(resolvedGame.id) ?? 0}
                       onAdd={handleAddToCart}
@@ -696,13 +1067,114 @@ export function App() {
                   >
                     Mostrar 60 más ({visibleEntries.length - visibleCount} restantes)
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setVisibleCount(visibleEntries.length)}
-                    className="rounded-xl border border-white/10 bg-[#13181F] px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white sm:text-sm"
-                  >
-                    Ver todos ({visibleEntries.length})
-                  </button>
+                  {visibleEntries.length <= 240 ? (
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount(visibleEntries.length)}
+                      className="rounded-xl border border-white/10 bg-[#13181F] px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white sm:text-sm"
+                    >
+                      Ver todos ({visibleEntries.length})
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setVisibleCount((prev) => Math.min(visibleEntries.length, prev + 180))
+                      }
+                      className="rounded-xl border border-white/10 bg-[#13181F] px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white sm:text-sm"
+                    >
+                      Mostrar 180 más
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {searchQuery.trim().length >= 3 && (
+                <div className="space-y-4 pt-2">
+                  {canTriggerLiveXboxSearch && (
+                    <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-sky-500/25 bg-[#13181F] px-4 py-3.5 sm:flex-row sm:px-5">
+                      <div className="flex items-center gap-2.5 text-center sm:text-left">
+                        <Search className="hidden h-4 w-4 shrink-0 text-sky-400 sm:block" />
+                        <p className="text-xs text-slate-300 sm:text-sm">
+                          ¿Buscas otra edición o un juego que no aparece arriba? Consulta toda la{' '}
+                          <strong className="text-white">Xbox Store Turquía</strong> en vivo.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={liveSearchLoading}
+                        onClick={() => void handleLiveXboxSearch()}
+                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-sky-500 disabled:opacity-60"
+                      >
+                        {liveSearchLoading ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <Globe className="h-3.5 w-3.5" />
+                        )}
+                        <span>
+                          {liveSearchLoading
+                            ? 'Buscando...'
+                            : `Buscar "${searchQuery.trim()}" en Xbox Store`}
+                        </span>
+                      </button>
+                    </div>
+                  )}
+
+                  {liveSearchError && (
+                    <div className="rounded-xl border border-red-500/35 bg-red-500/10 px-4 py-2.5 text-xs text-red-300">
+                      {liveSearchError}
+                    </div>
+                  )}
+
+                  {!liveSearchLoading &&
+                    liveSearchExecutedQuery &&
+                    dedupedLiveSearchEntries.length === 0 &&
+                    !liveSearchError && (
+                      <div className="rounded-xl border border-white/10 bg-[#13181F] px-4 py-3 text-center text-xs text-slate-400">
+                        Todos los juegos activos encontrados en Xbox Store para "
+                        {liveSearchExecutedQuery}" ya aparecen arriba en el catálogo.
+                      </div>
+                    )}
+
+                  {dedupedLiveSearchEntries.length > 0 && (
+                    <div className="space-y-3 rounded-2xl border border-sky-500/25 bg-[#13181F]/80 p-4 sm:p-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <Globe className="h-4 w-4 text-sky-400" />
+                          <h3 className="font-display text-sm font-bold text-white sm:text-base">
+                            Más resultados en vivo · Xbox Store Turquía (
+                            {dedupedLiveSearchEntries.length})
+                          </h3>
+                        </div>
+                        <span className="text-[11px] text-sky-300">
+                          Precio calculado en vivo · Pedido listo por WhatsApp
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5">
+                        {dedupedLiveSearchEntries.map(({ resolvedGame, pricing }) => (
+                          <GameCard
+                            key={resolvedGame.id}
+                            game={resolvedGame}
+                            settings={effectiveSettings}
+                            discountPercent={
+                              effectiveSettings.turkeyPricing.showDiscountBadge
+                                ? pricing.discountPercent
+                                : 0
+                            }
+                            hasGiftGame={Boolean(pricing.suggestedGiftGame)}
+                            minOrderUsd={activeMinOrderUsd}
+                            minOrderDiscountPct={activeMinOrderDiscountPct}
+                            compatiblePlatforms={resolvedGame.compatiblePlatforms}
+                            isLiveResult
+                            onOpenReviews={setSelectedReviewGame}
+                            cartQuantity={cartQuantityMap.get(resolvedGame.id) ?? 0}
+                            onAdd={handleAddToCart}
+                            onUpdateQuantity={handleUpdateCartQty}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </>
@@ -726,6 +1198,33 @@ export function App() {
           <span>Entrega digital rápida por WhatsApp</span>
         </div>
       </footer>
+
+      {priceToast && (
+        <div className="fixed inset-x-3 top-18 z-50 mx-auto max-w-lg sm:inset-x-auto sm:right-5 sm:left-auto">
+          <div
+            className={`flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs font-medium shadow-2xl shadow-black/70 backdrop-blur-md sm:text-sm ${
+              priceToast.tone === 'warning'
+                ? 'border-amber-400/40 bg-amber-950/95 text-amber-100'
+                : 'border-emerald-400/40 bg-[#13181F]/95 text-emerald-100'
+            }`}
+          >
+            {priceToast.tone === 'warning' ? (
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+            ) : (
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+            )}
+            <span className="flex-1">{priceToast.message}</span>
+            <button
+              type="button"
+              onClick={() => setPriceToast(null)}
+              aria-label="Cerrar aviso"
+              className="rounded-lg p-0.5 opacity-70 transition hover:bg-white/10 hover:opacity-100"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {!cartOpen && !activeModalGame && (
         <a

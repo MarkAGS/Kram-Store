@@ -34,6 +34,7 @@ jobs:
           else
             node scripts/auto-sync-and-verify.mjs --apply
           fi
+          node scripts/build-extended-catalog.mjs
 
       - name: Upload health report artifact
         uses: actions/upload-artifact@v4
