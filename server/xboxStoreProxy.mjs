@@ -72,11 +72,15 @@ export function extractXboxCompatibility(product) {
   }
   const hasPc = attrs.includes('XPA') || hasDesktopPkg;
 
+  const isExplicitPcTitle = /\b(for\s+pc|para\s+pc|\(pc\)|windows\s+10|windows\s+edition)\b/i.test(
+    title
+  );
+
   const platforms = [];
   if (isXbox360) platforms.push('Xbox 360');
   if (hasGen8 || isXbox360) platforms.push('Xbox One');
   if (hasGen9 || hasGen8 || isXbox360) platforms.push('Xbox Series X|S');
-  if (hasPc) platforms.push('PC');
+  if (hasPc || (!hasGen8 && !hasGen9 && !isXbox360 && isExplicitPcTitle)) platforms.push('PC');
 
   if (platforms.length === 0) {
     platforms.push('Xbox One', 'Xbox Series X|S');

@@ -37,6 +37,7 @@ import {
   isExtendedCatalogGameId,
   normalizeCatalogTitle,
   searchResultToGame,
+  XboxInterestRank,
 } from './services/extendedCatalogService';
 import { subscribeReviews } from './services/reviewService';
 import { dealToGame } from './services/xboxDealsService';
@@ -91,6 +92,8 @@ export function App() {
   const [games, setGames] = useState<Game[]>([]);
   const [extendedGames, setExtendedGames] = useState<Game[]>([]);
   const [extendedMetaMap, setExtendedMetaMap] = useState<Record<string, GameOfficialMeta>>({});
+  const [xboxRankById, setXboxRankById] = useState<Record<string, XboxInterestRank>>({});
+  const [xboxRankByTitle, setXboxRankByTitle] = useState<Record<string, XboxInterestRank>>({});
   const [verifiedExtendedPrices, setVerifiedExtendedPrices] = useState<
     Record<
       string,
@@ -330,6 +333,8 @@ export function App() {
       if (loaded.games.length > 0) {
         setExtendedGames(loaded.games);
         setExtendedMetaMap(loaded.metaByXboxId);
+        setXboxRankById(loaded.rankByXboxId);
+        setXboxRankByTitle(loaded.rankByNormTitle);
       }
     });
     return () => {
@@ -622,15 +627,7 @@ export function App() {
 
   const handleSelectPlatform = useCallback((nextPlatform: PlatformFilter) => {
     setSelectedPlatform(nextPlatform);
-    if (nextPlatform === 'deals') {
-      setSortBy('discount-desc');
-    } else if (nextPlatform === 'featured') {
-      setSortBy('rating-desc');
-    } else if (nextPlatform === 'gift') {
-      setSortBy('price-asc');
-    } else {
-      setSortBy('featured');
-    }
+    setSortBy('featured');
   }, []);
 
   const handleResetFilters = useCallback(() => {
@@ -689,6 +686,21 @@ export function App() {
       return meta?.avgRating ?? 0;
     };
 
+    const getXboxRank = (game: Game): number => {
+      const xid = game.xboxProductId?.trim().toUpperCase() ?? '';
+      const rankEntry =
+        (xid ? xboxRankById[xid] : undefined) ??
+        xboxRankByTitle[normalizeCatalogTitle(game.name)];
+      if (!rankEntry) return Number.POSITIVE_INFINITY;
+      if (selectedPlatform === 'deals') {
+        if (typeof rankEntry.dealsRank === 'number' && rankEntry.dealsRank > 0) {
+          return rankEntry.dealsRank;
+        }
+        return 50_000 + rankEntry.interestRank;
+      }
+      return rankEntry.interestRank;
+    };
+
     const getInterestScore = (
       entry: (typeof resolvedEntries)[number],
       meta?: GameOfficialMeta
@@ -699,8 +711,6 @@ export function App() {
       let score = 0;
       if (g.available) score += 1_000_000;
       if (g.featured) score += 220_000;
-      // Keep curated Firestore catalog ahead of extended CDN tail when sorting by default relevance
-      if (!isExtendedCatalogGameId(g.id)) score += 60_000;
       if (rating >= 4.0) score += 45_000;
       score += rating * 12_000;
       score += Math.log10(Math.max(1, ratingCount)) * 12_000;
@@ -777,6 +787,13 @@ export function App() {
       const metaB = getEntryMeta(b.resolvedGame).meta;
       switch (sortBy) {
         case 'featured': {
+          // Match Xbox.com official "Interés" order: available first, then official Xbox rank ASC
+          if (a.resolvedGame.available !== b.resolvedGame.available) {
+            return a.resolvedGame.available ? -1 : 1;
+          }
+          const rankA = getXboxRank(a.resolvedGame);
+          const rankB = getXboxRank(b.resolvedGame);
+          if (rankA !== rankB) return rankA - rankB;
           const diff = getInterestScore(b, metaB) - getInterestScore(a, metaA);
           if (diff !== 0) return diff;
           return b.resolvedGame.createdAt - a.resolvedGame.createdAt;
@@ -815,6 +832,8 @@ export function App() {
     sortBy,
     giftGameIds,
     mergedMetaMap,
+    xboxRankById,
+    xboxRankByTitle,
     livePrices,
     reviewsByGameId,
   ]);

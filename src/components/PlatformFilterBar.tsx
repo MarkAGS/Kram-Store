@@ -163,7 +163,7 @@ export function PlatformFilterBar({
               aria-label="Ordenar juegos"
               className="rounded-xl border border-white/10 bg-[#13181F] px-3 py-1.5 text-xs font-medium text-slate-200 focus:border-emerald-500/60 focus:outline-none sm:py-2 sm:text-sm"
             >
-              <option value="featured">Destacados / Interés</option>
+              <option value="featured">Por Interés (Xbox)</option>
               <option value="discount-desc">Mayor descuento (-%)</option>
               <option value="rating-desc">Mejor valorados (★)</option>
               <option value="price-asc">Menor precio</option>

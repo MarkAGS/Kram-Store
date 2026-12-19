@@ -12,11 +12,11 @@ const GIFT_DB_PATH = path.resolve('src/data/xboxGiftDatabase.json');
 const MAX_EXTENDED_GAMES = 2200;
 
 // Channels queried via Xbox's official paginated Browse API (x-ms-api-version: 1.1)
+// Returned order from Emerald API IS Xbox.com's official "Interés" (relevance/interest) sort!
 const EMERALD_CHANNELS = [
-  { id: 'DynamicChannel.GameDeals', maxPages: 95, weightKey: 'deals' },
-  { id: 'DynamicChannel.TopPaidGames', maxPages: 25, weightKey: 'topPaid' },
-  { id: 'DynamicChannel.MostPlayedGames', maxPages: 20, weightKey: 'mostPlayed' },
-  { id: 'DynamicChannel.BestRatedGames', maxPages: 20, weightKey: 'bestRated' },
+  { id: 'DynamicChannel.GameDeals', maxPages: 60, weightKey: 'deals' },
+  { id: 'DynamicChannel.TopPaidGames', maxPages: 28, weightKey: 'topPaid' },
+  { id: 'DynamicChannel.BestRatedGames', maxPages: 16, weightKey: 'bestRated' },
   { id: 'DynamicChannel.NewGames', maxPages: 16, weightKey: 'newGames' },
 ];
 
@@ -245,23 +245,32 @@ async function main() {
   console.log('[Extended Catalog] Harvesting paginated Xbox TR channels via Emerald API...');
 
   const candidateFlags = new Map();
-  const markCandidate = (id, weightKey) => {
+  const markCandidate = (id, weightKey, position = 0) => {
     let entry = candidateFlags.get(id);
     if (!entry) {
       entry = {
         deals: false,
         topPaid: false,
-        mostPlayed: false,
         bestRated: false,
         newGames: false,
         reserve: false,
+        dealsPos: 0,
+        topPaidPos: 0,
+        newGamesPos: 0,
+        bestRatedPos: 0,
       };
       candidateFlags.set(id, entry);
     }
     entry[weightKey] = true;
+    if (position > 0) {
+      const posField = `${weightKey}Pos`;
+      if (posField in entry && (entry[posField] === 0 || position < entry[posField])) {
+        entry[posField] = position;
+      }
+    }
   };
 
-  // Harvest all 5 Emerald channels concurrently
+  // Harvest all Emerald channels concurrently, preserving exact 1-based "Interés" positions
   const channelResults = await Promise.all(
     EMERALD_CHANNELS.map(async (ch) => ({
       weightKey: ch.weightKey,
@@ -270,15 +279,15 @@ async function main() {
   );
 
   for (const { weightKey, ids } of channelResults) {
-    for (const id of ids) {
-      markCandidate(id, weightKey);
-    }
+    ids.forEach((id, idx) => {
+      markCandidate(id, weightKey, idx + 1);
+    });
   }
 
   // Also include previously verified reserve pool IDs
   const reserveIds = readGiftReserveIds();
   for (const id of reserveIds) {
-    markCandidate(id, 'reserve');
+    markCandidate(id, 'reserve', 0);
   }
 
   const allCandidateIds = Array.from(candidateFlags.keys());
@@ -344,11 +353,26 @@ async function main() {
         : 0;
 
     const flags = candidateFlags.get(id);
+    // Compute official Xbox "Interés" composite rank (lower = higher on xbox.com)
+    // Primary channels: GameDeals (Interés) & TopPaidGames (Interés)
+    const primaryRank = Math.min(
+      flags.dealsPos > 0 ? flags.dealsPos : Infinity,
+      flags.topPaidPos > 0 ? flags.topPaidPos : Infinity
+    );
+    const secondaryRank = Math.min(
+      flags.newGamesPos > 0 ? 2000 + flags.newGamesPos : Infinity,
+      flags.bestRatedPos > 0 ? 3000 + flags.bestRatedPos : Infinity
+    );
+    const rawXboxRank = Number.isFinite(primaryRank)
+      ? primaryRank - (flags.dealsPos > 0 && flags.topPaidPos > 0 ? 0.25 : 0)
+      : Number.isFinite(secondaryRank)
+        ? secondaryRank
+        : 10000;
+
     const popularityScore =
       ratingCount +
       avgRating * 800 +
       (flags.topPaid ? 40000 : 0) +
-      (flags.mostPlayed ? 32000 : 0) +
       (flags.deals ? 16000 : 0) +
       (flags.bestRated ? 12000 : 0) +
       (flags.newGames ? 8000 : 0) +
@@ -367,13 +391,18 @@ async function main() {
       ox: optimizedXs ? 1 : 0,
       r: avgRating,
       rc: ratingCount,
+      dealsPos: flags.dealsPos,
+      rawXboxRank,
       discountPct,
       popularityScore,
     });
   }
 
-  // Sort by popularity & relevance first, then deduplicate exact normalized titles
-  verified.sort((a, b) => b.popularityScore - a.popularityScore);
+  // Sort strictly by official Xbox "Interés" rank ASC, breaking ties by popularityScore DESC
+  verified.sort((a, b) => {
+    if (a.rawXboxRank !== b.rawXboxRank) return a.rawXboxRank - b.rawXboxRank;
+    return b.popularityScore - a.popularityScore;
+  });
 
   const seenTitles = new Set();
   const deduped = [];
@@ -384,7 +413,16 @@ async function main() {
     if (deduped.length >= MAX_EXTENDED_GAMES) break;
   }
 
-  const compactItems = deduped.map((g) => {
+  // Assign compact 1-based deals rank among deduplicated items in GameDeals order
+  const dealsSorted = deduped
+    .filter((g) => g.dealsPos > 0)
+    .sort((a, b) => a.dealsPos - b.dealsPos);
+  const compactDealsRank = new Map();
+  dealsSorted.forEach((g, idx) => {
+    compactDealsRank.set(g.id, idx + 1);
+  });
+
+  const compactItems = deduped.map((g, idx) => {
     const out = {
       id: g.id,
       n: g.n,
@@ -393,7 +431,10 @@ async function main() {
       m: g.m,
       u: g.u,
       pl: g.pl,
+      ir: idx + 1,
     };
+    const dr = compactDealsRank.get(g.id);
+    if (dr) out.dr = dr;
     if (g.ox) out.ox = 1;
     if (g.r > 0) out.r = g.r;
     if (g.rc > 0) out.rc = g.rc;

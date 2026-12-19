@@ -14,9 +14,16 @@ interface CompactExtendedCatalogItem {
   m: number;
   u: number;
   pl?: CompatiblePlatform[];
+  ir?: number;
+  dr?: number;
   ox?: number;
   r?: number;
   rc?: number;
+}
+
+export interface XboxInterestRank {
+  interestRank: number;
+  dealsRank?: number;
 }
 
 interface ExtendedCatalogPayload {
@@ -29,6 +36,8 @@ export interface LoadedExtendedCatalog {
   generatedAt: string;
   games: Game[];
   metaByXboxId: Record<string, GameOfficialMeta>;
+  rankByXboxId: Record<string, XboxInterestRank>;
+  rankByNormTitle: Record<string, XboxInterestRank>;
 }
 
 export function isExtendedCatalogGameId(gameId: string): boolean {
@@ -58,11 +67,23 @@ export function fetchExtendedXboxCatalog(
     try {
       const res = await fetch('/data/xbox-catalog.json');
       if (!res.ok) {
-        return { generatedAt: '', games: [], metaByXboxId: {} };
+        return {
+          generatedAt: '',
+          games: [],
+          metaByXboxId: {},
+          rankByXboxId: {},
+          rankByNormTitle: {},
+        };
       }
       const contentType = res.headers.get('content-type') || '';
       if (!contentType.includes('application/json')) {
-        return { generatedAt: '', games: [], metaByXboxId: {} };
+        return {
+          generatedAt: '',
+          games: [],
+          metaByXboxId: {},
+          rankByXboxId: {},
+          rankByNormTitle: {},
+        };
       }
 
       const payload = (await res.json()) as ExtendedCatalogPayload;
@@ -71,6 +92,8 @@ export function fetchExtendedXboxCatalog(
 
       const games: Game[] = [];
       const metaByXboxId: Record<string, GameOfficialMeta> = {};
+      const rankByXboxId: Record<string, XboxInterestRank> = {};
+      const rankByNormTitle: Record<string, XboxInterestRank> = {};
 
       for (let idx = 0; idx < rawItems.length; idx++) {
         const item = rawItems[idx];
@@ -81,6 +104,16 @@ export function fetchExtendedXboxCatalog(
           Array.isArray(item.pl) && item.pl.length > 0
             ? item.pl
             : (['Xbox One', 'Xbox Series X|S'] as CompatiblePlatform[]);
+
+        const rankEntry: XboxInterestRank = {
+          interestRank: typeof item.ir === 'number' && item.ir > 0 ? item.ir : idx + 1,
+          ...(typeof item.dr === 'number' && item.dr > 0 ? { dealsRank: item.dr } : {}),
+        };
+        rankByXboxId[xid] = rankEntry;
+        const norm = normalizeCatalogTitle(item.n);
+        if (norm && !rankByNormTitle[norm]) {
+          rankByNormTitle[norm] = rankEntry;
+        }
 
         games.push({
           id: `${EXTENDED_GAME_ID_PREFIX}${xid}`,
@@ -116,9 +149,17 @@ export function fetchExtendedXboxCatalog(
         generatedAt: typeof payload.generatedAt === 'string' ? payload.generatedAt : '',
         games,
         metaByXboxId,
+        rankByXboxId,
+        rankByNormTitle,
       };
     } catch {
-      return { generatedAt: '', games: [], metaByXboxId: {} };
+      return {
+        generatedAt: '',
+        games: [],
+        metaByXboxId: {},
+        rankByXboxId: {},
+        rankByNormTitle: {},
+      };
     }
   })();
 
