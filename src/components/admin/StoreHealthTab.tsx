@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
+  Cloud,
   Flame,
   Image as ImageIcon,
   Play,
@@ -19,23 +20,27 @@ import {
   DetectedPromoItem,
   fetchLatestStoreHealth,
   StoreHealthReport,
-  triggerLocalStoreMaintenance,
+  triggerStoreMaintenance,
 } from '../../services/storeHealthService';
-import { StoreSettings } from '../../types/catalog';
+import { Game, StoreSettings } from '../../types/catalog';
 import { formatLocalPrice, formatUsd } from '../../utils/formatters';
 import { getCoverPlatformBadge } from '../../utils/platformCompatibility';
 import { calculateGamePricing } from '../../utils/pricingEngine';
 
 interface StoreHealthTabProps {
+  rawGames: Game[];
   existingXboxIds: Set<string>;
   rawSettings: StoreSettings;
   effectiveSettings: StoreSettings;
+  isFirebaseConfigured?: boolean;
 }
 
 export function StoreHealthTab({
+  rawGames,
   existingXboxIds,
   rawSettings,
   effectiveSettings,
+  isFirebaseConfigured = false,
 }: StoreHealthTabProps) {
   const [report, setReport] = useState<StoreHealthReport | null>(null);
   const [loading, setLoading] = useState(true);
@@ -44,6 +49,10 @@ export function StoreHealthTab({
   const [autoAddPromos, setAutoAddPromos] = useState(false);
   const [importingId, setImportingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [cloudWarning, setCloudWarning] = useState<string | null>(null);
+
+  const isDevLocal = import.meta.env.DEV;
 
   useEffect(() => {
     let active = true;
@@ -61,13 +70,40 @@ export function StoreHealthTab({
 
   const handleRunEngine = async () => {
     setError(null);
+    setNotice(null);
+    setCloudWarning(null);
     setRunning(true);
     try {
-      const next = await triggerLocalStoreMaintenance({
+      const result = await triggerStoreMaintenance({
         applyUpdates,
         autoAddPromos,
+        catalogGames: rawGames,
+        rawSettings,
       });
-      setReport(next);
+      setReport(result.report);
+
+      const parts: string[] = [];
+      if (result.appliedToCloudCount > 0) {
+        parts.push(
+          `${result.appliedToCloudCount} juego${result.appliedToCloudCount === 1 ? '' : 's'} sincronizado${result.appliedToCloudCount === 1 ? '' : 's'} en ${isFirebaseConfigured ? 'Firestore' : 'catálogo local'}`
+        );
+      } else if (applyUpdates) {
+        parts.push('todos los precios y plataformas ya estaban al día');
+      }
+      if (result.importedToCloudCount > 0) {
+        parts.push(
+          `${result.importedToCloudCount} promo${result.importedToCloudCount === 1 ? '' : 's'} nueva${result.importedToCloudCount === 1 ? '' : 's'} agregada${result.importedToCloudCount === 1 ? '' : 's'}`
+        );
+      }
+      if (result.report.summary.appliedToLocalFiles) {
+        parts.push('archivos JSON locales actualizados');
+      }
+      if (parts.length > 0) {
+        setNotice(`Verificación completada: ${parts.join(' · ')}.`);
+      }
+      if (result.cloudError) {
+        setCloudWarning(result.cloudError);
+      }
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Error al ejecutar la verificación de la tienda.'
@@ -131,6 +167,18 @@ export function StoreHealthTab({
 
   const StatusIcon = statusMeta.Icon;
 
+  const applyLabel = isDevLocal
+    ? isFirebaseConfigured
+      ? 'Sincronizar precios y plataformas en Firestore y archivos locales'
+      : 'Actualizar precios y plataformas en los archivos locales'
+    : 'Sincronizar precios y plataformas actualizados en Firestore';
+
+  const autoAddLabel = isDevLocal
+    ? isFirebaseConfigured
+      ? 'Auto-agregar nuevas promociones al catálogo (Firestore + local)'
+      : 'Auto-agregar nuevas promociones al catálogo base local'
+    : 'Auto-agregar nuevas promociones detectadas al catálogo en Firestore';
+
   return (
     <div className="space-y-5">
       {/* Control Banner */}
@@ -150,17 +198,33 @@ export function StoreHealthTab({
                   <span>{statusMeta.label}</span>
                 </span>
               )}
+              {report?.summary.executionMode && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300">
+                  <Cloud className="h-3 w-3" />
+                  <span>
+                    {report.summary.executionMode === 'cloud' ? 'Nube · Vercel' : 'Servidor Local'}
+                  </span>
+                </span>
+              )}
             </div>
             <p className="text-xs text-slate-400">
-              Verifica precios reales en Microsoft Store (TR + USA), detecta nuevas promociones, comprueba carátulas y valida las APIs de BCV y Binance P2P.
+              Verifica precios reales en Microsoft Store (TR + USA) de tu catálogo activo, detecta nuevas promociones, comprueba carátulas y valida las APIs de BCV y Binance P2P.
             </p>
             {report && (
-              <div className="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
-                <Clock className="h-3.5 w-3.5 text-emerald-400" />
-                <span>
-                  Última verificación: {formatBcvUpdatedTime(report.ranAt)} (
-                  {(report.durationMs / 1000).toFixed(1)}s)
+              <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400">
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>
+                    Última verificación: {formatBcvUpdatedTime(report.ranAt)} (
+                    {(report.durationMs / 1000).toFixed(1)}s)
+                  </span>
                 </span>
+                {typeof report.summary.appliedToCloudCount === 'number' &&
+                  report.summary.appliedToCloudCount > 0 && (
+                    <span className="text-emerald-300">
+                      · {report.summary.appliedToCloudCount} actualizados en Firestore
+                    </span>
+                  )}
               </div>
             )}
           </div>
@@ -188,7 +252,7 @@ export function StoreHealthTab({
               onChange={(e) => setApplyUpdates(e.target.checked)}
               className="h-4 w-4 rounded accent-[#107C10]"
             />
-            <span>Actualizar precios y plataformas en los archivos locales</span>
+            <span>{applyLabel}</span>
           </label>
           <label className="inline-flex cursor-pointer items-center gap-2">
             <input
@@ -198,9 +262,21 @@ export function StoreHealthTab({
               onChange={(e) => setAutoAddPromos(e.target.checked)}
               className="h-4 w-4 rounded accent-amber-500 disabled:opacity-40"
             />
-            <span>Auto-agregar nuevas promociones al catálogo base local</span>
+            <span>{autoAddLabel}</span>
           </label>
         </div>
+
+        {notice && (
+          <div className="mt-3 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-300">
+            {notice}
+          </div>
+        )}
+
+        {cloudWarning && (
+          <div className="mt-3 rounded-xl border border-amber-400/35 bg-amber-500/10 px-3.5 py-2.5 text-xs font-medium text-amber-200">
+            {cloudWarning}
+          </div>
+        )}
 
         {error && (
           <div className="mt-3 rounded-xl border border-red-500/35 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-300">
@@ -366,7 +442,9 @@ export function StoreHealthTab({
                             <span className="rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-bold text-sky-300">
                               {promo.region}
                             </span>
-                            <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${badge.badgeClass}`}>
+                            <span
+                              className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${badge.badgeClass}`}
+                            >
                               {badge.label}
                             </span>
                           </div>
@@ -418,14 +496,17 @@ export function StoreHealthTab({
       <div className="rounded-2xl border border-white/[0.08] bg-[#13181F] p-5 text-xs text-slate-300">
         <div className="flex items-center gap-2 font-display text-sm font-bold text-white">
           <Terminal className="h-4 w-4 text-emerald-400" />
-          <span>Automatización lista (Local + GitHub Actions cada 6 horas)</span>
+          <span>Modos de ejecución y automatización</span>
         </div>
         <ul className="mt-2 list-inside list-disc space-y-1 text-slate-400">
           <li>
-            <strong>Prueba local desde terminal:</strong> <code>npm run verify:store</code> (solo audita) o <code>npm run sync:store</code> (audita y actualiza archivos).
+            <strong>En vivo desde Vercel (Nube):</strong> Protegido con tu sesión de administrador de Firebase. Audita tu catálogo actual en tiempo real, sincroniza precios y plataformas directo en Firestore y guarda el reporte en <code>system/health</code>.
           </li>
           <li>
-            <strong>Automático en GitHub Actions:</strong> Archivo <code>.github/workflows/store-auto-sync.yml</code> configurado con cron cada 6 horas (compatible con Vercel Hobby sin límites). Se activará automáticamente cuando decidas subir el repositorio.
+            <strong>Prueba local desde terminal:</strong> <code>npm run verify:store</code> (solo audita) o <code>npm run sync:store</code> (audita y actualiza los JSON base del repositorio).
+          </li>
+          <li>
+            <strong>Automático en GitHub Actions:</strong> Archivo <code>.github/workflows/store-auto-sync.yml</code> configurado con cron cada 6 horas.
           </li>
         </ul>
       </div>

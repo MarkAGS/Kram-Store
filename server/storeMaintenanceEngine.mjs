@@ -1,10 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   extractBestCoverUrl,
   extractPurchasePrice,
   extractXboxCompatibility,
 } from './xboxStoreProxy.mjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const EXCLUDED_KEYWORDS = [
   'soundtrack',
@@ -52,6 +56,9 @@ const EXCLUDED_KEYWORDS = [
   'puntos ',
 ];
 
+const VALID_XBOX_ID_RE = /^[A-Z0-9]{10,20}$/;
+const MAX_CATALOG_ITEMS = 1500;
+
 function normalizeTitle(str) {
   return String(str || '')
     .toLowerCase()
@@ -81,6 +88,83 @@ function cleanSummary(shortDesc, fullDesc) {
   return `${(lastSpace > 180 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
 }
 
+function resolveProjectRoot(rootDir) {
+  const candidates = [rootDir, process.cwd(), path.resolve(__dirname, '..')].filter(Boolean);
+  for (const dir of candidates) {
+    if (fs.existsSync(path.resolve(dir, 'src/data/xboxTurkeyPrices.json'))) {
+      return dir;
+    }
+  }
+  return rootDir || process.cwd();
+}
+
+function readJsonIfExists(filePath, fallback) {
+  try {
+    if (!fs.existsSync(filePath)) return fallback;
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch {
+    return fallback;
+  }
+}
+
+function isSafeRemoteUrl(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+    const host = parsed.hostname.toLowerCase();
+    if (
+      !host ||
+      host === 'localhost' ||
+      host === '0.0.0.0' ||
+      host === '::1' ||
+      host.endsWith('.local') ||
+      host.endsWith('.internal') ||
+      /^127\./.test(host) ||
+      /^10\./.test(host) ||
+      /^169\.254\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
+      /^fc00:|^fd00:|^fe80:/i.test(host)
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function samePlatformList(a, b) {
+  const left = Array.isArray(a) ? [...a].sort() : [];
+  const right = Array.isArray(b) ? [...b].sort() : [];
+  if (left.length !== right.length) return false;
+  return left.every((val, i) => val === right[i]);
+}
+
+function sanitizeCatalogItems(rawItems) {
+  if (!Array.isArray(rawItems) || rawItems.length === 0) return [];
+  const clean = [];
+  for (const raw of rawItems.slice(0, MAX_CATALOG_ITEMS)) {
+    if (!raw || typeof raw !== 'object') continue;
+    const xboxProductId = String(raw.xboxProductId || '').trim().toUpperCase();
+    clean.push({
+      id: String(raw.id || '').trim().slice(0, 120),
+      xboxProductId: VALID_XBOX_ID_RE.test(xboxProductId) ? xboxProductId : '',
+      name: String(raw.name || '').trim().slice(0, 160),
+      priceTry: Number.isFinite(Number(raw.priceTry)) ? Math.max(0, Number(raw.priceTry)) : 0,
+      msrpTry: Number.isFinite(Number(raw.msrpTry)) ? Math.max(0, Number(raw.msrpTry)) : 0,
+      refPriceUsd: Number.isFinite(Number(raw.refPriceUsd))
+        ? Math.max(0, Number(raw.refPriceUsd))
+        : 0,
+      coverUrl: String(raw.coverUrl || '').trim().slice(0, 600),
+      compatiblePlatforms: Array.isArray(raw.compatiblePlatforms)
+        ? raw.compatiblePlatforms.filter((p) => typeof p === 'string').slice(0, 4)
+        : [],
+    });
+  }
+  return clean;
+}
+
 async function runWithConcurrency(items, concurrency, worker) {
   let index = 0;
   const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
@@ -94,6 +178,7 @@ async function runWithConcurrency(items, concurrency, worker) {
 
 async function fetchDisplayCatalogAll(bigIds, market) {
   const map = new Map();
+  if (!bigIds.length) return map;
   const chunks = [];
   for (let i = 0; i < bigIds.length; i += 20) {
     chunks.push(bigIds.slice(i, i + 20));
@@ -118,16 +203,24 @@ async function fetchDisplayCatalogAll(bigIds, market) {
 
 async function fetchDealIdsFromPage(url) {
   try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(url, {
       cache: 'no-store',
+      signal: controller.signal,
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
       },
     });
+    clearTimeout(timer);
     if (!res.ok) return [];
     const html = await res.text();
     return Array.from(
-      new Set((html.match(/\b(9[A-Z0-9]{11}|B[A-Z0-9]{11}|C[A-Z0-9]{11})\b/g) || []).map((x) => x.toUpperCase()))
+      new Set(
+        (html.match(/\b(9[A-Z0-9]{11}|B[A-Z0-9]{11}|C[A-Z0-9]{11})\b/g) || []).map((x) =>
+          x.toUpperCase()
+        )
+      )
     );
   } catch {
     return [];
@@ -143,9 +236,13 @@ async function checkExchangeApis() {
   await Promise.all([
     (async () => {
       try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6000);
         const r = await fetch('https://ve.dolarapi.com/v1/dolares/oficial', {
           cache: 'no-store',
+          signal: controller.signal,
         });
+        clearTimeout(timer);
         if (r.ok) {
           const d = await r.json();
           const val = Number(d?.promedio ?? 0);
@@ -160,9 +257,13 @@ async function checkExchangeApis() {
     })(),
     (async () => {
       try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6000);
         const r = await fetch('https://criptoya.com/api/binancep2p/usdt/ves/0.1', {
           cache: 'no-store',
+          signal: controller.signal,
         });
+        clearTimeout(timer);
         if (r.ok) {
           const d = await r.json();
           const val = Number(d?.ask ?? d?.totalAsk ?? d?.bid ?? 0);
@@ -183,6 +284,7 @@ async function checkExchangeApis() {
 async function verifyCoverUrl(url) {
   if (!url) return false;
   if (!/^https?:\/\//i.test(url)) return true; // Local/data URL
+  if (!isSafeRemoteUrl(url)) return false;
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
@@ -197,54 +299,98 @@ async function verifyCoverUrl(url) {
   }
 }
 
-export async function runStoreMaintenance({
+export async function runStoreMaintenanceDetailed({
   applyUpdates = false,
   autoAddPromos = false,
   verifyCovers = true,
+  persistLocalFiles = process.env.VERCEL !== '1',
+  catalogItems = null,
   rootDir = process.cwd(),
 } = {}) {
   const startedAt = Date.now();
-  const basePricesPath = path.resolve(rootDir, 'src/data/xboxTurkeyPrices.json');
-  const expPath = path.resolve(rootDir, 'src/data/xboxPublicExpansion.json');
-  const metaPath = path.resolve(rootDir, 'src/data/xboxGameMeta.json');
-  const reportPath = path.resolve(rootDir, 'src/data/storeHealthReport.json');
+  const canPersistLocal = Boolean(persistLocalFiles) && process.env.VERCEL !== '1';
+  const resolvedRoot = resolveProjectRoot(rootDir);
 
-  const basePricesJson = JSON.parse(fs.readFileSync(basePricesPath, 'utf8'));
-  const expJson = JSON.parse(fs.readFileSync(expPath, 'utf8'));
-  const metaJson = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+  const basePricesPath = path.resolve(resolvedRoot, 'src/data/xboxTurkeyPrices.json');
+  const expPath = path.resolve(resolvedRoot, 'src/data/xboxPublicExpansion.json');
+  const metaPath = path.resolve(resolvedRoot, 'src/data/xboxGameMeta.json');
+  const reportPath = path.resolve(resolvedRoot, 'src/data/storeHealthReport.json');
+
+  const liveCatalog = sanitizeCatalogItems(catalogItems);
+  const usingLiveCatalog = liveCatalog.length > 0;
+
+  let basePricesJson = null;
+  let expJson = null;
+  let metaJson = null;
+
+  if (!usingLiveCatalog || (canPersistLocal && applyUpdates)) {
+    basePricesJson = readJsonIfExists(basePricesPath, { items: {} });
+    expJson = readJsonIfExists(expPath, { items: [] });
+    metaJson = readJsonIfExists(metaPath, {});
+  }
 
   const existingIds = new Set();
   const existingTitles = new Set();
   const coverChecks = [];
 
-  for (const [slug, item] of Object.entries(basePricesJson.items || {})) {
-    if (item?.xboxProductId) {
-      existingIds.add(String(item.xboxProductId).toUpperCase());
+  if (usingLiveCatalog) {
+    for (const item of liveCatalog) {
+      if (item.xboxProductId) {
+        existingIds.add(item.xboxProductId);
+      }
+      if (item.name) {
+        existingTitles.add(normalizeTitle(item.name));
+      }
+      if (item.coverUrl && /^https?:\/\//i.test(item.coverUrl)) {
+        coverChecks.push({
+          id: item.xboxProductId || item.id,
+          name: item.name || item.xboxProductId || item.id,
+          coverUrl: item.coverUrl,
+        });
+      }
     }
-    if (item?.matchedTitle) {
-      existingTitles.add(normalizeTitle(item.matchedTitle));
+  } else {
+    for (const [slug, item] of Object.entries(basePricesJson?.items || {})) {
+      if (item?.xboxProductId) {
+        existingIds.add(String(item.xboxProductId).toUpperCase());
+      }
+      if (item?.matchedTitle) {
+        existingTitles.add(normalizeTitle(item.matchedTitle));
+      }
+      if (slug) existingTitles.add(normalizeTitle(slug.replace(/-/g, ' ')));
     }
-    if (slug) existingTitles.add(normalizeTitle(slug.replace(/-/g, ' ')));
+    for (const item of expJson?.items || []) {
+      if (item?.xboxProductId) {
+        existingIds.add(String(item.xboxProductId).toUpperCase());
+      }
+      if (item?.name) {
+        existingTitles.add(normalizeTitle(item.name));
+      }
+      if (item?.coverUrl) {
+        coverChecks.push({ id: item.xboxProductId, name: item.name, coverUrl: item.coverUrl });
+      }
+    }
   }
-  for (const item of expJson.items || []) {
-    if (item?.xboxProductId) {
-      existingIds.add(String(item.xboxProductId).toUpperCase());
+
+  // When running locally with liveCatalog + applyUpdates, also fetch any local seed IDs we need to keep in sync
+  const localIdsToFetch = new Set(existingIds);
+  if (usingLiveCatalog && canPersistLocal && applyUpdates) {
+    for (const item of Object.values(basePricesJson?.items || {})) {
+      if (item?.xboxProductId) localIdsToFetch.add(String(item.xboxProductId).toUpperCase());
     }
-    if (item?.name) {
-      existingTitles.add(normalizeTitle(item.name));
-    }
-    if (item?.coverUrl) {
-      coverChecks.push({ id: item.xboxProductId, name: item.name, coverUrl: item.coverUrl });
+    for (const item of expJson?.items || []) {
+      if (item?.xboxProductId) localIdsToFetch.add(String(item.xboxProductId).toUpperCase());
     }
   }
 
   const allCatalogIds = Array.from(existingIds);
+  const fetchIds = Array.from(localIdsToFetch);
 
   // Run catalog sync, promo scan, and exchange API health check concurrently
   const [trCatalogMap, usCatalogMap, trDealsA, usDealsA, trDealsB, usDealsB, ratesHealth] =
     await Promise.all([
-      fetchDisplayCatalogAll(allCatalogIds, 'TR'),
-      fetchDisplayCatalogAll(allCatalogIds, 'US'),
+      fetchDisplayCatalogAll(fetchIds, 'TR'),
+      fetchDisplayCatalogAll(fetchIds, 'US'),
       fetchDealIdsFromPage('https://www.xbox.com/tr-TR/games/browse/DynamicChannel.GameDeals'),
       fetchDealIdsFromPage('https://www.xbox.com/en-US/games/browse/DynamicChannel.GameDeals'),
       fetchDealIdsFromPage(
@@ -257,100 +403,166 @@ export async function runStoreMaintenance({
     ]);
 
   const alerts = [];
+  const priceUpdates = [];
   let syncedPrices = 0;
   let priceChanges = 0;
   let activeOffers = 0;
   let unavailableInTr = 0;
 
-  // 1. Update & verify base curated catalog items
-  for (const [slug, item] of Object.entries(basePricesJson.items || {})) {
-    const id = String(item?.xboxProductId || '').toUpperCase();
-    if (!id) continue;
-    const trProd = trCatalogMap.get(id);
-    const usProd = usCatalogMap.get(id);
-    const trPr = extractPurchasePrice(trProd);
-    const usPr = extractPurchasePrice(usProd);
+  if (usingLiveCatalog) {
+    for (const item of liveCatalog) {
+      const id = item.xboxProductId;
+      if (!id) continue;
 
-    if (!trPr || trPr.current <= 0) {
-      unavailableInTr += 1;
-      alerts.push({
-        severity: 'warning',
-        category: 'pricing',
-        title: `Sin precio activo en TR: ${item.matchedTitle || slug}`,
-        detail: `ID ${id} no devolvió precio comprable en Microsoft Store Turquía.`,
-      });
-      continue;
-    }
+      const trProd = trCatalogMap.get(id);
+      const usProd = usCatalogMap.get(id);
+      const trPr = extractPurchasePrice(trProd);
+      const usPr = extractPurchasePrice(usProd);
 
-    syncedPrices += 1;
-    if (trPr.msrp > trPr.current && ((trPr.msrp - trPr.current) / trPr.msrp) * 100 >= 10) {
-      activeOffers += 1;
-    }
+      if (!trPr || trPr.current <= 0) {
+        unavailableInTr += 1;
+        if (alerts.length < 30) {
+          alerts.push({
+            severity: 'warning',
+            category: 'pricing',
+            title: `Sin precio activo en TR: ${item.name || id}`,
+            detail: `ID ${id} no devolvió precio comprable en Microsoft Store Turquía.`,
+          });
+        }
+        continue;
+      }
 
-    if (
-      Math.abs((item.priceTry || 0) - trPr.current) >= 0.5 ||
-      Math.abs((item.msrpTry || 0) - trPr.msrp) >= 0.5
-    ) {
-      priceChanges += 1;
-    }
+      syncedPrices += 1;
+      if (trPr.msrp > trPr.current && ((trPr.msrp - trPr.current) / trPr.msrp) * 100 >= 10) {
+        activeOffers += 1;
+      }
 
-    if (applyUpdates) {
-      item.priceTry = trPr.current;
-      item.msrpTry = trPr.msrp;
-      if (usPr && usPr.current > 0) item.refPriceUsd = usPr.current;
-    }
+      if (
+        Math.abs((item.priceTry || 0) - trPr.current) >= 0.5 ||
+        Math.abs((item.msrpTry || 0) - trPr.msrp) >= 0.5
+      ) {
+        priceChanges += 1;
+      }
 
-    const { compatiblePlatforms, optimizedXs } = extractXboxCompatibility(trProd || usProd);
-    if (applyUpdates && metaJson[id]) {
-      metaJson[id].compatiblePlatforms = compatiblePlatforms;
-      metaJson[id].optimizedXs = optimizedXs;
+      const { compatiblePlatforms } = extractXboxCompatibility(trProd || usProd);
+      const nextRefUsd = usPr && usPr.current > 0 ? usPr.current : item.refPriceUsd || 0;
+
+      const needsSync =
+        Math.abs((item.priceTry || 0) - trPr.current) >= 0.01 ||
+        Math.abs((item.msrpTry || 0) - trPr.msrp) >= 0.01 ||
+        (usPr && usPr.current > 0 && Math.abs((item.refPriceUsd || 0) - usPr.current) >= 0.01) ||
+        (compatiblePlatforms.length > 0 &&
+          !samePlatformList(item.compatiblePlatforms, compatiblePlatforms));
+
+      if (item.id && needsSync) {
+        priceUpdates.push({
+          gameId: item.id,
+          xboxProductId: id,
+          priceTry: trPr.current,
+          msrpTry: trPr.msrp,
+          refPriceUsd: nextRefUsd,
+          compatiblePlatforms,
+        });
+      }
     }
   }
 
-  // 2. Update & verify expansion catalog items
-  for (const item of expJson.items || []) {
-    const id = String(item?.xboxProductId || '').toUpperCase();
-    if (!id) continue;
-    const trProd = trCatalogMap.get(id);
-    const usProd = usCatalogMap.get(id);
-    const trPr = extractPurchasePrice(trProd);
-    const usPr = extractPurchasePrice(usProd);
+  // Update & (when not using live catalog) audit base + expansion local JSON files
+  if (!usingLiveCatalog || (canPersistLocal && applyUpdates)) {
+    for (const [slug, item] of Object.entries(basePricesJson?.items || {})) {
+      const id = String(item?.xboxProductId || '').toUpperCase();
+      if (!id) continue;
+      const trProd = trCatalogMap.get(id);
+      const usProd = usCatalogMap.get(id);
+      const trPr = extractPurchasePrice(trProd);
+      const usPr = extractPurchasePrice(usProd);
 
-    if (!trPr || trPr.current <= 0) {
-      unavailableInTr += 1;
-      if (alerts.length < 30) {
-        alerts.push({
-          severity: 'warning',
-          category: 'pricing',
-          title: `Sin precio activo en TR: ${item.name}`,
-          detail: `ID ${id} no devolvió precio comprable en Microsoft Store Turquía.`,
-        });
+      if (!trPr || trPr.current <= 0) {
+        if (!usingLiveCatalog) {
+          unavailableInTr += 1;
+          alerts.push({
+            severity: 'warning',
+            category: 'pricing',
+            title: `Sin precio activo en TR: ${item.matchedTitle || slug}`,
+            detail: `ID ${id} no devolvió precio comprable en Microsoft Store Turquía.`,
+          });
+        }
+        continue;
       }
-      continue;
+
+      if (!usingLiveCatalog) {
+        syncedPrices += 1;
+        if (trPr.msrp > trPr.current && ((trPr.msrp - trPr.current) / trPr.msrp) * 100 >= 10) {
+          activeOffers += 1;
+        }
+        if (
+          Math.abs((item.priceTry || 0) - trPr.current) >= 0.5 ||
+          Math.abs((item.msrpTry || 0) - trPr.msrp) >= 0.5
+        ) {
+          priceChanges += 1;
+        }
+      }
+
+      if (canPersistLocal && applyUpdates) {
+        item.priceTry = trPr.current;
+        item.msrpTry = trPr.msrp;
+        if (usPr && usPr.current > 0) item.refPriceUsd = usPr.current;
+
+        const { compatiblePlatforms, optimizedXs } = extractXboxCompatibility(trProd || usProd);
+        if (metaJson?.[id]) {
+          metaJson[id].compatiblePlatforms = compatiblePlatforms;
+          metaJson[id].optimizedXs = optimizedXs;
+        }
+      }
     }
 
-    syncedPrices += 1;
-    if (trPr.msrp > trPr.current && ((trPr.msrp - trPr.current) / trPr.msrp) * 100 >= 10) {
-      activeOffers += 1;
-    }
+    for (const item of expJson?.items || []) {
+      const id = String(item?.xboxProductId || '').toUpperCase();
+      if (!id) continue;
+      const trProd = trCatalogMap.get(id);
+      const usProd = usCatalogMap.get(id);
+      const trPr = extractPurchasePrice(trProd);
+      const usPr = extractPurchasePrice(usProd);
 
-    if (
-      Math.abs((item.priceTry || 0) - trPr.current) >= 0.5 ||
-      Math.abs((item.msrpTry || 0) - trPr.msrp) >= 0.5
-    ) {
-      priceChanges += 1;
-    }
+      if (!trPr || trPr.current <= 0) {
+        if (!usingLiveCatalog) {
+          unavailableInTr += 1;
+          if (alerts.length < 30) {
+            alerts.push({
+              severity: 'warning',
+              category: 'pricing',
+              title: `Sin precio activo en TR: ${item.name}`,
+              detail: `ID ${id} no devolvió precio comprable en Microsoft Store Turquía.`,
+            });
+          }
+        }
+        continue;
+      }
 
-    if (applyUpdates) {
-      item.priceTry = trPr.current;
-      item.msrpTry = trPr.msrp;
-      if (usPr && usPr.current > 0) item.refPriceUsd = usPr.current;
-    }
+      if (!usingLiveCatalog) {
+        syncedPrices += 1;
+        if (trPr.msrp > trPr.current && ((trPr.msrp - trPr.current) / trPr.msrp) * 100 >= 10) {
+          activeOffers += 1;
+        }
+        if (
+          Math.abs((item.priceTry || 0) - trPr.current) >= 0.5 ||
+          Math.abs((item.msrpTry || 0) - trPr.msrp) >= 0.5
+        ) {
+          priceChanges += 1;
+        }
+      }
 
-    const { compatiblePlatforms, optimizedXs } = extractXboxCompatibility(trProd || usProd);
-    if (applyUpdates && metaJson[id]) {
-      metaJson[id].compatiblePlatforms = compatiblePlatforms;
-      metaJson[id].optimizedXs = optimizedXs;
+      if (canPersistLocal && applyUpdates) {
+        item.priceTry = trPr.current;
+        item.msrpTry = trPr.msrp;
+        if (usPr && usPr.current > 0) item.refPriceUsd = usPr.current;
+
+        const { compatiblePlatforms, optimizedXs } = extractXboxCompatibility(trProd || usProd);
+        if (metaJson?.[id]) {
+          metaJson[id].compatiblePlatforms = compatiblePlatforms;
+          metaJson[id].optimizedXs = optimizedXs;
+        }
+      }
     }
   }
 
@@ -445,7 +657,7 @@ export async function runStoreMaintenance({
       };
       newPromos.push(promoEntry);
 
-      if (applyUpdates && autoAddPromos) {
+      if (canPersistLocal && applyUpdates && autoAddPromos && expJson && metaJson) {
         const consoleLabel = compatiblePlatforms.includes('Xbox 360')
           ? 'Xbox 360'
           : compatiblePlatforms.includes('Xbox One') &&
@@ -523,18 +735,21 @@ export async function runStoreMaintenance({
   const nowIso = new Date().toISOString();
   const hasError = alerts.some((a) => a.severity === 'error');
   const status = hasError ? 'error' : alerts.length > 0 ? 'warning' : 'ok';
+  const executionMode = canPersistLocal ? 'local' : 'cloud';
 
   const report = {
     ranAt: nowIso,
     durationMs: Date.now() - startedAt,
     status,
     summary: {
-      totalGames: allCatalogIds.length + (applyUpdates && autoAddPromos ? newPromos.length : 0),
+      totalGames:
+        allCatalogIds.length +
+        (canPersistLocal && applyUpdates && autoAddPromos ? newPromos.length : 0),
       syncedPrices,
       priceChanges,
       activeOffers,
       newPromosDetected: newPromos.length,
-      newPromosImported: applyUpdates && autoAddPromos ? newPromos.length : 0,
+      newPromosImported: canPersistLocal && applyUpdates && autoAddPromos ? newPromos.length : 0,
       checkedCovers,
       brokenCovers,
       unavailableInTr,
@@ -542,32 +757,40 @@ export async function runStoreMaintenance({
       bcvRate: ratesHealth.bcvRate,
       binanceOk: ratesHealth.binanceOk,
       binanceRate: ratesHealth.binanceRate,
-      appliedToLocalFiles: Boolean(applyUpdates),
+      appliedToLocalFiles: Boolean(canPersistLocal && applyUpdates),
+      executionMode,
     },
     alerts: alerts.slice(0, 50),
     newPromos: newPromos.slice(0, 30),
     updatedAt: Date.now(),
   };
 
-  if (applyUpdates) {
-    basePricesJson.syncedAt = nowIso;
-    expJson.generatedAt = nowIso;
-    expJson.count = expJson.items.length;
-    fs.writeFileSync(basePricesPath, JSON.stringify(basePricesJson, null, 2) + '\n', 'utf8');
-    fs.writeFileSync(expPath, JSON.stringify(expJson, null, 2) + '\n', 'utf8');
-    fs.writeFileSync(metaPath, JSON.stringify(metaJson, null, 2) + '\n', 'utf8');
+  if (canPersistLocal) {
+    if (applyUpdates && basePricesJson && expJson && metaJson) {
+      basePricesJson.syncedAt = nowIso;
+      expJson.generatedAt = nowIso;
+      expJson.count = expJson.items.length;
+      fs.writeFileSync(basePricesPath, JSON.stringify(basePricesJson, null, 2) + '\n', 'utf8');
+      fs.writeFileSync(expPath, JSON.stringify(expJson, null, 2) + '\n', 'utf8');
+      fs.writeFileSync(metaPath, JSON.stringify(metaJson, null, 2) + '\n', 'utf8');
+    }
+    fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
   }
 
-  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
+  return {
+    report,
+    priceUpdates,
+    executionMode,
+  };
+}
+
+export async function runStoreMaintenance(options = {}) {
+  const { report } = await runStoreMaintenanceDetailed(options);
   return report;
 }
 
 export function readLatestStoreHealthReport(rootDir = process.cwd()) {
-  const reportPath = path.resolve(rootDir, 'src/data/storeHealthReport.json');
-  try {
-    if (!fs.existsSync(reportPath)) return null;
-    return JSON.parse(fs.readFileSync(reportPath, 'utf8'));
-  } catch {
-    return null;
-  }
+  const resolvedRoot = resolveProjectRoot(rootDir);
+  const reportPath = path.resolve(resolvedRoot, 'src/data/storeHealthReport.json');
+  return readJsonIfExists(reportPath, null);
 }

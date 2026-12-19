@@ -9,8 +9,28 @@ import {
 } from './server/xboxStoreProxy.mjs';
 import {
   readLatestStoreHealthReport,
-  runStoreMaintenance,
+  runStoreMaintenanceDetailed,
 } from './server/storeMaintenanceEngine.mjs';
+
+async function readJsonBody(req: import('node:http').IncomingMessage): Promise<Record<string, unknown>> {
+  const chunks: Buffer[] = [];
+  let totalBytes = 0;
+  for await (const chunk of req) {
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    totalBytes += buf.length;
+    if (totalBytes > 2 * 1024 * 1024) {
+      throw new Error('Payload demasiado grande.');
+    }
+    chunks.push(buf);
+  }
+  if (chunks.length === 0) return {};
+  try {
+    const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : {};
+  } catch {
+    return {};
+  }
+}
 
 function xboxLiveApiPlugin(): Plugin {
   return {
@@ -76,15 +96,21 @@ function xboxLiveApiPlugin(): Plugin {
           }
 
           if (parsedUrl.pathname === '/api/store-health-run') {
-            const applyUpdates = parsedUrl.searchParams.get('apply') === '1';
-            const autoAddPromos = parsedUrl.searchParams.get('autoAddPromos') === '1';
-            const report = await runStoreMaintenance({
+            const body = req.method === 'POST' ? await readJsonBody(req) : {};
+            const applyUpdates =
+              parsedUrl.searchParams.get('apply') === '1' || body.applyUpdates === true;
+            const autoAddPromos =
+              parsedUrl.searchParams.get('autoAddPromos') === '1' || body.autoAddPromos === true;
+            const catalogItems = Array.isArray(body.catalogItems) ? body.catalogItems : null;
+            const result = await runStoreMaintenanceDetailed({
               applyUpdates,
               autoAddPromos,
-              verifyCovers: true,
+              verifyCovers: body.verifyCovers !== false,
+              persistLocalFiles: true,
+              catalogItems,
             });
             res.statusCode = 200;
-            res.end(JSON.stringify({ report }));
+            res.end(JSON.stringify(result));
             return;
           }
 

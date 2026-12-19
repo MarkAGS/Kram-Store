@@ -1628,9 +1628,11 @@ export function AdminDashboard({
                   }
                 >
                   <StoreHealthTab
+                    rawGames={rawGames}
                     existingXboxIds={existingXboxIds}
                     rawSettings={rawSettings}
                     effectiveSettings={settings}
+                    isFirebaseConfigured={isFirebaseConfigured}
                   />
                 </Suspense>
               ) : configSubTab === 'security' ? (

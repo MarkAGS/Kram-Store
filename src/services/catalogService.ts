@@ -15,6 +15,7 @@ import { DEFAULT_SETTINGS, resolveCoverUrl } from '../data/defaultSettings';
 import { db, isFirebaseConfigured } from '../lib/firebase';
 import {
   BinancePriceType,
+  CompatiblePlatform,
   Game,
   GameInput,
   GamePriceMode,
@@ -577,6 +578,106 @@ export async function updateGame(id: string, patch: Partial<GameInput>): Promise
     game.id === id ? normalizeGame(id, { ...game, ...cleanPatch }) : game
   );
   writeLocalGames(updated);
+}
+
+export interface GamePriceSyncUpdate {
+  id: string;
+  priceTry: number;
+  msrpTry: number;
+  refPriceUsd: number;
+  priceUsd?: number;
+  compatiblePlatforms?: CompatiblePlatform[];
+}
+
+export async function batchSyncGamePrices(
+  updates: GamePriceSyncUpdate[]
+): Promise<{ updatedCount: number }> {
+  if (updates.length === 0) return { updatedCount: 0 };
+  const now = Date.now();
+
+  if (isFirebaseConfigured && db) {
+    const firestoreDb = db;
+    const batchSize = 80;
+    let updatedCount = 0;
+
+    for (let i = 0; i < updates.length; i += batchSize) {
+      const chunk = updates.slice(i, i + batchSize);
+      const patches = chunk.map((item) => {
+        const patch: Record<string, unknown> = {
+          priceTry: Math.min(1_000_000, normalizeNonNegativeNumber(item.priceTry, 0)),
+          msrpTry: Math.min(1_000_000, normalizeNonNegativeNumber(item.msrpTry, 0)),
+          refPriceUsd: Math.min(100_000, normalizeNonNegativeNumber(item.refPriceUsd, 0)),
+          updatedAt: now,
+        };
+        if (
+          typeof item.priceUsd === 'number' &&
+          Number.isFinite(item.priceUsd) &&
+          item.priceUsd >= 0 &&
+          item.priceUsd <= 100_000
+        ) {
+          patch.priceUsd = item.priceUsd;
+        }
+        const normalizedCompat = normalizeCompatiblePlatforms(item.compatiblePlatforms);
+        if (normalizedCompat.length > 0) {
+          patch.compatiblePlatforms = normalizedCompat;
+        }
+        return { id: item.id, patch };
+      });
+
+      const commitBatch = async (includeCompat: boolean) => {
+        const batch = writeBatch(firestoreDb);
+        for (const entry of patches) {
+          if (includeCompat) {
+            batch.update(doc(firestoreDb, 'games', entry.id), entry.patch);
+          } else {
+            const fallbackPatch = { ...entry.patch };
+            delete fallbackPatch.compatiblePlatforms;
+            batch.update(doc(firestoreDb, 'games', entry.id), fallbackPatch);
+          }
+        }
+        await batch.commit();
+      };
+
+      try {
+        await commitBatch(true);
+      } catch (err) {
+        const code = (err as { code?: string })?.code;
+        const hasCompat = patches.some((p) => 'compatiblePlatforms' in p.patch);
+        if (hasCompat && code === 'permission-denied') {
+          await commitBatch(false);
+        } else {
+          throw err;
+        }
+      }
+
+      updatedCount += chunk.length;
+    }
+
+    return { updatedCount };
+  }
+
+  const updateMap = new Map(updates.map((u) => [u.id, u]));
+  const games = readLocalGames();
+  let updatedCount = 0;
+  const next = games.map((game) => {
+    const patch = updateMap.get(game.id);
+    if (!patch) return game;
+    updatedCount += 1;
+    const normalizedCompat = normalizeCompatiblePlatforms(patch.compatiblePlatforms);
+    return normalizeGame(game.id, {
+      ...game,
+      priceTry: normalizeNonNegativeNumber(patch.priceTry, game.priceTry ?? 0),
+      msrpTry: normalizeNonNegativeNumber(patch.msrpTry, game.msrpTry ?? 0),
+      refPriceUsd: normalizeNonNegativeNumber(patch.refPriceUsd, game.refPriceUsd ?? 0),
+      ...(typeof patch.priceUsd === 'number' && Number.isFinite(patch.priceUsd)
+        ? { priceUsd: patch.priceUsd }
+        : {}),
+      ...(normalizedCompat.length > 0 ? { compatiblePlatforms: normalizedCompat } : {}),
+      updatedAt: now,
+    });
+  });
+  writeLocalGames(next);
+  return { updatedCount };
 }
 
 export async function deleteGame(id: string): Promise<void> {
